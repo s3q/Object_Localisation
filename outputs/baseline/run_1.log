@@ -1,0 +1,17 @@
+# command: C:\Users\k1404\OneDrive\Documents\github\CS6_Object_Localisation\.venv\Scripts\python.exe baseline.py
+# working directory: C:\Users\k1404\OneDrive\Documents\github\CS6_Object_Localisation
+# wall-clock time of the whole process: 22.5 s
+epoch 1: accuracy 0.652  mean IoU 0.565
+epoch 2: accuracy 0.986  mean IoU 0.727
+epoch 3: accuracy 0.995  mean IoU 0.776
+epoch 4: accuracy 0.999  mean IoU 0.798
+epoch 5: accuracy 0.999  mean IoU 0.823
+epoch 6: accuracy 1.000  mean IoU 0.838
+{
+  "class accuracy": 1.0,
+  "mean IoU": 0.8385,
+  "IoU >= 0.5": 0.99,
+  "IoU >= 0.75": 0.868,
+  "training time (s)": 17.6,
+  "parameters": 548615
+}

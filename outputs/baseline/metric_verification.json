@@ -1,0 +1,48 @@
+{
+  "command": "python verify_metrics.py",
+  "note": "Unchanged baseline.py run once in outputs/baseline/verify_run/. Metrics recomputed in float64 from its own final-epoch test predictions; nothing is tuned or selected.",
+  "reported_by_baseline": {
+    "class accuracy": 1.0,
+    "mean IoU": 0.8385,
+    "IoU >= 0.5": 0.99,
+    "IoU >= 0.75": 0.868,
+    "training time (s)": 18.7,
+    "parameters": 548615
+  },
+  "recomputed": {
+    "class accuracy": 1.0,
+    "mean IoU": 0.838487,
+    "IoU >= 0.5": 0.99,
+    "IoU >= 0.75": 0.868,
+    "parameters": 548615
+  },
+  "recomputed_rounded_like_baseline": {
+    "class accuracy": 1.0,
+    "mean IoU": 0.8385,
+    "IoU >= 0.5": 0.99,
+    "IoU >= 0.75": 0.868,
+    "parameters": 548615
+  },
+  "agreement_per_metric": {
+    "class accuracy": true,
+    "mean IoU": true,
+    "IoU >= 0.5": true,
+    "IoU >= 0.75": true,
+    "parameters": true
+  },
+  "all_metrics_agree": true,
+  "counts": {
+    "test images": 1000,
+    "correct class": 1000,
+    "IoU >= 0.5": 990,
+    "IoU >= 0.75": 868
+  },
+  "parameters_numel": 548615,
+  "parameters_trainable": 548615,
+  "max_abs_difference_float64_vs_shapes_iou": 8.020400532604555e-07,
+  "threshold_counts_equal_with_shapes_iou": true,
+  "timing_s": {
+    "reported training time (from t0, includes the 6 test evaluations)": 18.7,
+    "whole baseline.py run in this process (adds data generation, plot and saving)": 21.3
+  }
+}

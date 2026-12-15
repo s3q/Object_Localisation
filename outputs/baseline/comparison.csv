@@ -1,0 +1,7 @@
+metric,reference,measured_run_1,difference,difference_in_test_images
+class accuracy,1.0,1.0,0.0,0
+mean IoU,0.8305,0.8385,0.008,
+IoU >= 0.5,0.99,0.99,0.0,0
+IoU >= 0.75,0.874,0.868,-0.006,-6
+training time (s),35,17.6,-17.4,
+parameters,548615,548615,0,

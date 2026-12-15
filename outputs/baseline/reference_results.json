@@ -1,0 +1,10 @@
+{
+  "source": "Project_Brief.md Section 3; row 0 of the original results_template.csv",
+  "hardware": "laptop CPU (model not stated)",
+  "class accuracy": 1.0,
+  "mean IoU": 0.8305,
+  "IoU >= 0.5": 0.99,
+  "IoU >= 0.75": 0.874,
+  "training time (s)": 35,
+  "parameters": 548615
+}

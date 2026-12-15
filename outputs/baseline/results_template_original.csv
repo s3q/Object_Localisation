@@ -1,0 +1,2 @@
+id,description,category,class_accuracy,mean_IoU,IoU_ge_0.5,IoU_ge_0.75,training_time_s,parameters,kept(yes/no),comment
+0,Baseline CNN 6 epochs,baseline,1.0,0.8305,0.99,0.874,35,548615,yes,reference

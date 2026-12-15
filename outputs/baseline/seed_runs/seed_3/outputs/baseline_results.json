@@ -1,0 +1,8 @@
+{
+  "class accuracy": 0.995,
+  "mean IoU": 0.8085,
+  "IoU >= 0.5": 0.983,
+  "IoU >= 0.75": 0.781,
+  "training time (s)": 17.8,
+  "parameters": 548615
+}

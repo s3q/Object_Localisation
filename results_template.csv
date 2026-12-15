@@ -1,0 +1,2 @@
+id,description,category,class_accuracy,mean_IoU,IoU_ge_0.5,IoU_ge_0.75,training_time_s,parameters,kept(yes/no),comment
+0,Baseline CNN 6 epochs,baseline,1.0,0.8385,0.99,0.868,17.6,548615,yes,measured: unchanged baseline.py (run 1 of 2 identical runs) on AMD Ryzen 5 7600X CPU with torch 2.15.0; time includes the 6 per-epoch test evaluations; lecturer reference (mean IoU 0.8305 / IoU>=0.75 0.874 / 35 s) kept in outputs/baseline/reference_results.json

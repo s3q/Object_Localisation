@@ -1,0 +1,723 @@
+{
+  "source": "inspect_model.py (no training; first training mini-batch only)",
+  "torch": "2.15.0+cpu",
+  "hyper_parameters": {
+    "box_loss_weight": 5,
+    "smooth_l1_beta": 0.05,
+    "learning_rate": 0.001,
+    "epochs": 6,
+    "batch_size": 64,
+    "torch_seed": 0,
+    "train_images": 6000
+  },
+  "shape_trace": [
+    {
+      "step": "input",
+      "layer": "image batch",
+      "output_shape": [
+        64,
+        1,
+        64,
+        64
+      ],
+      "values_per_image": 4096,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 1,
+      "jump_px": 1
+    },
+    {
+      "step": "body[0]",
+      "layer": "Conv2d 1->16, 3x3, stride 1, padding 1",
+      "output_shape": [
+        64,
+        16,
+        64,
+        64
+      ],
+      "values_per_image": 65536,
+      "parameters": 160,
+      "macs_per_image": 589824,
+      "receptive_field_px": 3,
+      "jump_px": 1
+    },
+    {
+      "step": "body[1]",
+      "layer": "ReLU",
+      "output_shape": [
+        64,
+        16,
+        64,
+        64
+      ],
+      "values_per_image": 65536,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 3,
+      "jump_px": 1
+    },
+    {
+      "step": "body[2]",
+      "layer": "MaxPool2d 2x2, stride 2",
+      "output_shape": [
+        64,
+        16,
+        32,
+        32
+      ],
+      "values_per_image": 16384,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 4,
+      "jump_px": 2
+    },
+    {
+      "step": "body[3]",
+      "layer": "Conv2d 16->32, 3x3, stride 1, padding 1",
+      "output_shape": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "values_per_image": 32768,
+      "parameters": 4640,
+      "macs_per_image": 4718592,
+      "receptive_field_px": 8,
+      "jump_px": 2
+    },
+    {
+      "step": "body[4]",
+      "layer": "ReLU",
+      "output_shape": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "values_per_image": 32768,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 8,
+      "jump_px": 2
+    },
+    {
+      "step": "body[5]",
+      "layer": "MaxPool2d 2x2, stride 2",
+      "output_shape": [
+        64,
+        32,
+        16,
+        16
+      ],
+      "values_per_image": 8192,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 10,
+      "jump_px": 4
+    },
+    {
+      "step": "body[6]",
+      "layer": "Conv2d 32->64, 3x3, stride 1, padding 1",
+      "output_shape": [
+        64,
+        64,
+        16,
+        16
+      ],
+      "values_per_image": 16384,
+      "parameters": 18496,
+      "macs_per_image": 4718592,
+      "receptive_field_px": 18,
+      "jump_px": 4
+    },
+    {
+      "step": "body[7]",
+      "layer": "ReLU",
+      "output_shape": [
+        64,
+        64,
+        16,
+        16
+      ],
+      "values_per_image": 16384,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 18,
+      "jump_px": 4
+    },
+    {
+      "step": "body[8]",
+      "layer": "MaxPool2d 2x2, stride 2",
+      "output_shape": [
+        64,
+        64,
+        8,
+        8
+      ],
+      "values_per_image": 4096,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 22,
+      "jump_px": 8
+    },
+    {
+      "step": "body[9]",
+      "layer": "Flatten",
+      "output_shape": [
+        64,
+        4096
+      ],
+      "values_per_image": 4096,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": 22,
+      "jump_px": 8
+    },
+    {
+      "step": "body[10]",
+      "layer": "Linear 4096->128",
+      "output_shape": [
+        64,
+        128
+      ],
+      "values_per_image": 128,
+      "parameters": 524416,
+      "macs_per_image": 524288,
+      "receptive_field_px": "whole image",
+      "jump_px": ""
+    },
+    {
+      "step": "body[11]",
+      "layer": "ReLU",
+      "output_shape": [
+        64,
+        128
+      ],
+      "values_per_image": 128,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": "whole image",
+      "jump_px": ""
+    },
+    {
+      "step": "cls",
+      "layer": "Linear 128->3 (class scores = logits)",
+      "output_shape": [
+        64,
+        3
+      ],
+      "values_per_image": 3,
+      "parameters": 387,
+      "macs_per_image": 384,
+      "receptive_field_px": "whole image",
+      "jump_px": ""
+    },
+    {
+      "step": "box",
+      "layer": "Linear 128->4 (raw box values)",
+      "output_shape": [
+        64,
+        4
+      ],
+      "values_per_image": 4,
+      "parameters": 516,
+      "macs_per_image": 512,
+      "receptive_field_px": "whole image",
+      "jump_px": ""
+    },
+    {
+      "step": "sigmoid",
+      "layer": "sigmoid(raw box) -> (xc, yc, w, h) in 0..1",
+      "output_shape": [
+        64,
+        4
+      ],
+      "values_per_image": 4,
+      "parameters": 0,
+      "macs_per_image": 0,
+      "receptive_field_px": "whole image",
+      "jump_px": ""
+    }
+  ],
+  "parameters": [
+    {
+      "layer": "conv1",
+      "weight_shape": [
+        16,
+        1,
+        3,
+        3
+      ],
+      "weights": 144,
+      "biases": 16,
+      "total": 160,
+      "formula": "16 x 1 x 3 x 3 + 16",
+      "percent_of_total": 0.03
+    },
+    {
+      "layer": "conv2",
+      "weight_shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "weights": 4608,
+      "biases": 32,
+      "total": 4640,
+      "formula": "32 x 16 x 3 x 3 + 32",
+      "percent_of_total": 0.85
+    },
+    {
+      "layer": "conv3",
+      "weight_shape": [
+        64,
+        32,
+        3,
+        3
+      ],
+      "weights": 18432,
+      "biases": 64,
+      "total": 18496,
+      "formula": "64 x 32 x 3 x 3 + 64",
+      "percent_of_total": 3.37
+    },
+    {
+      "layer": "dense (fc)",
+      "weight_shape": [
+        128,
+        4096
+      ],
+      "weights": 524288,
+      "biases": 128,
+      "total": 524416,
+      "formula": "128 x 4096 + 128",
+      "percent_of_total": 95.59
+    },
+    {
+      "layer": "class head",
+      "weight_shape": [
+        3,
+        128
+      ],
+      "weights": 384,
+      "biases": 3,
+      "total": 387,
+      "formula": "3 x 128 + 3",
+      "percent_of_total": 0.07
+    },
+    {
+      "layer": "box head",
+      "weight_shape": [
+        4,
+        128
+      ],
+      "weights": 512,
+      "biases": 4,
+      "total": 516,
+      "formula": "4 x 128 + 4",
+      "percent_of_total": 0.09
+    }
+  ],
+  "total_parameters": 548615,
+  "total_macs_per_image": 10552192,
+  "first_training_step": {
+    "batch_shape": [
+      64,
+      1,
+      64,
+      64
+    ],
+    "class_counts_in_batch": {
+      "circle": 17,
+      "square": 26,
+      "triangle": 21
+    },
+    "cross_entropy": 1.0901950597763062,
+    "ln_3_reference": 1.0986122886681098,
+    "smooth_l1": 0.17547179758548737,
+    "weighted_box_loss_x5": 0.8773589879274368,
+    "total_loss": 1.9675540924072266,
+    "mse_box_loss_for_comparison": 0.04849432781338692,
+    "mean_softmax_probability_per_class": [
+      0.31183838844299316,
+      0.36118417978286743,
+      0.3269774317741394
+    ],
+    "mean_predicted_box (xc, yc, w, h)": [
+      0.5225821733474731,
+      0.4726147949695587,
+      0.5252581238746643,
+      0.4963034689426422
+    ],
+    "mean_true_box (xc, yc, w, h)": [
+      0.5307614803314209,
+      0.49043285846710205,
+      0.28597724437713623,
+      0.28597724437713623
+    ],
+    "mean_abs_error_px (xc, yc, w, h)": [
+      10.396553039550781,
+      12.017566680908203,
+      15.31397819519043,
+      13.460878372192383
+    ],
+    "share_of_box_errors_above_beta": 0.921875,
+    "gradient_norm_on_shared_layers": {
+      "cross_entropy": 0.10760831832885742,
+      "box_loss_x5": 0.7174155712127686,
+      "ratio_box_to_class": 6.666915554058785
+    }
+  },
+  "sigmoid": {
+    "sigmoid(0)": 0.5,
+    "max_slope": 0.25,
+    "training_targets_min (xc, yc, w, h)": [
+      0.10197310894727707,
+      0.1031646579504013,
+      0.1562679260969162,
+      0.1562679260969162
+    ],
+    "training_targets_max (xc, yc, w, h)": [
+      0.8986737132072449,
+      0.8995728492736816,
+      0.4062351882457733,
+      0.4062351882457733
+    ],
+    "raw_value_needed_for_target": {
+      "0.0938": -2.268683541318364,
+      "0.1562": -1.6863989535702288,
+      "0.5000": 0.0,
+      "0.4062": -0.3794896217049037,
+      "0.9062": 2.268683541318364
+    },
+    "initial_raw_box_outputs_mean_sd": [
+      0.01676803082227707,
+      0.086097352206707
+    ]
+  },
+  "cross_entropy_example": {
+    "logits": [
+      2.0,
+      0.5,
+      -1.0
+    ],
+    "softmax": [
+      0.785597026348114,
+      0.17529039084911346,
+      0.03911257162690163
+    ],
+    "ce_if_true_class_0": 0.24131132662296295,
+    "ce_if_true_class_2": 3.2413113117218018
+  },
+  "loss_examples": [
+    {
+      "error_px": 0.25,
+      "error_normalised": 0.00390625,
+      "smooth_l1_beta_0.05_loss": 0.000152587890625,
+      "smooth_l1_beta_0.05_gradient": 0.078125,
+      "smooth_l1_beta_1_pytorch_default_loss": 7.62939453125e-06,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.00390625,
+      "mse_loss": 1.52587890625e-05,
+      "mse_gradient": 0.0078125,
+      "l1_loss": 0.00390625,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.000762939453125
+    },
+    {
+      "error_px": 0.5,
+      "error_normalised": 0.0078125,
+      "smooth_l1_beta_0.05_loss": 0.0006103515625,
+      "smooth_l1_beta_0.05_gradient": 0.15625,
+      "smooth_l1_beta_1_pytorch_default_loss": 3.0517578125e-05,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.0078125,
+      "mse_loss": 6.103515625e-05,
+      "mse_gradient": 0.015625,
+      "l1_loss": 0.0078125,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.0030517578125
+    },
+    {
+      "error_px": 1,
+      "error_normalised": 0.015625,
+      "smooth_l1_beta_0.05_loss": 0.00244140625,
+      "smooth_l1_beta_0.05_gradient": 0.3125,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.0001220703125,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.015625,
+      "mse_loss": 0.000244140625,
+      "mse_gradient": 0.03125,
+      "l1_loss": 0.015625,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.01220703125
+    },
+    {
+      "error_px": 2,
+      "error_normalised": 0.03125,
+      "smooth_l1_beta_0.05_loss": 0.009765625,
+      "smooth_l1_beta_0.05_gradient": 0.625,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.00048828125,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.03125,
+      "mse_loss": 0.0009765625,
+      "mse_gradient": 0.0625,
+      "l1_loss": 0.03125,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.048828125
+    },
+    {
+      "error_px": 3.2,
+      "error_normalised": 0.05,
+      "smooth_l1_beta_0.05_loss": 0.025000000000000043,
+      "smooth_l1_beta_0.05_gradient": 1.0,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.0012500000000000022,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.050000000000000044,
+      "mse_loss": 0.0025000000000000044,
+      "mse_gradient": 0.10000000000000009,
+      "l1_loss": 0.050000000000000044,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.12500000000000022
+    },
+    {
+      "error_px": 5,
+      "error_normalised": 0.078125,
+      "smooth_l1_beta_0.05_loss": 0.053125,
+      "smooth_l1_beta_0.05_gradient": 1.0,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.0030517578125,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.078125,
+      "mse_loss": 0.006103515625,
+      "mse_gradient": 0.15625,
+      "l1_loss": 0.078125,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.265625
+    },
+    {
+      "error_px": 10,
+      "error_normalised": 0.15625,
+      "smooth_l1_beta_0.05_loss": 0.13125,
+      "smooth_l1_beta_0.05_gradient": 1.0,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.01220703125,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.15625,
+      "mse_loss": 0.0244140625,
+      "mse_gradient": 0.3125,
+      "l1_loss": 0.15625,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 0.65625
+    },
+    {
+      "error_px": 20,
+      "error_normalised": 0.3125,
+      "smooth_l1_beta_0.05_loss": 0.2875,
+      "smooth_l1_beta_0.05_gradient": 1.0,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.048828125,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.3125,
+      "mse_loss": 0.09765625,
+      "mse_gradient": 0.625,
+      "l1_loss": 0.3125,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 1.4375
+    },
+    {
+      "error_px": 32,
+      "error_normalised": 0.5,
+      "smooth_l1_beta_0.05_loss": 0.475,
+      "smooth_l1_beta_0.05_gradient": 1.0,
+      "smooth_l1_beta_1_pytorch_default_loss": 0.125,
+      "smooth_l1_beta_1_pytorch_default_gradient": 0.5,
+      "mse_loss": 0.25,
+      "mse_gradient": 1.0,
+      "l1_loss": 0.5,
+      "l1_gradient": 1.0,
+      "weighted_smooth_l1_loss_x5": 2.375
+    }
+  ],
+  "iou_examples": {
+    "shift_along_x": {
+      "10px": {
+        "0.5": 0.9047619047619048,
+        "1": 0.8181818181818182,
+        "2": 0.6666666666666666,
+        "3": 0.5384615384615384,
+        "4": 0.42857142857142855,
+        "6": 0.25,
+        "8": 0.1111111111111111
+      },
+      "18px": {
+        "0.5": 0.9459459459459459,
+        "1": 0.8947368421052632,
+        "2": 0.8,
+        "3": 0.7142857142857143,
+        "4": 0.6363636363636364,
+        "6": 0.5,
+        "8": 0.38461538461538464
+      },
+      "26px": {
+        "0.5": 0.9622641509433962,
+        "1": 0.9259259259259259,
+        "2": 0.8571428571428571,
+        "3": 0.7931034482758621,
+        "4": 0.7333333333333333,
+        "6": 0.625,
+        "8": 0.5294117647058824
+      }
+    },
+    "diagonal_shift": {
+      "10px": {
+        "1": 0.680672268907563,
+        "2": 0.47058823529411764,
+        "3": 0.32450331125827814
+      },
+      "18px": {
+        "1": 0.8050139275766016,
+        "2": 0.6530612244897959,
+        "3": 0.5319148936170213
+      },
+      "26px": {
+        "1": 0.859697386519945,
+        "2": 0.7422680412371134,
+        "3": 0.6427703523693803
+      }
+    },
+    "max_shift_px_for_threshold": {
+      "10px": {
+        "0.5": 3.3333333333333335,
+        "0.75": 1.4285714285714286,
+        "0.9": 0.5263157894736841
+      },
+      "18px": {
+        "0.5": 6.0,
+        "0.75": 2.5714285714285716,
+        "0.9": 0.9473684210526314
+      },
+      "26px": {
+        "0.5": 8.666666666666666,
+        "0.75": 3.7142857142857144,
+        "0.9": 1.3684210526315788
+      }
+    },
+    "scale_ratio": {
+      "0.6": 0.35999999999999976,
+      "0.707": 0.49984899999999993,
+      "0.8": 0.6400000000000003,
+      "0.866": 0.7499559999999997,
+      "0.9": 0.8100000000000005,
+      "1.1": 0.8264462809917356,
+      "1.155": 0.749611139221529,
+      "1.25": 0.64,
+      "1.414": 0.5001510456157761
+    },
+    "size_ratio_limits": {
+      "0.5": [
+        0.7071067811865476,
+        1.414213562373095
+      ],
+      "0.75": [
+        0.8660254037844386,
+        1.1547005383792517
+      ]
+    },
+    "disjoint_boxes": 0.0,
+    "worked_example": {
+      "prediction": [
+        0.52,
+        0.49,
+        0.27,
+        0.23
+      ],
+      "truth": [
+        0.5,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "iou": 0.7953890489913542
+    },
+    "negative_width_example": {
+      "prediction": [
+        0.5,
+        0.5,
+        -0.25,
+        0.25
+      ],
+      "truth": [
+        0.5,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "iou": null,
+      "result": "nan"
+    }
+  },
+  "nms_example": {
+    "candidates_px": {
+      "A": {
+        "centre": [
+          20.0,
+          20.0
+        ],
+        "size": 14.0,
+        "score": 0.92
+      },
+      "B": {
+        "centre": [
+          21.0,
+          19.0
+        ],
+        "size": 15.0,
+        "score": 0.85
+      },
+      "C": {
+        "centre": [
+          19.0,
+          22.0
+        ],
+        "size": 12.0,
+        "score": 0.6
+      },
+      "D": {
+        "centre": [
+          45.0,
+          44.0
+        ],
+        "size": 18.0,
+        "score": 0.88
+      },
+      "E": {
+        "centre": [
+          47.0,
+          46.0
+        ],
+        "size": 16.0,
+        "score": 0.4
+      }
+    },
+    "pairwise_iou_nonzero": {
+      "A-B": 0.7633507853403141,
+      "A-C": 0.6346153846153846,
+      "B-C": 0.486404833836858,
+      "D-E": 0.6338028169014085
+    },
+    "threshold": 0.5,
+    "kept": [
+      "A",
+      "D"
+    ]
+  },
+  "training_loop": {
+    "optimiser": "Adam",
+    "defaults": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false
+    },
+    "batches_per_epoch": 94,
+    "last_batch_size": 48,
+    "optimiser_steps_total": 564,
+    "training_tensor_MB": 98.3
+  }
+}

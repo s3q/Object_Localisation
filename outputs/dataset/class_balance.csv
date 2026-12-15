@@ -1,0 +1,7 @@
+split,class,count,percent
+train,circle,2003,33.38
+train,square,2015,33.58
+train,triangle,1982,33.03
+test,circle,339,33.9
+test,square,343,34.3
+test,triangle,318,31.8

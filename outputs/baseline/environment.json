@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-15T11:00:47+00:00",
+  "python": "3.13.12",
+  "python_executable": "C:\\Users\\k1404\\OneDrive\\Documents\\github\\CS6_Object_Localisation\\.venv\\Scripts\\python.exe",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD Ryzen 5 7600X 6-Core Processor",
+  "logical_cpus": 12,
+  "ram_gib": 15.2,
+  "torch": "2.15.0+cpu",
+  "torch_intra_op_threads": 6,
+  "torch_inter_op_threads": 6,
+  "torch_cpu_capability": "AVX512",
+  "onednn_mkldnn_available": true,
+  "cuda_available": false,
+  "packages": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "random_seeds": {
+    "training images": "make_shapes(6000, seed=0)",
+    "test images": "make_shapes(1000, seed=1)",
+    "PyTorch (weights + batch order)": "torch.manual_seed(0)"
+  },
+  "sha256": {
+    "baseline.py": "1f4f7f199a2fc99086ceef7b99cff6a84dc482ff92ba68b535abd3c5b351e1f0",
+    "shapes.py": "f2cf329289252bdc0512267ca0c82098835bbef3f4669d55b8b4d7fb6cb0ecad"
+  },
+  "baseline_command": "python baseline.py"
+}

@@ -1,0 +1,17 @@
+# command: python -c <seed patch> (see reproduce_baseline.py)
+# working directory: C:\Users\k1404\OneDrive\Documents\github\CS6_Object_Localisation\outputs\baseline\seed_runs\seed_1
+# wall-clock time of the whole process: 22.7 s
+epoch 1: accuracy 0.497  mean IoU 0.630
+epoch 2: accuracy 0.823  mean IoU 0.716
+epoch 3: accuracy 0.993  mean IoU 0.782
+epoch 4: accuracy 0.997  mean IoU 0.797
+epoch 5: accuracy 0.998  mean IoU 0.820
+epoch 6: accuracy 0.999  mean IoU 0.836
+{
+  "class accuracy": 0.999,
+  "mean IoU": 0.8363,
+  "IoU >= 0.5": 0.99,
+  "IoU >= 0.75": 0.881,
+  "training time (s)": 18.0,
+  "parameters": 548615
+}
