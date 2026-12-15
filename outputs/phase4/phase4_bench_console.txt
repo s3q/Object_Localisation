@@ -1,0 +1,98 @@
+W1215 20:41:44.194000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1215 20:41:44.195000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1215 20:41:44.195000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1215 20:41:44.196000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+bench p2_baseline: torch 0.797 ms, onnx 0.202 ms, int8 0.216 ms
+W1215 20:41:55.630000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1215 20:41:55.630000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1215 20:41:55.631000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1215 20:41:55.631000 17012 .venv\Lib\site-packages\torch\onnx\_internal\exporter\_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+bench p3_comb: torch 0.863 ms, onnx 0.217 ms, int8 0.213 ms
+bench p3_d: torch 1.370 ms, onnx 0.616 ms, int8 0.359 ms
+bench p4_s150: torch 0.800 ms, onnx 0.154 ms, int8 0.212 ms
+bench p4_s75: torch 0.822 ms, onnx 0.150 ms, int8 0.212 ms
+bench p4_s50: torch 0.796 ms, onnx 0.148 ms, int8 0.209 ms
+bench p4_s25: torch 0.791 ms, onnx 0.148 ms, int8 0.206 ms
+bench p4_d25: torch 0.722 ms, onnx 0.238 ms, int8 0.354 ms
+bench p4_n7: torch 0.444 ms, onnx 0.076 ms, int8 0.193 ms
+bench p4_sep: torch 0.736 ms, onnx 0.059 ms, int8 0.214 ms
+bench p4_s25_regress: torch 0.781 ms, onnx 0.139 ms, int8 0.200 ms
+bench p4_s25_regress_cc: torch 0.773 ms, onnx 0.159 ms, int8 0.212 ms
+bench p4_s50_kd: torch 0.776 ms, onnx 0.148 ms, int8 0.208 ms
+bench p4_s25_kd: torch 0.807 ms, onnx 0.181 ms, int8 0.231 ms
+bench p4_d25_kd: torch 0.744 ms, onnx 0.239 ms, int8 0.351 ms
+bench p4_n7_kd: torch 0.409 ms, onnx 0.071 ms, int8 0.175 ms
+bench p4_sep_kd: torch 0.728 ms, onnx 0.059 ms, int8 0.212 ms
+bench p4_s25_cls5: torch 0.809 ms, onnx 0.148 ms, int8 0.219 ms
+bench p4_d25_cls5: torch 0.724 ms, onnx 0.239 ms, int8 0.351 ms
+bench p4_n7_cls5: torch 0.390 ms, onnx 0.072 ms, int8 0.174 ms
+bench p4_sep_cls5: torch 0.748 ms, onnx 0.060 ms, int8 0.226 ms
+bench p4_s50_long: torch 0.801 ms, onnx 0.148 ms, int8 0.209 ms
+           config  parameters          MACs  n_seeds  class_accuracy_mean  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean   delta     se          decision  eligible
+      p2_baseline 548615.0000 10552192.0000        5               0.9984         0.8066       0.0160            0.7700     NaN    NaN               NaN     False
+          p3_comb 548422.0000 10568832.0000        5               0.9974         0.9309       0.0032            0.9998     NaN    NaN               NaN     False
+             p3_d 596918.0000 38880384.0000        3               0.9997         0.9590       0.0004            1.0000     NaN    NaN               NaN     False
+          p4_s150 155206.0000 10175616.0000        3               0.9997         0.9360       0.0036            1.0000     NaN    NaN               NaN     False
+           p4_s75  72806.0000 10093296.0000        3               0.9963         0.9302       0.0034            0.9990     NaN    NaN               NaN     False
+           p4_s50  44326.0000 10064784.0000        3               0.9950         0.9314       0.0032            0.9987     NaN    NaN               NaN     False
+           p4_s25  25606.0000 10046112.0000        3               0.7260         0.9085       0.0154            0.9877     NaN    NaN               NaN     False
+           p4_d25  25910.0000 11366304.0000        3               0.7223         0.9201       0.0027            0.9980     NaN    NaN               NaN     False
+            p4_n7   7142.0000  2664096.0000        3               0.5573         0.8489       0.0439            0.8247     NaN    NaN               NaN     False
+           p4_sep   5606.0000  1878688.0000        3               0.4930         0.8803       0.0243            0.9433     NaN    NaN               NaN     False
+   p4_s25_regress  25607.0000 10029280.0000        3               0.9950         0.3055       0.0719            0.0417 -0.6029 0.0424            reject     False
+p4_s25_regress_cc  25895.0000 11208928.0000        3               0.4780         0.6926       0.0159            0.4007  0.3871 0.0425 reject (accuracy)     False
+        p4_s50_kd  44326.0000 10064784.0000        3               0.9987         0.9090       0.0126            0.9900 -0.0224 0.0075            reject     False
+        p4_s25_kd  25606.0000 10046112.0000        3               0.9900         0.8702       0.0126            0.9180 -0.0383 0.0115            reject     False
+        p4_d25_kd  25910.0000 11366304.0000        3               0.9987         0.8911       0.0361            0.9347 -0.0290 0.0209            reject     False
+         p4_n7_kd   7142.0000  2664096.0000        3               0.7767         0.8526       0.0443            0.8587  0.0037 0.0360      inconclusive     False
+        p4_sep_kd   5606.0000  1878688.0000        3               0.9600         0.8164       0.0508            0.7607 -0.0639 0.0325            reject     False
+      p4_s25_cls5  25606.0000 10046112.0000        3               0.9930         0.8717       0.0217            0.9263 -0.0367 0.0154            reject     False
+      p4_d25_cls5  25910.0000 11366304.0000        3               0.9990         0.9018       0.0251            0.9660 -0.0183 0.0146            reject     False
+       p4_n7_cls5   7142.0000  2664096.0000        3               0.9063         0.8725       0.0177            0.9367  0.0235 0.0273      inconclusive     False
+      p4_sep_cls5   5606.0000  1878688.0000        3               0.8400         0.8354       0.0913            0.8283 -0.0449 0.0545            reject     False
+      p4_s50_long  44326.0000 10064784.0000        3               0.9990         0.9506       0.0027            0.9997  0.0191 0.0024              keep      True
+                   onnx_fp32_mean_IoU  onnx_int8_mean_IoU  onnx_int8_class_accuracy  onnx_fp32_bytes  onnx_int8_bytes
+config                                                                                                               
+p3_d                           0.9590              0.9513                    0.9993     2395674.0000      623030.0000
+p4_d25                         0.9201              0.8927                    0.7213      111744.0000       49028.3333
+p4_d25_cls5                    0.9018              0.8346                    0.9993      111744.0000       49027.3333
+p4_d25_kd                      0.8911              0.7942                    0.9980      111744.0000       49027.6667
+p4_n7                          0.8489              0.8482                    0.5563       35438.0000       24077.3333
+p4_n7_cls5                     0.8725              0.8560                    0.9060       35438.0000       24078.6667
+p4_n7_kd                       0.8526              0.8442                    0.7760       35438.0000       24079.3333
+p4_s150                        0.9360              0.9338                    0.9997      627771.0000      174669.0000
+p4_s25                         0.9085              0.9064                    0.7220      109298.0000       43450.3333
+p4_s25_cls5                    0.8717              0.8680                    0.9907      109298.0000       43450.6667
+p4_s25_kd                      0.8702              0.8658                    0.9890      109298.0000       43449.6667
+p4_s25_regress                 0.3055              0.3037                    0.9953      106102.0000       39077.0000
+p4_s25_regress_cc              0.6926              0.6887                    0.4797      140364.0000       72449.6667
+p4_s50                         0.9314              0.9292                    0.9933      184215.0000       62979.6667
+p4_s50_kd                      0.9090              0.9053                    0.9987      184215.0000       62980.6667
+p4_s50_long                    0.9506              0.9455                    0.9990      184215.0000       62979.6667
+p4_s75                         0.9302              0.9244                    0.9960      298167.0000       90977.3333
+p4_sep                         0.8803              0.8778                    0.4950       30116.0000       27587.0000
+p4_sep_cls5                    0.8354              0.8238                    0.8367       30116.0000       27588.3333
+p4_sep_kd                      0.8164              0.8107                    0.9593       30116.0000       27587.6667
+{
+ "recommended": "p4_s50_long",
+ "reason": "smallest model with validation mean IoU >= 0.90 and within 0.010 of the best (0.9590), accuracy >= 0.99 (pre-registered rule)",
+ "teacher": "p3_d",
+ "best_val_mean_IoU": 0.959015945593516,
+ "rule": "pre-registered rule",
+ "eligible": [
+  "p4_s50_long"
+ ],
+ "pareto_front_params": [
+  "p4_s25_cls5",
+  "p4_d25_cls5",
+  "p4_s50_long",
+  "p3_d"
+ ],
+ "int8_deployed": false,
+ "figures": [
+  "outputs\\phase4\\fig_p4_pareto.png",
+  "outputs\\phase4\\fig_p4_latency_size.png",
+  "outputs\\phase4\\fig_p4_distillation.png"
+ ]
+}
+exit 0

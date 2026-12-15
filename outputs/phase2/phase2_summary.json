@@ -1,0 +1,95 @@
+{
+  "kept": [
+    "p2_epochs30",
+    "p2_earlystop",
+    "p2_giou",
+    "p2_softargmax",
+    "p2_square"
+  ],
+  "ranked_by_val_mean_IoU": [
+    "p2_earlystop",
+    "p2_adamw",
+    "p2_epochs30",
+    "p2_softargmax",
+    "p2_sl1_giou",
+    "p2_giou",
+    "p2_diou",
+    "p2_boxw20",
+    "p2_boxw10",
+    "p2_hflip",
+    "p2_square",
+    "p2_cosine",
+    "p2_hvflip",
+    "p2_boxw2",
+    "p2_coordconv",
+    "p2_boxw1",
+    "p2_bn"
+  ],
+  "shown_in_figures": [
+    "p2_epochs30",
+    "p2_giou",
+    "p2_softargmax"
+  ],
+  "failure_correlates": [
+    {
+      "property": "size_px",
+      "spearman_rho_with_IoU": 0.6731458931458931
+    },
+    {
+      "property": "cnr",
+      "spearman_rho_with_IoU": -0.11974864210788805
+    },
+    {
+      "property": "contrast",
+      "spearman_rho_with_IoU": -0.1330922246784817
+    },
+    {
+      "property": "border_margin_px",
+      "spearman_rho_with_IoU": -0.002494802494802495
+    },
+    {
+      "property": "clutter_near_max",
+      "spearman_rho_with_IoU": 0.1550482963171289
+    },
+    {
+      "property": "nearest_blob_px",
+      "spearman_rho_with_IoU": -0.20208243753697655
+    },
+    {
+      "property": "iou_label_vs_pixel_box",
+      "spearman_rho_with_IoU": 0.4139353808086594
+    }
+  ],
+  "threshold_reference": {
+    "threshold_chosen_on_dev_train": 0.5,
+    "dev_train_mean_IoU_by_threshold": {
+      "0.3": 0.8840506672859192,
+      "0.325": 0.9048330187797546,
+      "0.35": 0.9198818206787109,
+      "0.375": 0.9264599680900574,
+      "0.4": 0.9300305247306824,
+      "0.425": 0.9314760565757751,
+      "0.45": 0.9323586225509644,
+      "0.475": 0.9326061606407166,
+      "0.5": 0.9328209161758423,
+      "0.525": 0.9325864315032959,
+      "0.55": 0.9322779774665833,
+      "0.575": 0.9318570494651794,
+      "0.6": 0.9292486310005188
+    },
+    "validation": {
+      "mean_IoU": 0.9328417181968689,
+      "IoU_ge_0.5": 1.0,
+      "IoU_ge_0.75": 1.0
+    }
+  },
+  "figures": [
+    "outputs\\phase2\\fig_p2_effects.png",
+    "outputs\\phase2\\fig_p2_learning_curves.png",
+    "outputs\\phase2\\fig_p2_long_training.png",
+    "outputs\\phase2\\fig_p2_iou_distribution.png",
+    "outputs\\phase2\\fig_p2_breakdown.png",
+    "outputs\\phase2\\fig_p2_worst_p2_baseline.png",
+    "outputs\\phase2\\fig_p2_worst_p2_epochs30.png"
+  ]
+}

@@ -1,0 +1,1617 @@
+[
+ {
+  "id": "A1",
+  "title": "Single logged test access after the freeze",
+  "status": "PASS",
+  "summary": "1 access(es); frozen 2026-12-15 20:48:16, accessed 2026-12-15 20:48:18",
+  "details": {
+   "log": [
+    {
+     "time": "2026-12-15 20:48:18",
+     "purpose": "final evaluation of all frozen models (final_evaluation.py --evaluate)"
+    }
+   ],
+   "frozen_at": "2026-12-15 20:48:16"
+  }
+ },
+ {
+  "id": "A2",
+  "title": "Frozen model files unchanged (SHA-256)",
+  "status": "PASS",
+  "summary": "139/139 files match (44 configurations, 132 full-data models, 7 deployed files)",
+  "details": {
+   "changed": []
+  }
+ },
+ {
+  "id": "A3",
+  "title": "Course files unchanged; original template preserved",
+  "status": "PASS",
+  "summary": "baseline.py and shapes.py match the SHA-256 recorded at the start of Phase 1; the brief matches the first commit; the preserved original template still holds the lecturer reference row (0.8305 / 0.874 / 35 s)",
+  "details": {
+   "files": [
+    {
+     "file": "baseline.py",
+     "sha256_equals_phase1_record": true
+    },
+    {
+     "file": "shapes.py",
+     "sha256_equals_phase1_record": true
+    },
+    {
+     "file": "Project_Brief.md",
+     "unchanged_since_first_commit": true
+    },
+    {
+     "file": "Project_Brief.pdf",
+     "unchanged_since_first_commit": true
+    },
+    {
+     "file": "outputs/baseline/results_template_original.csv",
+     "holds_lecturer_reference_row": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "A4",
+  "title": "Saved test predictions complete",
+  "status": "PASS",
+  "summary": "132 model predictions (expected 132), 6 deployed files, 1000 test labels (classes [339, 343, 318])",
+  "details": {
+   "class_counts": [
+    339,
+    343,
+    318
+   ],
+   "deployed": [
+    "deployed:models/recommended.onnx",
+    "deployed:models/recommended.pt",
+    "deployed:models/recommended_int8.onnx",
+    "deployed:models/teacher.onnx",
+    "deployed:models/teacher.pt",
+    "deployed:models/teacher_int8.onnx"
+   ]
+  }
+ },
+ {
+  "id": "B1",
+  "title": "results_template.csv: all 61 rows re-derived",
+  "status": "PASS",
+  "summary": "61 rows: row 0 = baseline.py output; 44 rows with test means re-computed from saved predictions (also with an independent float64 IoU), 16 rows without test results; parameters rebuilt for all 60; validation summaries and kept flags re-derived",
+  "details": {
+   "problems": [],
+   "rows_with_test": 44,
+   "rows": 61
+  }
+ },
+ {
+  "id": "B2",
+  "title": "final_comparison.csv traced to predictions, benchmark and run records",
+  "status": "PASS",
+  "summary": "27 rows: test metrics, sizes, latencies and parameters match their sources",
+  "details": {
+   "problems": []
+  }
+ },
+ {
+  "id": "B3",
+  "title": "Deployed checkpoint vs three-seed mean",
+  "status": "PASS",
+  "summary": "recommended.onnx (seed 0): accuracy 1.0000, mean IoU 0.9539; three full-data seeds: 0.9523 \u00b1 0.0024 (seeds {0: 0.9539, 1: 0.9496, 2: 0.9535}); ONNX vs frozen seed-0 checkpoint: max box difference 1.91e-05 px",
+  "details": {
+   "recommended": {
+    "pt": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9539,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "max_abs_box_diff_px_vs_frozen_seed0": 0.0,
+     "class_agreement_vs_frozen_seed0": 1.0
+    },
+    "onnx": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9539,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "max_abs_box_diff_px_vs_frozen_seed0": 1.9073486328125e-05,
+     "class_agreement_vs_frozen_seed0": 1.0
+    },
+    "int8": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9517,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "max_abs_box_diff_px_vs_frozen_seed0": 0.5126438140869141,
+     "class_agreement_vs_frozen_seed0": 1.0
+    },
+    "seed_mean": {
+     "class_accuracy": 0.9997,
+     "mean_IoU": 0.9523,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0
+    },
+    "seed_sd_mean_IoU": 0.0024,
+    "seeds": {
+     "0": 0.9539,
+     "1": 0.9496,
+     "2": 0.9535
+    }
+   },
+   "teacher": {
+    "pt": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9597,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "max_abs_box_diff_px_vs_frozen_seed0": 0.0,
+     "class_agreement_vs_frozen_seed0": 1.0
+    },
+    "onnx": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9597,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "max_abs_box_diff_px_vs_frozen_seed0": 2.288818359375e-05,
+     "class_agreement_vs_frozen_seed0": 1.0
+    },
+    "int8": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9559,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "max_abs_box_diff_px_vs_frozen_seed0": 0.562896728515625,
+     "class_agreement_vs_frozen_seed0": 1.0
+    },
+    "seed_mean": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9598,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0
+    },
+    "seed_sd_mean_IoU": 0.0004,
+    "seeds": {
+     "0": 0.9597,
+     "1": 0.9594,
+     "2": 0.9601
+    }
+   }
+  }
+ },
+ {
+  "id": "C1",
+  "title": "Every run trained on the regenerated training images (data fingerprints)",
+  "status": "PASS",
+  "summary": "327/327 finished runs match the local regeneration of make_shapes(6000, seed=0); (split, n_train, n_val) seen: [('dev', 5000, 1000), ('full', 6000, 0)]",
+  "details": {
+   "mismatches": [],
+   "fingerprints": {
+    "dev": "6fa3016844d9e0babaf7bd2328ec0a08ef939528180fa1d0b0b07bdc96ed8142",
+    "full": "b9cd619e7c700b3c7c9035b0b49763f2b6d44e08a02e3b972d0face1f5658ece"
+   }
+  }
+ },
+ {
+  "id": "C2",
+  "title": "Fixed, stratified, disjoint validation split used by every development run",
+  "status": "PASS",
+  "summary": "5000 / 1000 split (seed 4216), class counts {'pool': [2003, 2015, 1982], 'validation': [334, 336, 330]}; the saved validation indices of all 193 development runs equal the split",
+  "details": {
+   "problems": [],
+   "class_counts": {
+    "pool": [
+     2003,
+     2015,
+     1982
+    ],
+    "validation": [
+     334,
+     336,
+     330
+    ]
+   }
+  }
+ },
+ {
+  "id": "C3",
+  "title": "Test set used only through the logged loader; no overlap with training labels",
+  "status": "PASS",
+  "summary": "23 code references to the test seed, 0 unexpected. Expected: the unchanged baseline and three Phase 1 scripts (descriptive, no model selection), the locked loader and its two callers, a unit test, and the application generator, which refuses the seed; 0 of 1000 test labels equal a training label",
+  "details": {
+   "references": [
+    "analysis.py:13: training images = make_shapes(6000, seed=0), test images = make_shapes(1000, seed=1).",
+    "analysis.py:36: TEST_N, TEST_SEED = 1000, 1",
+    "analysis.py:397: Xte, yte, Bte = make_shapes(TEST_N, seed=TEST_SEED)",
+    "analysis.py:400: ('test', (Xte, yte, Bte), (TEST_N, TEST_SEED))]:",
+    "analysis.py:408: te, mte = replay_and_measure(Xte, yte, Bte, TEST_SEED)",
+    "analysis.py:419: 'train_call': f'make_shapes({TRAIN_N}, seed={TRAIN_SEED})', 'test_call': f'make_shapes({TEST_N}, seed={TEST_SE",
+    "baseline.py:8: * Training images: make_shapes(6000, seed=0). Test images: make_shapes(1000, seed=1)",
+    "baseline.py:22: Xte, yte, Bte = make_shapes(1000, seed=1)",
+    "dashboard/views/dataset_explorer.py:37: c[0].metric('Training images', '6,000', help='Plus 1000 locked test images (make_shapes(1000, seed=1))')",
+    "enhanced.py:13: 5. evaluate on the 1000 test images (make_shapes(1000, seed=1)) with the four metrics of",
+    "enhanced.py:95: X, y, B = data.load_test('enhanced.py end-to-end run')",
+    "final_evaluation.py:13: * the test set (make_shapes(1000, seed=1)) is loaded only through shapevision.data.load_test,",
+    "final_evaluation.py:130: X, y, B = data.load_test('final evaluation of all frozen models (final_evaluation.py --evaluate)')",
+    "reproduce_baseline.py:111: 'random_seeds': {'training images': 'make_shapes(6000, seed=0)', 'test images': 'make_shapes(1000, seed=1)',",
+    "shapevision/data.py:4: baseline.py: training pool make_shapes(6000, seed=0), test set make_shapes(1000, seed=1).",
+    "shapevision/data.py:10: * load_test() is the only way project code reads the test images: it refuses until the",
+    "shapevision/data.py:30: TEST_SEED, N_TEST = 1, 1000                    # as in baseline.py (never used for training or tuning)",
+    "shapevision/data.py:84: def load_test(purpose):",
+    "shapevision/data.py:85: \"\"\"Return make_shapes(1000, seed=1). Only allowed after the decisions are frozen; logged.\"\"\"",
+    "shapevision/data.py:92: return make_shapes(N_TEST, seed=TEST_SEED)",
+    "shapevision_ai/synthetic.py:12: - seed 1 is the test stream (make_shapes(1000, seed=1)).",
+    "shapevision_ai/synthetic.py:22: RESERVED_SEEDS = {0: 'training images (make_shapes(6000, seed=0))', 1: 'test images (make_shapes(1000, seed=1)",
+    "tests/test_core.py:54: data.load_test('unit test')"
+   ],
+   "unexpected": [],
+   "roles": {
+    "baseline.py": "course baseline (evaluates on the test set by design; unchanged)",
+    "reproduce_baseline.py": "Phase 1: runs the unchanged baseline.py",
+    "verify_metrics.py": "Phase 1: independent re-computation of the baseline metrics",
+    "analysis.py": "Phase 1, Task 1: data-set statistics and integrity checks (no model involved)",
+    "shapevision/data.py": "the locked loader (refuses before the freeze, logs every access)",
+    "final_evaluation.py": "the single logged evaluation",
+    "enhanced.py": "end-to-end reproduction; reads the test set only through the logged loader",
+    "tests/": "unit test of the lock (skips after the freeze)",
+    "shapevision_ai/synthetic.py": "the application generator: names seed 1 only to refuse it (checked below)",
+    "dashboard/views/dataset_explorer.py": "a help text that explains why the test images are not shown"
+   },
+   "duplicate_labels": 0
+  }
+ },
+ {
+  "id": "D1",
+  "title": "Pre-registered keep/reject rule re-applied to every judged comparison",
+  "status": "PASS",
+  "summary": "45/45 recorded decisions reproduced from the run records; 7 two-seed screening runs are not judged by the rule (checked in D1b)",
+  "details": {
+   "mismatches": [],
+   "comparisons": [
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_epochs30",
+     "reference": "p2_baseline",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 5,
+     "delta": 0.06611660718917844,
+     "se": 0.00825716599065945
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_earlystop",
+     "reference": "p2_epochs30",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 5,
+     "delta": 0.012266314029693581,
+     "se": 0.004315277469426441
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_cosine",
+     "reference": "p2_baseline",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.002239565054575565,
+     "se": 0.013799777375811473
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_adamw",
+     "reference": "p2_epochs30",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.0016890764236450195,
+     "se": 0.016754629650017474
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_boxw1",
+     "reference": "p2_baseline",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.06230042378107703,
+     "se": 0.014573912205450313
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_boxw2",
+     "reference": "p2_baseline",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.022447745005289677,
+     "se": 0.021274320251501656
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_boxw10",
+     "reference": "p2_baseline",
+     "recorded": "no clear benefit",
+     "recomputed": "no clear benefit",
+     "n": 5,
+     "delta": 0.014597082138061435,
+     "se": 0.011012435279404532
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_boxw20",
+     "reference": "p2_baseline",
+     "recorded": "no clear benefit",
+     "recomputed": "no clear benefit",
+     "n": 5,
+     "delta": 0.018929052352905207,
+     "se": 0.0116108953723992
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_giou",
+     "reference": "p2_baseline",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 5,
+     "delta": 0.035081684589385986,
+     "se": 0.011007045274461443
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_diou",
+     "reference": "p2_baseline",
+     "recorded": "reject (accuracy)",
+     "recomputed": "reject (accuracy)",
+     "n": 3,
+     "delta": 0.03144294023513794,
+     "se": 0.013675381324686828
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_sl1_giou",
+     "reference": "p2_baseline",
+     "recorded": "reject (accuracy)",
+     "recomputed": "reject (accuracy)",
+     "n": 3,
+     "delta": 0.045006056626637814,
+     "se": 0.016634076347707815
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_bn",
+     "reference": "p2_baseline",
+     "recorded": "reject (accuracy)",
+     "recomputed": "reject (accuracy)",
+     "n": 3,
+     "delta": -0.15702611207962036,
+     "se": 0.0621596217529647
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_coordconv",
+     "reference": "p2_baseline",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.03588189681371046,
+     "se": 0.02056819338697611
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_softargmax",
+     "reference": "p2_baseline",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.046034276485443115,
+     "se": 0.014009486962812246
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_hflip",
+     "reference": "p2_baseline",
+     "recorded": "no clear benefit",
+     "recomputed": "no clear benefit",
+     "n": 5,
+     "delta": 0.004480707645416193,
+     "se": 0.007794623955495813
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_hvflip",
+     "reference": "p2_baseline",
+     "recorded": "reject (accuracy)",
+     "recomputed": "reject (accuracy)",
+     "n": 3,
+     "delta": -0.017489850521087646,
+     "se": 0.012770628488830475
+    },
+    {
+     "table": "outputs/phase2/phase2_comparison.csv",
+     "config": "p2_square",
+     "reference": "p2_baseline",
+     "recorded": "keep (free; effect within noise)",
+     "recomputed": "keep (free; effect within noise)",
+     "n": 5,
+     "delta": 0.0017324209213256392,
+     "se": 0.010050428303157395
+    },
+    {
+     "table": "outputs/phase3/phase3_stageA.csv",
+     "config": "p3_cos",
+     "reference": "p2_epochs30",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.019243359565734863,
+     "se": 0.007468337212537396
+    },
+    {
+     "table": "outputs/phase3/phase3_stageA.csv",
+     "config": "p3_sa",
+     "reference": "p2_epochs30",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.03704887628555298,
+     "se": 0.008066555386542922
+    },
+    {
+     "table": "outputs/phase3/phase3_stageA.csv",
+     "config": "p3_giou",
+     "reference": "p2_epochs30",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.02702353398005164,
+     "se": 0.009693686425604045
+    },
+    {
+     "table": "outputs/phase3/phase3_stageA.csv",
+     "config": "p3_sl1giou",
+     "reference": "p2_epochs30",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.031810879707336426,
+     "se": 0.006967464530185549
+    },
+    {
+     "table": "outputs/phase3/phase3_stageA.csv",
+     "config": "p3_hflip",
+     "reference": "p2_epochs30",
+     "recorded": "no clear benefit",
+     "recomputed": "no clear benefit",
+     "n": 5,
+     "delta": 0.0032990694046020064,
+     "se": 0.006726801679456889
+    },
+    {
+     "table": "outputs/phase3/phase3_stageA.csv",
+     "config": "p3_cos_bn",
+     "reference": "p3_cos",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.021075646082560295,
+     "se": 0.0057587072192459504
+    },
+    {
+     "table": "outputs/phase3/phase3_stageB.csv",
+     "config": "p3_comb",
+     "reference": "p2_epochs30",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 5,
+     "delta": 0.05815989971160884,
+     "se": 0.004335384730756666
+    },
+    {
+     "table": "outputs/phase3/phase3_stageB.csv",
+     "config": "p3_comb_giou",
+     "reference": "p3_comb",
+     "recorded": "no clear benefit",
+     "recomputed": "no clear benefit",
+     "n": 5,
+     "delta": 0.0004391670227050781,
+     "se": 0.0021663944789765467
+    },
+    {
+     "table": "outputs/phase3/phase3_stageB.csv",
+     "config": "p3_comb_hflip",
+     "reference": "p3_comb",
+     "recorded": "no clear benefit",
+     "recomputed": "no clear benefit",
+     "n": 5,
+     "delta": 0.00218278169631958,
+     "se": 0.0016400771298304595
+    },
+    {
+     "table": "outputs/phase3/phase3_stageB.csv",
+     "config": "p3_loo_cos",
+     "reference": "p3_comb",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 5,
+     "delta": -0.013324117660522439,
+     "se": 0.004895501550675931
+    },
+    {
+     "table": "outputs/phase3/phase3_stageB.csv",
+     "config": "p3_loo_sa",
+     "reference": "p3_comb",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 5,
+     "delta": -0.0011001706123351385,
+     "se": 0.002496659453322091
+    },
+    {
+     "table": "outputs/phase3/phase3_stageB.csv",
+     "config": "p3_loo_giou",
+     "reference": "p3_comb",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 5,
+     "delta": -0.023539388179779075,
+     "se": 0.0016182401396624734
+    },
+    {
+     "table": "outputs/phase3/phase3_stageC.csv",
+     "config": "p3_hp_ep60",
+     "reference": "p3_comb",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.012084424495697021,
+     "se": 0.0008859042969231597
+    },
+    {
+     "table": "outputs/phase3/phase3_stageC.csv",
+     "config": "p3_hp_bs32",
+     "reference": "p3_comb",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.009632766246795654,
+     "se": 0.0024185513936838994
+    },
+    {
+     "table": "outputs/phase3/phase3_stageC.csv",
+     "config": "p3_hp_deep",
+     "reference": "p3_comb",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.018931428591410282,
+     "se": 0.0018564644554383111
+    },
+    {
+     "table": "outputs/phase3/phase3_stageD.csv",
+     "config": "p3_d",
+     "reference": "p3_comb",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.026730259259541755,
+     "se": 0.0006281686756385607
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_s25_regress",
+     "reference": "p4_s25",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.6029412100712459,
+     "se": 0.04243336173551734
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_s25_regress_cc",
+     "reference": "p4_s25_regress",
+     "recorded": "reject (accuracy)",
+     "recomputed": "reject (accuracy)",
+     "n": 3,
+     "delta": 0.38711056609948474,
+     "se": 0.04249544193919063
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_s50_kd",
+     "reference": "p4_s50",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.022402207056681278,
+     "se": 0.007485067091489212
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_s25_kd",
+     "reference": "p4_s25",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.03830784559249878,
+     "se": 0.011505132615066672
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_d25_kd",
+     "reference": "p4_d25",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.028988758722941044,
+     "se": 0.0208778492957534
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_n7_kd",
+     "reference": "p4_n7",
+     "recorded": "inconclusive",
+     "recomputed": "inconclusive",
+     "n": 3,
+     "delta": 0.003665169080098507,
+     "se": 0.036008793399047626
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_sep_kd",
+     "reference": "p4_sep",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.06386623779932654,
+     "se": 0.03248656024106277
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_s25_cls5",
+     "reference": "p4_s25",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.0367467999458313,
+     "se": 0.015375467779773264
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_d25_cls5",
+     "reference": "p4_d25",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.018301983674367195,
+     "se": 0.01455026539202261
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_n7_cls5",
+     "reference": "p4_n7",
+     "recorded": "inconclusive",
+     "recomputed": "inconclusive",
+     "n": 3,
+     "delta": 0.02352350950241089,
+     "se": 0.02731665117722178
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_sep_cls5",
+     "reference": "p4_sep",
+     "recorded": "reject",
+     "recomputed": "reject",
+     "n": 3,
+     "delta": -0.04490584135055542,
+     "se": 0.05453397571024298
+    },
+    {
+     "table": "outputs/phase4/phase4_comparison.csv",
+     "config": "p4_s50_long",
+     "reference": "p4_s50",
+     "recorded": "keep",
+     "recomputed": "keep",
+     "n": 3,
+     "delta": 0.019143422444661495,
+     "se": 0.00239885253638005
+    }
+   ],
+   "screening": [
+    "p3_hp_lr2e3",
+    "p3_hp_lr5e4",
+    "p3_hp_bs128",
+    "p3_hp_giou1",
+    "p3_hp_giou4",
+    "p3_hp_l1w10",
+    "p3_hp_wide"
+   ]
+  }
+ },
+ {
+  "id": "D1b",
+  "title": "Stage C screening: the three largest 2-seed gains were completed",
+  "status": "PASS",
+  "summary": "ranking by paired gain on seeds 0-1: p3_hp_deep +0.0186, p3_hp_ep60 +0.0116, p3_hp_bs32 +0.0098, p3_hp_wide +0.0089, p3_hp_lr2e3 +0.0084; completed to 3 seeds: ['p3_hp_bs32', 'p3_hp_deep', 'p3_hp_ep60']",
+  "details": {
+   "ranking": [
+    {
+     "config": "p3_hp_deep",
+     "gain_seeds_0_1": 0.018646180629730225,
+     "seeds": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "config": "p3_hp_ep60",
+     "gain_seeds_0_1": 0.011551380157470703,
+     "seeds": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "config": "p3_hp_bs32",
+     "gain_seeds_0_1": 0.009774982929229736,
+     "seeds": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "config": "p3_hp_wide",
+     "gain_seeds_0_1": 0.00885668396949768,
+     "seeds": [
+      0,
+      1
+     ]
+    },
+    {
+     "config": "p3_hp_lr2e3",
+     "gain_seeds_0_1": 0.008357018232345581,
+     "seeds": [
+      0,
+      1
+     ]
+    },
+    {
+     "config": "p3_hp_l1w10",
+     "gain_seeds_0_1": -0.001106172800064087,
+     "seeds": [
+      0,
+      1
+     ]
+    },
+    {
+     "config": "p3_hp_giou4",
+     "gain_seeds_0_1": -0.0013728737831115723,
+     "seeds": [
+      0,
+      1
+     ]
+    },
+    {
+     "config": "p3_hp_giou1",
+     "gain_seeds_0_1": -0.0016362667083740234,
+     "seeds": [
+      0,
+      1
+     ]
+    },
+    {
+     "config": "p3_hp_lr5e4",
+     "gain_seeds_0_1": -0.013265401124954224,
+     "seeds": [
+      0,
+      1
+     ]
+    },
+    {
+     "config": "p3_hp_bs128",
+     "gain_seeds_0_1": -0.016231656074523926,
+     "seeds": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "D2",
+  "title": "Teacher rule (highest validation IoU among C, kept stage-C changes and stage D)",
+  "status": "PASS",
+  "summary": "rule gives p3_d; recorded p3_d (validation mean IoU 0.9590)",
+  "details": {
+   "candidates": [
+    {
+     "config": "p3_comb",
+     "mean_IoU": 0.9322856863339742,
+     "class_accuracy": 0.9979999999999999
+    },
+    {
+     "config": "p3_hp_ep60",
+     "mean_IoU": 0.9443701108296713,
+     "class_accuracy": 0.9983333333333334
+    },
+    {
+     "config": "p3_hp_bs32",
+     "mean_IoU": 0.9419184525807699,
+     "class_accuracy": 0.999
+    },
+    {
+     "config": "p3_hp_deep",
+     "mean_IoU": 0.9512171149253845,
+     "class_accuracy": 0.9996666666666667
+    },
+    {
+     "config": "p3_d",
+     "mean_IoU": 0.959015945593516,
+     "class_accuracy": 0.9996666666666667
+    }
+   ]
+  }
+ },
+ {
+  "id": "D3",
+  "title": "Phase 4 deployment rule (smallest model with val. IoU >= 0.90, within 0.010 of the best, acc. >= 0.99)",
+  "status": "PASS",
+  "summary": "best = p3_d (0.9590); eligible ['p4_s50_long'] -> p4_s50_long (recorded p4_s50_long). Reading \"best compact model\" gives p4_s50_long. Before p4_s50_long existed: vs teacher -> none; vs best compact (0.9360) -> p4_s50",
+  "details": {
+   "table": [
+    {
+     "config": "p2_baseline",
+     "parameters": 548615,
+     "val_mean_IoU": 0.8065792202949524,
+     "val_sd": 0.0160378681703358,
+     "val_accuracy": 0.9984,
+     "n": 5,
+     "phase4": false
+    },
+    {
+     "config": "p3_comb",
+     "parameters": 548422,
+     "val_mean_IoU": 0.9308557271957397,
+     "val_sd": 0.0032073459870966955,
+     "val_accuracy": 0.9974000000000001,
+     "n": 5,
+     "phase4": false
+    },
+    {
+     "config": "p3_d",
+     "parameters": 596918,
+     "val_mean_IoU": 0.959015945593516,
+     "val_sd": 0.0004106313499385025,
+     "val_accuracy": 0.9996666666666667,
+     "n": 3,
+     "phase4": false
+    },
+    {
+     "config": "p4_s150",
+     "parameters": 155206,
+     "val_mean_IoU": 0.9359767635663351,
+     "val_sd": 0.0035776522930700432,
+     "val_accuracy": 0.9996666666666667,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s75",
+     "parameters": 72806,
+     "val_mean_IoU": 0.9301692048708597,
+     "val_sd": 0.0034047602399761337,
+     "val_accuracy": 0.9963333333333333,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s50",
+     "parameters": 44326,
+     "val_mean_IoU": 0.9314312140146891,
+     "val_sd": 0.003158396321908822,
+     "val_accuracy": 0.995,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s25",
+     "parameters": 25606,
+     "val_mean_IoU": 0.9084599018096924,
+     "val_sd": 0.015418236354265986,
+     "val_accuracy": 0.726,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_d25",
+     "parameters": 25910,
+     "val_mean_IoU": 0.9201110402743021,
+     "val_sd": 0.00271664715939679,
+     "val_accuracy": 0.7223333333333333,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_n7",
+     "parameters": 7142,
+     "val_mean_IoU": 0.8489267230033875,
+     "val_sd": 0.04386562959895404,
+     "val_accuracy": 0.5573333333333333,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_sep",
+     "parameters": 5606,
+     "val_mean_IoU": 0.8802962899208069,
+     "val_sd": 0.024290208084964713,
+     "val_accuracy": 0.49300000000000005,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s25_regress",
+     "parameters": 25607,
+     "val_mean_IoU": 0.30551869173844654,
+     "val_sd": 0.0718613147128258,
+     "val_accuracy": 0.9950000000000001,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s25_regress_cc",
+     "parameters": 25895,
+     "val_mean_IoU": 0.6926292578379313,
+     "val_sd": 0.015922914449483627,
+     "val_accuracy": 0.478,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s50_kd",
+     "parameters": 44326,
+     "val_mean_IoU": 0.9090290069580078,
+     "val_sd": 0.012573910321218181,
+     "val_accuracy": 0.9986666666666667,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s25_kd",
+     "parameters": 25606,
+     "val_mean_IoU": 0.8701520562171936,
+     "val_sd": 0.012624667013224681,
+     "val_accuracy": 0.9900000000000001,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_d25_kd",
+     "parameters": 25910,
+     "val_mean_IoU": 0.8911222815513611,
+     "val_sd": 0.0360593067301621,
+     "val_accuracy": 0.9986666666666667,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_n7_kd",
+     "parameters": 7142,
+     "val_mean_IoU": 0.852591892083486,
+     "val_sd": 0.04433628475699396,
+     "val_accuracy": 0.7766666666666667,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_sep_kd",
+     "parameters": 5606,
+     "val_mean_IoU": 0.8164300521214803,
+     "val_sd": 0.05075544877230145,
+     "val_accuracy": 0.96,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s25_cls5",
+     "parameters": 25606,
+     "val_mean_IoU": 0.8717131018638611,
+     "val_sd": 0.02171388993396918,
+     "val_accuracy": 0.993,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_d25_cls5",
+     "parameters": 25910,
+     "val_mean_IoU": 0.9018090565999349,
+     "val_sd": 0.025054949553854903,
+     "val_accuracy": 0.999,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_n7_cls5",
+     "parameters": 7142,
+     "val_mean_IoU": 0.8724502325057983,
+     "val_sd": 0.017731464533461493,
+     "val_accuracy": 0.9063333333333333,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_sep_cls5",
+     "parameters": 5606,
+     "val_mean_IoU": 0.8353904485702515,
+     "val_sd": 0.09127896423319684,
+     "val_accuracy": 0.84,
+     "n": 3,
+     "phase4": true
+    },
+    {
+     "config": "p4_s50_long",
+     "parameters": 44326,
+     "val_mean_IoU": 0.9505746364593506,
+     "val_sd": 0.002699632039305324,
+     "val_accuracy": 0.999,
+     "n": 3,
+     "phase4": true
+    }
+   ],
+   "best": 0.959015945593516,
+   "eligible": [
+    "p4_s50_long"
+   ],
+   "recommended": "p4_s50_long",
+   "reading_best_student": "p4_s50_long",
+   "before_long_vs_teacher": [],
+   "before_long_vs_student": [
+    "p4_s50",
+    "p4_s75",
+    "p4_s150"
+   ]
+  }
+ },
+ {
+  "id": "D4",
+  "title": "INT8 deployment rule (validation drop <= 0.005, accuracy >= 0.99)",
+  "status": "PASS",
+  "summary": "p4_s50_long: FP32 0.9506 -> INT8 0.9455 (drop 0.0051, seeds [0, 1, 2]), INT8 accuracy 0.9990: rule failed; INT8 deployed = False",
+  "details": {
+   "drop": 0.005090666666666577,
+   "int8_accuracy": 0.999,
+   "per_seed": [
+    {
+     "seed": 0,
+     "onnx_fp32_mean_IoU": 0.952354,
+     "onnx_int8_mean_IoU": 0.948262
+    },
+    {
+     "seed": 1,
+     "onnx_fp32_mean_IoU": 0.947468,
+     "onnx_int8_mean_IoU": 0.941688
+    },
+    {
+     "seed": 2,
+     "onnx_fp32_mean_IoU": 0.951901,
+     "onnx_int8_mean_IoU": 0.946501
+    }
+   ]
+  }
+ },
+ {
+  "id": "E1",
+  "title": "Configurations reproducible (configs/ = registry; each run kept its exact configuration)",
+  "status": "PASS",
+  "summary": "configs/ in sync: True; 327/327 run configurations match their recorded hash; 0 differ from the current registry",
+  "details": {
+   "differences": [],
+   "n_differ": 0,
+   "hash_mismatch": [],
+   "environments": {
+    "modal | cpu | 2.15.0+cu132 | 2.5.5": 149,
+    "local | cpu | 2.15.0+cpu | 2.5.5": 45,
+    "modal | Tesla T4 | 2.15.0+cu132 | 2.5.5": 133
+   },
+   "check_output": "configs up to date\n"
+  }
+ },
+ {
+  "id": "F1",
+  "title": "Parameter counts, MACs and file sizes",
+  "status": "PASS",
+  "summary": "recommended: 44,326 parameters (91.9% fewer than 548,615), 10.06 M MACs; FP32 theory 177,304 B vs ONNX file 184,215 B (179.9 KiB); INT8 theory 44,326 B vs file 62,979 B (61.5 KiB, weight tensors 49,631 B)",
+  "details": {
+   "models": [
+    {
+     "role": "teacher",
+     "config": "p3_d",
+     "parameters": 596918,
+     "MACs": 38880384,
+     "fp32_theory_bytes": 2387672,
+     "int8_theory_bytes": 596918,
+     "pytorch_bytes": 2394625,
+     "onnx_fp32_bytes": 2395674,
+     "onnx_int8_bytes": 623031,
+     "onnx_fp32_weight_bytes": 2389760,
+     "onnx_int8_weight_bytes": 604829
+    },
+    {
+     "role": "recommended",
+     "config": "p4_s50_long",
+     "parameters": 44326,
+     "MACs": 10064784,
+     "fp32_theory_bytes": 177304,
+     "int8_theory_bytes": 44326,
+     "pytorch_bytes": 182605,
+     "onnx_fp32_bytes": 184215,
+     "onnx_int8_bytes": 62979,
+     "onnx_fp32_weight_bytes": 179376,
+     "onnx_int8_weight_bytes": 49631
+    }
+   ],
+   "ratios": {
+    "parameter_reduction_vs_baseline": 0.9192038132387922,
+    "fp32_file_reduction_vs_baseline_onnx": 0.9161904042642053,
+    "baseline_params": 548615,
+    "baseline_onnx_bytes": 2198018,
+    "macs_baseline": 10552192,
+    "macs_reduction_vs_baseline": 0.0461902133698856
+   },
+   "problems": []
+  }
+ },
+ {
+  "id": "F2",
+  "title": "ONNX files valid, path-free, and equal to PyTorch (64 demo images, seed 2026)",
+  "status": "PASS",
+  "summary": "recommended.onnx: max box diff 1.5e-05 px, class agreement 1.000; recommended_int8.onnx: max box diff 4.8e-01 px, class agreement 1.000; teacher.onnx: max box diff 2.3e-05 px, class agreement 1.000; teacher_int8.onnx: max box diff 6.1e-01 px, class agreement 1.000",
+  "details": {
+   "files": [
+    {
+     "file": "models/recommended.onnx",
+     "opset": [
+      18
+     ],
+     "inputs": [
+      [
+       "image",
+       [
+        "batch",
+        1,
+        64,
+        64
+       ],
+       1
+      ]
+     ],
+     "outputs": [
+      [
+       "logits",
+       [
+        "batch",
+        3
+       ]
+      ],
+      [
+       "box",
+       [
+        "batch",
+        4
+       ]
+      ]
+     ],
+     "debug_metadata_entries": 0,
+     "contains_paths": false,
+     "max_abs_box_diff_px_vs_pytorch": 1.52587890625e-05,
+     "class_agreement_vs_pytorch": 1.0,
+     "max_abs_logit_diff": 1.1444091796875e-05
+    },
+    {
+     "file": "models/recommended_int8.onnx",
+     "opset": [
+      18
+     ],
+     "inputs": [
+      [
+       "image",
+       [
+        "batch",
+        1,
+        64,
+        64
+       ],
+       1
+      ]
+     ],
+     "outputs": [
+      [
+       "logits",
+       [
+        "batch",
+        3
+       ]
+      ],
+      [
+       "box",
+       [
+        "batch",
+        4
+       ]
+      ]
+     ],
+     "debug_metadata_entries": 0,
+     "contains_paths": false,
+     "max_abs_box_diff_px_vs_pytorch": 0.48443031311035156,
+     "class_agreement_vs_pytorch": 1.0,
+     "max_abs_logit_diff": 0.5589327216148376
+    },
+    {
+     "file": "models/teacher.onnx",
+     "opset": [
+      18
+     ],
+     "inputs": [
+      [
+       "image",
+       [
+        "batch",
+        1,
+        64,
+        64
+       ],
+       1
+      ]
+     ],
+     "outputs": [
+      [
+       "logits",
+       [
+        "batch",
+        3
+       ]
+      ],
+      [
+       "box",
+       [
+        "batch",
+        4
+       ]
+      ]
+     ],
+     "debug_metadata_entries": 0,
+     "contains_paths": false,
+     "max_abs_box_diff_px_vs_pytorch": 2.288818359375e-05,
+     "class_agreement_vs_pytorch": 1.0,
+     "max_abs_logit_diff": 4.76837158203125e-06
+    },
+    {
+     "file": "models/teacher_int8.onnx",
+     "opset": [
+      18
+     ],
+     "inputs": [
+      [
+       "image",
+       [
+        "batch",
+        1,
+        64,
+        64
+       ],
+       1
+      ]
+     ],
+     "outputs": [
+      [
+       "logits",
+       [
+        "batch",
+        3
+       ]
+      ],
+      [
+       "box",
+       [
+        "batch",
+        4
+       ]
+      ]
+     ],
+     "debug_metadata_entries": 0,
+     "contains_paths": false,
+     "max_abs_box_diff_px_vs_pytorch": 0.6080360412597656,
+     "class_agreement_vs_pytorch": 1.0,
+     "max_abs_logit_diff": 0.47983217239379883
+    }
+   ],
+   "problems": []
+  }
+ },
+ {
+  "id": "F3",
+  "title": "Latency of the deployed file re-measured (ONNX Runtime, batch 1, 1 thread)",
+  "status": "PASS",
+  "summary": "now 0.181 ms median (0.215 ms p95, 5374 img/s batch 256) vs recorded 0.148 ms",
+  "details": {
+   "now": {
+    "median_ms": 0.1812,
+    "p95_ms": 0.21473499999999998,
+    "mean_ms": 0.1758534,
+    "throughput_img_s": 5373.816081144623
+   },
+   "recorded_ms": 0.1482
+  }
+ },
+ {
+  "id": "G1",
+  "title": "Modal expenditure within the 5 USD budget",
+  "status": "PASS",
+  "summary": "33 ledger entries, 488 container jobs {'none': 352, 'T4': 136}; ledger estimate 3.313 USD; billed app costs 1.2148 (first workspace) + 1.0127 (second) = 2.2275 USD",
+  "details": {
+   "ledger_estimate": 3.3125999999999998,
+   "actual": 2.2275,
+   "jobs_by_gpu": {
+    "none": 352,
+    "T4": 136
+   }
+  }
+ },
+ {
+  "id": "H1",
+  "title": "Headline numbers present and consistent in the main documents",
+  "status": "PASS",
+  "summary": "29 of 33 (document, claim) pairs present; 0 contradicting values",
+  "details": {
+   "presence": {
+    "README.md": {
+     "deployed test mean IoU 0.954": true,
+     "three-seed test mean 0.952": true,
+     "recommended parameters 44,326": true,
+     "parameter reduction 91.9 %": false,
+     "ONNX FP32 about 180 kB": true,
+     "latency 0.15 ms": true,
+     "baseline test mean IoU 0.836": true,
+     "reproduced baseline 0.8385": true,
+     "teacher test mean IoU 0.960": true,
+     "actual Modal cost 2.23 USD": true,
+     "INT8 file 61.5 kB": false
+    },
+    "HANDOFF.md": {
+     "deployed test mean IoU 0.954": true,
+     "three-seed test mean 0.952": true,
+     "recommended parameters 44,326": true,
+     "parameter reduction 91.9 %": true,
+     "ONNX FP32 about 180 kB": true,
+     "latency 0.15 ms": true,
+     "baseline test mean IoU 0.836": true,
+     "reproduced baseline 0.8385": true,
+     "teacher test mean IoU 0.960": true,
+     "actual Modal cost 2.23 USD": true,
+     "INT8 file 61.5 kB": true
+    },
+    "docs/PHASE_4_RESULTS.md": {
+     "deployed test mean IoU 0.954": true,
+     "three-seed test mean 0.952": true,
+     "recommended parameters 44,326": true,
+     "parameter reduction 91.9 %": true,
+     "ONNX FP32 about 180 kB": true,
+     "latency 0.15 ms": true,
+     "baseline test mean IoU 0.836": true,
+     "reproduced baseline 0.8385": false,
+     "teacher test mean IoU 0.960": true,
+     "actual Modal cost 2.23 USD": false,
+     "INT8 file 61.5 kB": true
+    }
+   },
+   "missing": [
+    "README.md: parameter reduction 91.9 %",
+    "README.md: INT8 file 61.5 kB",
+    "docs/PHASE_4_RESULTS.md: reproduced baseline 0.8385",
+    "docs/PHASE_4_RESULTS.md: actual Modal cost 2.23 USD"
+   ],
+   "contradictions": [],
+   "values": {
+    "deployed test mean IoU": 0.9539,
+    "three-seed mean": 0.9523,
+    "parameter reduction": 91.9
+   }
+  }
+ },
+ {
+  "id": "I1",
+  "title": "Privacy and secrets scan (all project files except environments and built packages)",
+  "status": "WARN",
+  "summary": "1884 files (628 MB) scanned; no credentials; 31 files contain the home folder path or user name of this computer; 21 files contain cloud account names (raw logs and records; the submission package holds redacted copies)",
+  "details": {
+   "hits": {
+    "private pattern 2": {
+     "DEVELOPMENT_PLAN.md": 2,
+     "HANDOFF.md": 3,
+     "outputs/modal/bench_cpu.log": 3,
+     "outputs/modal/bench_t4.log": 3,
+     "outputs/modal/p3d_dev_console.log": 3,
+     "outputs/modal/p3d_full_console.log": 3,
+     "outputs/modal/p3_full_console.log": 3,
+     "outputs/modal/p4_dev_console.log": 3,
+     "outputs/modal/p4_full_console.log": 3,
+     "outputs/modal/p4_kd_dev_console.log": 3,
+     "outputs/modal/p4_long_dev_console.log": 3,
+     "outputs/modal/p4_long_full_console.log": 3,
+     "outputs/modal/smoke_new_workspace_t4.log": 3,
+     "outputs/modal/timing_console.log": 3,
+     "outputs/modal/usage_ledger.jsonl": 28
+    },
+    "private pattern 1": {
+     "HANDOFF.md": 1,
+     "outputs/modal_smoke_console.log": 1,
+     "outputs/modal/phase2_dev_console.log": 2,
+     "outputs/modal/phase2_full_console.log": 2,
+     "outputs/modal/phase2_seeds34_console.log": 2,
+     "outputs/modal/phase3a_console.log": 2,
+     "outputs/modal/phase3b_console.log": 1
+    },
+    "user name": {
+     "outputs/baseline/environment.json": 1,
+     "outputs/baseline/run_1.log": 2,
+     "outputs/baseline/run_2.log": 2,
+     "outputs/baseline/seed_runs/seed_0/console.log": 1,
+     "outputs/baseline/seed_runs/seed_1/console.log": 1,
+     "outputs/baseline/seed_runs/seed_2/console.log": 1,
+     "outputs/baseline/seed_runs/seed_3/console.log": 1,
+     "outputs/baseline/seed_runs/seed_4/console.log": 1,
+     "outputs/baseline/seed_runs/seed_5/console.log": 1,
+     "outputs/baseline/seed_runs/seed_6/console.log": 1,
+     "outputs/baseline/seed_runs/seed_7/console.log": 1,
+     "outputs/baseline/seed_runs/seed_8/console.log": 1,
+     "outputs/baseline/seed_runs/seed_9/console.log": 1,
+     "outputs/final/tables_console.txt": 1,
+     "outputs/modal/bench_cpu.log": 2,
+     "outputs/modal/bench_t4.log": 2,
+     "outputs/modal/p3d_dev_console.log": 2,
+     "outputs/modal/p3d_full_console.log": 2,
+     "outputs/modal/p3_full_console.log": 2,
+     "outputs/modal/p4_dev_console.log": 2,
+     "outputs/modal/p4_full_console.log": 2,
+     "outputs/modal/p4_kd_dev_console.log": 2,
+     "outputs/modal/p4_long_dev_console.log": 2,
+     "outputs/modal/p4_long_full_console.log": 2,
+     "outputs/modal/phase2_dev_console.log": 2,
+     "outputs/modal/phase2_full_console.log": 2,
+     "outputs/modal/phase2_seeds34_console.log": 2,
+     "outputs/modal/phase3a_console.log": 2,
+     "outputs/modal/phase3b_console.log": 20,
+     "outputs/modal/smoke_new_workspace_t4.log": 2,
+     "outputs/modal/timing_console.log": 2
+    },
+    "home folder path": {
+     "outputs/baseline/run_1.log": 2,
+     "outputs/baseline/run_2.log": 2,
+     "outputs/baseline/seed_runs/seed_0/console.log": 1,
+     "outputs/baseline/seed_runs/seed_1/console.log": 1,
+     "outputs/baseline/seed_runs/seed_2/console.log": 1,
+     "outputs/baseline/seed_runs/seed_3/console.log": 1,
+     "outputs/baseline/seed_runs/seed_4/console.log": 1,
+     "outputs/baseline/seed_runs/seed_5/console.log": 1,
+     "outputs/baseline/seed_runs/seed_6/console.log": 1,
+     "outputs/baseline/seed_runs/seed_7/console.log": 1,
+     "outputs/baseline/seed_runs/seed_8/console.log": 1,
+     "outputs/baseline/seed_runs/seed_9/console.log": 1,
+     "outputs/final/tables_console.txt": 1,
+     "outputs/modal/bench_cpu.log": 2,
+     "outputs/modal/bench_t4.log": 2,
+     "outputs/modal/p3d_dev_console.log": 2,
+     "outputs/modal/p3d_full_console.log": 2,
+     "outputs/modal/p3_full_console.log": 2,
+     "outputs/modal/p4_dev_console.log": 2,
+     "outputs/modal/p4_full_console.log": 2,
+     "outputs/modal/p4_kd_dev_console.log": 2,
+     "outputs/modal/p4_long_dev_console.log": 2,
+     "outputs/modal/p4_long_full_console.log": 2,
+     "outputs/modal/phase2_dev_console.log": 2,
+     "outputs/modal/phase2_full_console.log": 2,
+     "outputs/modal/phase2_seeds34_console.log": 2,
+     "outputs/modal/phase3a_console.log": 2,
+     "outputs/modal/phase3b_console.log": 20,
+     "outputs/modal/smoke_new_workspace_t4.log": 2,
+     "outputs/modal/timing_console.log": 2
+    }
+   }
+  }
+ },
+ {
+  "id": "J1",
+  "title": "Validation vs test (generalisation check; the test numbers were never used for selection)",
+  "status": "INFO",
+  "summary": "test - validation mean IoU ranges from -0.0011 to +0.0298; full-data retrains have 20 % more training images than the development runs",
+  "details": {
+   "rows": [
+    {
+     "config": "p2_baseline",
+     "val_mean_IoU": 0.8066,
+     "val_sd": 0.016,
+     "val_n": 5,
+     "test_mean_IoU": 0.8364,
+     "test_sd": 0.0124,
+     "test_n": 3,
+     "test_minus_val": 0.0298
+    },
+    {
+     "config": "p2_epochs30",
+     "val_mean_IoU": 0.8727,
+     "val_sd": 0.0091,
+     "val_n": 5,
+     "test_mean_IoU": 0.8863,
+     "test_sd": 0.0078,
+     "test_n": 3,
+     "test_minus_val": 0.0136
+    },
+    {
+     "config": "p2_softargmax",
+     "val_mean_IoU": 0.8554,
+     "val_sd": 0.0108,
+     "val_n": 3,
+     "test_mean_IoU": 0.8747,
+     "test_sd": 0.0074,
+     "test_n": 3,
+     "test_minus_val": 0.0192
+    },
+    {
+     "config": "p3_comb",
+     "val_mean_IoU": 0.9309,
+     "val_sd": 0.0032,
+     "val_n": 5,
+     "test_mean_IoU": 0.9347,
+     "test_sd": 0.0019,
+     "test_n": 3,
+     "test_minus_val": 0.0038
+    },
+    {
+     "config": "p3_d",
+     "val_mean_IoU": 0.959,
+     "val_sd": 0.0004,
+     "val_n": 3,
+     "test_mean_IoU": 0.9598,
+     "test_sd": 0.0004,
+     "test_n": 3,
+     "test_minus_val": 0.0007
+    },
+    {
+     "config": "p4_s50",
+     "val_mean_IoU": 0.9314,
+     "val_sd": 0.0032,
+     "val_n": 3,
+     "test_mean_IoU": 0.9348,
+     "test_sd": 0.0022,
+     "test_n": 3,
+     "test_minus_val": 0.0033
+    },
+    {
+     "config": "p4_s50_kd",
+     "val_mean_IoU": 0.909,
+     "val_sd": 0.0126,
+     "val_n": 3,
+     "test_mean_IoU": 0.9079,
+     "test_sd": 0.0026,
+     "test_n": 3,
+     "test_minus_val": -0.0011
+    },
+    {
+     "config": "p4_s50_long",
+     "val_mean_IoU": 0.9506,
+     "val_sd": 0.0027,
+     "val_n": 3,
+     "test_mean_IoU": 0.9523,
+     "test_sd": 0.0024,
+     "test_n": 3,
+     "test_minus_val": 0.0017
+    }
+   ]
+  }
+ }
+]

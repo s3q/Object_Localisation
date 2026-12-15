@@ -95,6 +95,25 @@
 
 The targets (validation): accuracy ≥ 0.99, mean IoU ≥ 0.90, IoU ≥ 0.75 ≥ 0.95. They are research targets; actual outcomes are reported.
 
+**Amendments of 15 Dec 2026, made after the Modal workspace was disabled (Section 6) and before the stage C results were analysed.**
+- **Compute.** All remaining runs train on the local PC (Ryzen 5 7600X, 6 runs in parallel × 2 threads). Training times of these runs are measured under that load and are recorded as such (`concurrent_runs` in `metrics.json`). The training times in the final table are measured separately, one run at a time.
+- **Stage C finalists.** The 3 configurations with the largest 2-seed screening gain are completed to seeds 0–2 and judged with the decision rule against C on the same seeds. Seeds 3–4 are added only if the result is inconclusive, as in Phase 2.
+- **Stage D.** If two or more changes are kept, their combination is run on seeds 0–2.
+- **Teacher.** The configuration with the highest mean validation IoU among C, the kept stage C changes and stage D, subject to the accuracy guard.
+- **Phase 4 student recipe** (revised at 19:12, after the stage C screening had shown that the strongest training changes, 60 epochs and batch size 32, multiply training time; no Phase 4 run existed yet).
+  - The student ladder (sizes, distillation, ablations) uses **C's 30-epoch recipe**, so every student costs about one C run on the local CPU.
+  - The training changes kept in stage C are then tested **once, as a single change on the selected student**, with the same decision rule. If kept, they become part of the recommended model.
+  - Architecture changes (width, depth) define the teacher; for the students they are size choices.
+- **Scheduling, which does not affect any decision.**
+  - Stage D's runs, and its full-data run with seed 0, start together with the finalists' seed-2 runs. They are discarded if fewer than two changes are kept.
+  - Full-data runs never inform a decision.
+- **Full-data retraining for the test evaluation.** Retrained with seeds 0–2:
+  - every Phase 2 configuration (already done on Modal);
+  - every Phase 3 configuration that was kept or is a candidate final model;
+  - every Phase 4 configuration.
+
+  Ablations, rejected Phase 3 changes and screening runs are reported on validation only, and their test columns stay empty.
+
 ## 5. Phase 4 — compression
 
 1. **Students.** Students of about 150k, 75k, 50k and 25k parameters, built from:
@@ -123,13 +142,18 @@ The targets (validation): accuracy ≥ 0.99, mean IoU ≥ 0.90, IoU ≥ 0.75 ≥
 |---|---|
 | Account | Authenticated (profile verified; CLI and client 1.7.0). |
 | Rates | From `modal billing rates`, 15 Dec 2026: T4 $0.54/h, L4 $0.74/h, CPU $0.0473/core-h; memory $0.00000222/GiB-s from the pricing page. |
-| Hardware | T4 by default; L4 only if T4 is unsupported by the PyTorch build. |
+| Hardware | Planned: T4 by default. **Actual: CPU containers** (4 physical cores, 8 threads). The T4 smoke test was refused because the workspace has no payment method. |
 | Budget | $5 cap, enforced by `modal_train.py`. Each launch is refused if the ledger total plus the batch's worst-case cost (jobs × timeout × hourly rate) would exceed the cap. |
 | Ledger and checks | Every batch is logged in `outputs/modal/usage_ledger.jsonl` and compared with `modal billing summary`. |
 | Execution | First a smoke test (1 job, 1 epoch), then batches. `max_containers`, the timeout and the job limit are configurable. `scaledown_window` is 10 s to limit billed idle time. Runs are ephemeral (`modal run`), so no service stays deployed. |
 | Persistence | Modal volume `cs6-shapevision-runs` holds per-run checkpoints, so an interrupted run resumes from its last epoch. Final weights, metrics and predictions are returned and saved locally automatically. Finished runs are skipped on relaunch. |
 | Security | The token stays in `~/.modal.toml`. It is never read, printed or copied into the project. |
 | Recommended | Also set a workspace spend limit in the Modal dashboard (Usage & Billing). |
+| **Outcome (15 Dec 2026)** | Modal's billing report shows about $1.35 for this app, roughly 1.3–1.4× the ledger estimate, because CPU use above the 4-core request is billed. The workspace had only **$1.00** of credit and no payment method, so Modal **disabled the workspace** during Phase 3 stage B. Of that batch, 20 of 32 jobs had finished; the rest were trained locally. Modal is no longer used. The estimate in `modal_train.py` now includes the measured billing factor. |
+| **New workspace (15 Dec 2026, from about 20:10)** | At the user's instruction, all remaining training runs on Modal in the new workspace. The first refusals ("exceeded its spend limit") came from the **old** workspace: the CLI and SDK still used the old profile, because the new token had not been written on this PC. After the user's login, the new profile is active. `modal_train.py` now prints the profile in use, refuses a mismatch with `--workspace`, and records the profile and the container's identity in the ledger. A one-epoch smoke test succeeded in the new workspace. |
+| **Hardware actually used (from about 20:10)** | **T4 + 2 CPU cores**, the cheaper option in a measured 2-epoch benchmark: about $0.0005 per epoch for the stage D model, versus $0.0008 on a 4-core CPU container. Rates are those listed above, multiplied by the billing factor of 1.4. The $5 cap covers **both workspaces together**: the ledger carries the old workspace's actual cost, $1.21. |
+| **Final cost (15 Dec 2026)** | From Modal's billing reports: old workspace $1.21 + new workspace $1.01 = **$2.23 of $5**. The ledger's conservative estimate is $3.31. No app or deployment is left running; only the run volume remains. |
+| Runs per platform | Phase 2 and Phase 3 stages A–B: Modal CPU containers (old workspace). Part of stages A–C and the C/stage-A full retrains: **local CPU** (48 runs, labelled `platform: local`). Stage D, the remaining Phase 3 full retrains and all of Phase 4: **Modal T4** (new workspace). Validation decisions compare runs on the same seeds; the platform changes training time, not the protocol. |
 
 ## 7. Deliverables
 

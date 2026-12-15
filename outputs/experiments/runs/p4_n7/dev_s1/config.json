@@ -1,0 +1,55 @@
+{
+  "name": "p4_n7",
+  "phase": 4,
+  "category": "student",
+  "title": "Student ~7k: narrow trunk 8-16-32, GAP, dense 32",
+  "hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+  "reference": null,
+  "trainable": true,
+  "derived_from": null,
+  "model": {
+    "channels": [
+      8,
+      16,
+      32
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 1,
+    "hidden": 32,
+    "centre": "softargmax",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 5.0,
+    "beta": 0.05,
+    "iou_type": "giou",
+    "iou_weight": 2.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "schedule": "cosine",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "last",
+  "patience": null,
+  "distill": null,
+  "full_epochs": null,
+  "postprocess": {
+    "square": false
+  }
+}

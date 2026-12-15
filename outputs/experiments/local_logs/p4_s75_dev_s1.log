@@ -1,0 +1,7 @@
+p4_s75 dev seed 1 on cpu
+  epoch   1/30  loss 2.2239  val acc 0.465  mIoU 0.7613  IoU>=.75 0.573
+  epoch   2/30  loss 1.5063  val acc 0.474  mIoU 0.7782  IoU>=.75 0.608
+  epoch   3/30  loss 1.4694  val acc 0.481  mIoU 0.7923  IoU>=.75 0.668
+  epoch   4/30  loss 1.3926  val acc 0.496  mIoU 0.8275  IoU>=.75 0.823
+  epoch   5/30  loss 1.2255  val acc 0.636  mIoU 0.8347  IoU>=.75 0.857
+  epoch   6/30  loss 0.9985  val acc 0.730  mIoU 0.8714  IoU>=.75 0.950

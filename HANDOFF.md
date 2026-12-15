@@ -1,8 +1,125 @@
-# Phase 1 handoff — ECCE4216 Case Study 6: Object Localisation
+# Handoff — ECCE4216 Case Study 6: Object Localisation
 
-**Status (15 Dec 2026).** Tasks 1–3 are complete and verified. Phase 2 (Task 4 enhancements, Task 5 report) has **not** been started and is waiting for approval.
+## Phases 5–8: plan and progress (started 15 Dec 2026)
+
+Rules for this stage:
+- No retraining, no new searches and no Modal jobs.
+- The frozen models (`outputs/final/decisions_frozen.json`) and the test results stay untouched.
+- New ONNX files are only exports of existing frozen checkpoints, and are checked against PyTorch.
+- No commit, push or publication without approval.
+
+| Phase | Deliverables | Status |
+|---|---|---|
+| 5 Verification | `tools/audit_project.py` (recomputes every table number from saved predictions and run records; checks hashes, splits, parameters, sizes, rules, documents, cost, privacy) → `outputs/audit/`; `docs/PHASE_5_VERIFICATION.md` | **done**: 21 pass, 1 warning (raw logs hold the home path and Modal account names; packaged copies get redacted), 0 failures |
+| 6 Deployment | `shapevision_ai/` engine (numpy + onnxruntime + pillow; no PyTorch), exact `shapes.py` replica with controls, CLI, `models/model_config.json`, `models/MODEL_CARD.md`, comparison and "explain" ONNX exports in `models/extra/`, `requirements-inference.txt`, `requirements-app.txt`, `launch_dashboard.bat`, `predict.bat`, `docs/DEPLOYMENT.md`, 21 engine tests | **done**; package `dist/ShapeVisionAI.zip` (19 MB), tested with the launcher, installed from a wheel folder without a package index, internet blocked |
+| 7 Dashboard | Streamlit 1.68 + Plotly 7.2, 8 pages in `dashboard/`; app data compiled by `tools/build_app_data.py` into `dashboard/data/`; 26 app tests (`tests/test_app.py`); browser run and screenshots (`tools/take_screenshots.py` → `docs/screenshots/`); exploratory robustness check (`tools/robustness_check.py`, `docs/ROBUSTNESS.md`) | **done**. Launched and inspected in light and dark mode at 430, 900 and 1440 px; no external requests; 170–470 MB of memory. After any change in `docs/`: rebuild the app data |
+| 8 Submission | `submission/ShapeVision_Report.docx` + `.pdf` (6 pages), `ShapeVision_Slides.pptx` + `.pdf` (11 slides + 4 backup, speaker notes), `Presentation_Script.md` (timed script, demo plan, fallback), `figures/`, `source/facts.md` (every number with its source); `docs/VIVA_PREPARATION.md` (48 questions); `dist/ShapeVision_Submission.zip` (46 MB) with manifest | **done**; the team must fill in names and contributions |
+
+**Status (15 Dec 2026, 23:55): Phases 1–8 are complete.**
+- The decisions are frozen, and the single test evaluation has run: one logged access, `outputs/final/test_access_log.jsonl`.
+- Last checks: 71 tests pass (1 skipped by design); audit 21 pass, 1 known warning, 0 failures; frozen files unchanged.
+- Committed and pushed at the team's request on the branch `complete-project`; `main` still holds the starting state (see "Open points for the user").
+
+### What the team still has to do
+
+1. **Report** (`submission/ShapeVision_Report.docx`). The team edits this file by hand, so **it is the master copy: never rebuild it**. `finish_submission.bat` lists what is still open.
+2. **Slides**: replace `[Member 1]` and `[Member 2]` on slide 1 and `[names]` in its notes. The notes are written for two speakers: slides 1 to 6 (4:20) and 7 to 11 (3:40).
+3. **After every edit** of the report or the slides: close Word and PowerPoint and double-click `finish_submission.bat`. It makes the PDFs, updates `dist/ShapeVision_Submission.zip` and lists what is still missing.
+4. **Read and check.** The brief requires that every member can explain every line. Start with `docs/VIVA_PREPARATION.md`; question 48 (your own work and the use of AI) needs your own answer.
+5. **Confirm `baseline.py`** is the file that was distributed (see "Issues requiring attention" below).
+6. **Git:** merge the branch into `main`, and decide whether the report goes into the public repository. See "Open points for the user".
+
+### How the submission files are built
+
+| Step | Command | Result |
+|---|---|---|
+| 1 | `python tools/build_figures.py` | `submission/figures/` (needs playwright + Edge for the diagrams) |
+| 2 | `python tools/collect_facts.py` | `submission/source/facts.json`, `facts.md` |
+| 3 | `node tools/build_report.js`, `node tools/build_slides.js` | `.docx`, `.pptx`, `Presentation_Script.md`. They refuse to overwrite a file that was edited by hand (`tools/keep_edits.js`): `--out <file>` builds a fresh copy elsewhere, `--force` replaces the edited file. They need the npm packages `docx`, `pptxgenjs`, `jszip`; the slides also need `PPTX_THEME_SCRIPT` (a script that writes the theme colours) |
+| 4 | `powershell -ExecutionPolicy Bypass -File tools\to_pdf.ps1` | both PDFs (Microsoft Office) |
+| 5 | `python tools/build_app_data.py` | `dashboard/data/` (run it after any change in `docs/`, `outputs/` or the PDFs) |
+| 6 | `python tools/build_packages.py` | `dist/` (set `AUDIT_PRIVATE_PATTERNS` to the cloud account names first) |
+
+After edits by hand, `finish_submission.bat` replaces steps 4 to 6 (it runs step 4 and `tools/build_packages.py --refresh`).
+
+### Findings of Phases 7 and 8 worth knowing
+
+- **Robustness (exploratory, after the freeze).** With 1.5 times the training noise the recommended model's class accuracy falls to 0.80 ± 0.18 (3 retrains), C's to 0.86 ± 0.12; the teacher stays at 1.00. Compression is not the main cause; the shallow trunk is the likely one. The model selection is unchanged. `docs/ROBUSTNESS.md`.
+- **Correction in the registry.** `models/model_config.json` listed the FP32 validation result for the INT8 file. It now shows the INT8 file's own result (0.9455). No frozen file changed (`tools/export_app_models.py --metrics`).
+- **Memory.** ONNX Runtime kept 1 GB of work memory with batches of 512; the engine now predicts in chunks of 64, which is also faster.
+- **Word limits bitmaps in PDFs to 200 dpi.** The report figures are therefore embedded as SVG drawings.
+
+## Final results (test set, 1000 images)
+
+| Model | Params | Accuracy | Mean IoU | IoU ≥ 0.75 | Size | CPU latency |
+|---|---|---|---|---|---|---|
+| Controlled baseline (3 seeds) | 548,615 | 0.999 | 0.836 | 0.869 | 2.1 MB | 0.20 ms |
+| C: 30 epochs + cosine + soft-argmax + smooth-L1 + GIoU | 548,422 | 0.999 | 0.935 | 1.000 | 2.1 MB | 0.22 ms |
+| **Teacher D** (`p3_d`, most accurate) | 596,918 | 1.000 | **0.960** | 1.000 | 2.3 MB | 0.62 ms |
+| **Recommended** (`p4_s50_long`; deployed `models/recommended.onnx`, seed 0) | **44,326** | 1.000 | **0.954** (3 seeds: 0.952) | 1.000 | **180 kB** | **0.15 ms** |
+
+Latency: ONNX Runtime FP32, batch 1, 1 thread, Ryzen 5 7600X. Full table: `outputs/final/final_comparison.md`; every attempt: `results_template.csv` (61 rows). Phase documents: `docs/PHASE_2_RESULTS.md`, `docs/PHASE_3_RESULTS.md`, `docs/PHASE_4_RESULTS.md`.
+
+**Phase 4 targets for the recommended model.**
+- Met:
+  - < 50k parameters;
+  - −91.9 % parameters;
+  - FP32 file < 200 KB;
+  - mean IoU ≥ 0.90 and accuracy ≥ 99 % on validation and on test;
+  - latency < 10 ms.
+- **Missed: INT8 < 50 KB as a file.** The ONNX INT8 file is 61.5 kB; its weights are 43 kB.
+- INT8 also failed its pre-registered deployment rule by 0.0001 (validation drop 0.0051 against a limit of 0.005), so the FP32 file is the deployed model.
+
+## Decisions and corrections a reader should know about
+
+- **Teacher selection** (`outputs/phase3/teacher.json`) follows the plan's rule.
+- **Phase 4 selection.** `p4_s50` was first chosen for the training-package test with "best model" read as the best student. The code fixed before Phase 4 compares with the teacher, and under that reading no student qualified, so `p4_s50` became the Pareto choice. After the test, `p4_s50_long` meets the coded rule directly. Recorded in `docs/PHASE_4_RESULTS.md` §7.2 and in `shapevision/experiments.py`.
+- **Amendment:** the class-weight-5 students were added after the direct-training results and before any distilled result, to test the classification plateau. They were rejected.
+- **ONNX exports** contained local file paths (exporter debug metadata). `deploy.strip_onnx` removes them, and a test guards this.
+
+## Compute and cost
+
+**Where the runs trained:**
+- Phase 2 and early Phase 3: Modal CPU containers in the first workspace, which Modal disabled after its $1.00 credit.
+- 48 runs of Phase 3 stages A–C: local CPU, kept and labelled `platform: local`.
+- Everything from stage D on: **Modal T4 + 2 CPU cores** in the new workspace. This was the cheapest option in a measured benchmark.
+- After the user's instruction, nothing trained locally. Local work was limited to inference benchmarks, ONNX export and tests.
+
+**Cost** (Modal billing reports): old workspace $1.21 + new workspace $1.01 = **$2.23 of the $5 budget**. The conservative ledger estimate is $3.31 (`outputs/modal/usage_ledger.jsonl`, with `billing_check` entries).
+
+**Root cause of the "spend limit" refusals at 20:00:** the CLI still used the old profile. After the user's login, the new profile is active. `modal_train.py --workspace <name>` now refuses any other profile, and the profile and container identity are logged in the ledger.
+
+## Resume instructions (for a new session)
+
+1. **Check the code.**
+   ```
+   .venv\Scripts\python.exe -m unittest discover -s tests       # 71 tests, about 80 s; the test-lock test skips after the freeze (by design)
+   .venv\Scripts\python.exe -m shapevision.experiments --check   # configs/ in sync with the registry (60 configurations)
+   ```
+2. **Do not re-run `final_evaluation.py --evaluate`.** The test set has been used once. `--tables` rebuilds every table from the saved predictions (`outputs/final/test_predictions.npz`) without touching it.
+3. **Training (if ever needed):**
+   ```
+   modal run modal_train.py --configs <a,b> --seeds 0,1,2 [--split full] [--timing] --gpu T4 --cpu 2 --workspace <workspace name>
+   ```
+   Set `PYTHONIOENCODING=utf-8` first. `enhanced.py --only recommended` reproduces the recommended model end to end on any machine.
+4. **Inference:**
+   ```
+   python infer.py [--model models/recommended.onnx] [--npy images.npy] [--save out.png]
+   ```
+5. **Dashboard:** `launch_dashboard.bat`, or `streamlit run dashboard/app.py`. Guide: `docs/DEPLOYMENT.md`.
+
+## Open points for the user
+
+- **Git.** The repository on GitHub is **public**. The work was committed on the branch `complete-project` and pushed on 15 Dec 2026, at the team's request.
+  - To bring it to `main`: `git switch main`, `git merge complete-project`, `git push`; or open a pull request on GitHub.
+  - **Left out on purpose:** the report (`submission/ShapeVision_Report.docx` and `.pdf`), because it carries names and student IDs. To publish it anyway: `git add submission/ShapeVision_Report.docx submission/ShapeVision_Report.pdf`, then commit and push.
+  - Left out through `.gitignore`: environments, `dist/`, the 341 experiment checkpoints (0.5 GB; keep them in an archive), development ONNX files, the raw cloud logs and the cost ledger (they name the cloud accounts), and the dashboard's copies of the two PDFs.
+  - The compiled `__pycache__` files of the first commit are no longer tracked; they stay on the disk.
+- **The INT8 target.** A model small enough for a < 50 KB INT8 file (about 30k parameters) did not reach the accuracy guard with a competitive IoU. The obvious next experiment is the 60-epoch / batch-32 recipe on the 25k students (`docs/PHASE_4_RESULTS.md` §10).
+- **The Modal workspace** has no running apps or deployments. Every run was ephemeral (`modal run`); only the run volume `cs6-shapevision-runs` remains, and it can be deleted.
 
 ---
+# Phase 1 record (unchanged)
 
 ## 1. Completed work
 

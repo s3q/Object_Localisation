@@ -1,0 +1,4 @@
+component,single,leave_one_out,gain_alone,se_alone,n_alone,gain_in_C,se_in_C,n_in_C,interaction,se_interaction
+cosine decay,p3_cos,p3_loo_cos,0.0192434,0.00746834,3,0.0133241,0.0048955,5,-0.00591924,0.00892984
+soft-argmax centre,p3_sa,p3_loo_sa,0.0370489,0.00806656,3,0.00110017,0.00249666,5,-0.0359487,0.00844409
+GIoU term (added to smooth-L1),p3_sl1giou,p3_loo_giou,0.0318109,0.00696746,3,0.0235394,0.00161824,5,-0.00827149,0.00715292

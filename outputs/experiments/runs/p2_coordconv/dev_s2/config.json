@@ -1,0 +1,55 @@
+{
+  "name": "p2_coordconv",
+  "phase": 2,
+  "category": "architecture",
+  "title": "CoordConv: x and y coordinate channels added to the input",
+  "hypothesis": "Explicit coordinates make absolute position directly available to the convolutions (Liu et al., 2018).",
+  "reference": "p2_baseline",
+  "trainable": true,
+  "derived_from": null,
+  "model": {
+    "channels": [
+      16,
+      32,
+      64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": true,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "regress",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 5.0,
+    "beta": 0.05,
+    "iou_type": null,
+    "iou_weight": 0.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "epochs": 6,
+    "schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "last",
+  "patience": null,
+  "distill": null,
+  "full_epochs": null,
+  "postprocess": {
+    "square": false
+  }
+}

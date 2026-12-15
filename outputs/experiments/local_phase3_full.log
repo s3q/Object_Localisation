@@ -1,0 +1,11 @@
+15 run(s), 2 at a time, 2 threads each
+[   704 s] p3_comb_full_s0: ok  done in 696.2 s (training 678.7 s)
+[   704 s] p3_comb_full_s1: ok  done in 696.4 s (training 679.6 s)
+[  1059 s] p3_sa_full_s0: ok  done in 348.3 s (training 342.0 s)
+[  1062 s] p3_comb_full_s2: ok  done in 351.6 s (training 345.2 s)
+[  1311 s] p3_sa_full_s1: ok  done in 247.5 s (training 245.1 s)
+[  1317 s] p3_sa_full_s2: ok  done in 251.8 s (training 249.1 s)
+[  1932 s] p3_sl1giou_full_s0: ok  done in 612.3 s (training 605.8 s)
+[  1964 s] p3_sl1giou_full_s1: ok  done in 637.7 s (training 630.1 s)
+[  2600 s] p3_sl1giou_full_s2: ok  done in 657.5 s (training 649.3 s)
+[  2607 s] p3_cos_full_s0: ok  done in 633.7 s (training 626.0 s)

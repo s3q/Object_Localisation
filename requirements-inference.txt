@@ -1,0 +1,5 @@
+# ShapeVision AI: offline inference only (python -m shapevision_ai, infer.py with .onnx files).
+# No PyTorch, no GPU, no internet at run time. Tested with Python 3.13 on Windows 11 (versions in brackets).
+numpy>=1.24          # [2.5.5]
+onnxruntime>=1.16    # [1.32.0]  the models use ONNX opset 18
+pillow>=10.0         # [13.0.0]  image uploads and PNG output

@@ -1,0 +1,55 @@
+{
+  "name": "p2_earlystop",
+  "phase": 2,
+  "category": "training",
+  "title": "Early stopping: keep the best validation epoch of p2_epochs30",
+  "hypothesis": "Selecting the epoch with the highest validation mean IoU guards against late overfitting.",
+  "reference": "p2_epochs30",
+  "trainable": false,
+  "derived_from": "p2_epochs30",
+  "model": {
+    "channels": [
+      16,
+      32,
+      64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "regress",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 5.0,
+    "beta": 0.05,
+    "iou_type": null,
+    "iou_weight": 0.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "best",
+  "patience": null,
+  "distill": null,
+  "full_epochs": 28,
+  "postprocess": {
+    "square": false
+  }
+}

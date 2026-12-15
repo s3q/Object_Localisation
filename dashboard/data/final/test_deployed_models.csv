@@ -1,0 +1,7 @@
+file,class_accuracy,mean_IoU,IoU_ge_0.5,IoU_ge_0.75,size_bytes
+models/recommended.onnx,1,0.953869,1,1,184215
+models/recommended.pt,1,0.953869,1,1,182605
+models/recommended_int8.onnx,1,0.95166,1,1,62979
+models/teacher.onnx,1,0.959749,1,1,2395674
+models/teacher.pt,1,0.959749,1,1,2394625
+models/teacher_int8.onnx,1,0.955887,1,1,623031

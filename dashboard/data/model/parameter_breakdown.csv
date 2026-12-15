@@ -1,0 +1,7 @@
+layer,weight_shape,weights,biases,total,percent_of_total,formula
+conv1,"16 x 1 x 3 x 3",144,16,160,0.03,"16 x 1 x 3 x 3 + 16"
+conv2,"32 x 16 x 3 x 3",4608,32,4640,0.85,"32 x 16 x 3 x 3 + 32"
+conv3,"64 x 32 x 3 x 3",18432,64,18496,3.37,"64 x 32 x 3 x 3 + 64"
+dense (fc),"128 x 4096",524288,128,524416,95.59,"128 x 4096 + 128"
+class head,"3 x 128",384,3,387,0.07,"3 x 128 + 3"
+box head,"4 x 128",512,4,516,0.09,"4 x 128 + 4"

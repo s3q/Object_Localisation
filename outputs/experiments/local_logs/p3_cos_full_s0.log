@@ -1,0 +1,32 @@
+p3_cos full seed 0 on cpu
+  epoch   1/30  loss 1.1906
+  epoch   2/30  loss 0.3847
+  epoch   3/30  loss 0.0813
+  epoch   4/30  loss 0.0340
+  epoch   5/30  loss 0.0228
+  epoch   6/30  loss 0.0166
+  epoch   7/30  loss 0.0157
+  epoch   8/30  loss 0.0122
+  epoch   9/30  loss 0.0095
+  epoch  10/30  loss 0.0100
+  epoch  11/30  loss 0.0077
+  epoch  12/30  loss 0.0066
+  epoch  13/30  loss 0.0066
+  epoch  14/30  loss 0.0052
+  epoch  15/30  loss 0.0050
+  epoch  16/30  loss 0.0045
+  epoch  17/30  loss 0.0042
+  epoch  18/30  loss 0.0039
+  epoch  19/30  loss 0.0039
+  epoch  20/30  loss 0.0035
+  epoch  21/30  loss 0.0033
+  epoch  22/30  loss 0.0031
+  epoch  23/30  loss 0.0030
+  epoch  24/30  loss 0.0029
+  epoch  25/30  loss 0.0027
+  epoch  26/30  loss 0.0027
+  epoch  27/30  loss 0.0026
+  epoch  28/30  loss 0.0026
+  epoch  29/30  loss 0.0025
+  epoch  30/30  loss 0.0025
+  done in 633.7 s (training 626.0 s)

@@ -140,6 +140,12 @@ def train_run(cfg, seed, split='dev', run_dir=None, device='auto', resume=True, 
     steps_per_epoch = math.ceil(n / bs)
     total_steps = epochs * steps_per_epoch
 
+    t_cache = None
+    if distill and not use_aug:            # fixed inputs: compute the teacher's outputs once, not every epoch
+        with torch.no_grad():
+            outs = [teacher(Xt[i:i + 1000]) for i in range(0, n, 1000)]
+        t_cache = (torch.cat([o[0] for o in outs]), torch.cat([o[1] for o in outs]))
+
     history, best, start_epoch, train_time = [], {'epoch': 0, 'mean_IoU': -1.0}, 0, 0.0
     best_state, chash = None, config_hash(cfg)
     if run_dir:
@@ -174,8 +180,11 @@ def train_run(cfg, seed, split='dev', run_dir=None, device='auto', resume=True, 
             logits, box = model(xb)
             loss, parts = detection_loss(logits, box, yb, bb, loss_cfg)
             if distill:
-                with torch.no_grad():
-                    t_logits, t_box = teacher(xb)
+                if t_cache is not None:
+                    t_logits, t_box = t_cache[0][j], t_cache[1][j]
+                else:
+                    with torch.no_grad():
+                        t_logits, t_box = teacher(xb)
                 kd, kd_parts = distillation_loss(logits, box, t_logits, t_box, distill)
                 loss = loss + kd
                 parts.update(kd_parts)
@@ -217,7 +226,10 @@ def train_run(cfg, seed, split='dev', run_dir=None, device='auto', resume=True, 
 
     out = {'config': cfg.get('name'), 'config_hash': chash, 'seed': seed, 'split': split,
            'device': device, 'gpu': torch.cuda.get_device_name() if device.startswith('cuda') else None,
-           'cpu': platform.processor() or platform.machine(), 'torch': torch.__version__, 'numpy': np.__version__,
+           'cpu': platform.processor() or platform.machine(), 'threads': torch.get_num_threads(),
+           'platform': 'modal' if os.environ.get('MODAL_TASK_ID') else 'local',
+           'concurrent_runs': int(os.environ.get('SV_CONCURRENT_RUNS', '1')),   # runs sharing this machine
+           'torch': torch.__version__, 'numpy': np.__version__,
            'data_fingerprint': data_fp, 'n_train': n, 'n_val': 0 if val is None else len(val[0]),
            'parameters': count_parameters(model), 'epochs_planned': epochs, 'epochs_run': len(history),
            'stop_reason': stop_reason, 'select': select, 'best_epoch': best['epoch'],

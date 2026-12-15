@@ -1,0 +1,32 @@
+p3_comb full seed 2 on cpu
+  epoch   1/30  loss 2.2403
+  epoch   2/30  loss 1.3970
+  epoch   3/30  loss 0.9411
+  epoch   4/30  loss 0.6264
+  epoch   5/30  loss 0.3757
+  epoch   6/30  loss 0.2822
+  epoch   7/30  loss 0.2318
+  epoch   8/30  loss 0.2203
+  epoch   9/30  loss 0.1960
+  epoch  10/30  loss 0.1926
+  epoch  11/30  loss 0.1859
+  epoch  12/30  loss 0.1755
+  epoch  13/30  loss 0.1796
+  epoch  14/30  loss 0.1618
+  epoch  15/30  loss 0.1528
+  epoch  16/30  loss 0.1447
+  epoch  17/30  loss 0.1422
+  epoch  18/30  loss 0.1374
+  epoch  19/30  loss 0.1354
+  epoch  20/30  loss 0.1325
+  epoch  21/30  loss 0.1314
+  epoch  22/30  loss 0.1274
+  epoch  23/30  loss 0.1261
+  epoch  24/30  loss 0.1233
+  epoch  25/30  loss 0.1217
+  epoch  26/30  loss 0.1200
+  epoch  27/30  loss 0.1193
+  epoch  28/30  loss 0.1184
+  epoch  29/30  loss 0.1179
+  epoch  30/30  loss 0.1177
+  done in 351.6 s (training 345.2 s)

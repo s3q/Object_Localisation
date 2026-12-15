@@ -1,0 +1,4 @@
+class,mean,min,share_below_0.85
+circle,0.9782,0.91771,0
+square,0.94898,0.85539,0
+triangle,0.94981,0.83945,0.0060606

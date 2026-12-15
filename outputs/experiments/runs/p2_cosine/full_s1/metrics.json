@@ -1,0 +1,76 @@
+{
+  "config": "p2_cosine",
+  "config_hash": "7a6e44c91f8610f4",
+  "seed": 1,
+  "split": "full",
+  "device": "cpu",
+  "gpu": null,
+  "cpu": "x86_64",
+  "threads": 8,
+  "platform": "modal",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "data_fingerprint": "b9cd619e7c700b3c7c9035b0b49763f2b6d44e08a02e3b972d0face1f5658ece",
+  "n_train": 6000,
+  "n_val": 0,
+  "parameters": 548615,
+  "epochs_planned": 6,
+  "epochs_run": 6,
+  "stop_reason": "completed",
+  "select": "last",
+  "best_epoch": 0,
+  "train_time_s": 25.402,
+  "history": [
+    {
+      "epoch": 1,
+      "lr_last": 0.0009343985270739183,
+      "train_time_s": 3.827,
+      "train_cls": 1.042290545524435,
+      "train_smooth_l1": 0.03974495542810318,
+      "train_total": 1.2410152516466506
+    },
+    {
+      "epoch": 2,
+      "lr_last": 0.0007524080763863421,
+      "train_time_s": 8.197,
+      "train_cls": 0.7572765756160655,
+      "train_smooth_l1": 0.011668198920310811,
+      "train_total": 0.8156174193037317
+    },
+    {
+      "epoch": 3,
+      "lr_last": 0.0005027850854679524,
+      "train_time_s": 12.752,
+      "train_cls": 0.2688686086776409,
+      "train_smooth_l1": 0.00456334872448698,
+      "train_total": 0.291685347861432
+    },
+    {
+      "epoch": 4,
+      "lr_last": 0.00025241583314757326,
+      "train_time_s": 17.35,
+      "train_cls": 0.08045607932070468,
+      "train_smooth_l1": 0.0031914590521061673,
+      "train_total": 0.09641336887440782
+    },
+    {
+      "epoch": 5,
+      "lr_last": 6.838655839403418e-05,
+      "train_time_s": 21.638,
+      "train_cls": 0.04540988232227082,
+      "train_smooth_l1": 0.002455167789408501,
+      "train_total": 0.05768571508691666
+    },
+    {
+      "epoch": 6,
+      "lr_last": 7.756761231159093e-09,
+      "train_time_s": 25.402,
+      "train_cls": 0.038597753707398756,
+      "train_smooth_l1": 0.0022116855103918847,
+      "train_total": 0.0496561679434269
+    }
+  ],
+  "selected_epoch": 6,
+  "wall_time_s": 27.86,
+  "finished": "2026-12-15 13:11:55"
+}

@@ -1,0 +1,1193 @@
+{
+  "description": "Statistics of the ECCE4216 Case Study 6 data set, produced by analysis.py",
+  "generator": {
+    "file": "shapes.py (unchanged)",
+    "sha256": "f2cf329289252bdc0512267ca0c82098835bbef3f4669d55b8b4d7fb6cb0ecad",
+    "train_call": "make_shapes(6000, seed=0)",
+    "test_call": "make_shapes(1000, seed=1)",
+    "design_read_from_shapes_py": {
+      "class": "uniform over {0 circle, 1 square, 2 triangle}",
+      "size_px": "uniform(10, 26)",
+      "centre_px": "uniform(s/2 + 1, 63 - s/2) for x and y independently",
+      "background_noise": "normal(mean 0.15, sd 0.08) per pixel",
+      "clutter": "3 Gaussian blobs, peak 0.15, exp(-d^2/20) i.e. sd sqrt(10) = 3.16 px, centres uniform over the image",
+      "object_brightness_step": "uniform(0.5, 0.8) added to the object pixels",
+      "clipping": "np.clip(image, 0, 1.2)",
+      "box_label": "(cx/64, cy/64, s/64, s/64): centre and size as fractions of the image side"
+    },
+    "first_12_of_train_equal_make_shapes_12_seed_0": true
+  },
+  "software": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "fingerprints_sha256": {
+    "train": {
+      "X": "0f4b7f83d5908da3978ee92cbbc0a73b5bd5a5e0d31ef4e3530a7fed260d513f",
+      "y": "8f9ae0627388fbc467c7afefe56e0630daff8d2bfd947af842367de6277367f2",
+      "B": "6b0cf4757534072a751f428ecf89ffbb5003ab1633d0d29acbde85e8557586aa"
+    },
+    "test": {
+      "X": "29e9ba81fae00f0edd269d1c51f550068ef83718dc0b7884f02326133f2ae418",
+      "y": "351f689e19bb7879a5b774fc123c62ea1394e442573d4dcf2633b9f547c7562f",
+      "B": "472194d2d4cbe09a4f6b7de2ec37b58b88cedc15bd59e9cea0f74ff465709616"
+    }
+  },
+  "size": {
+    "train": {
+      "images": 6000,
+      "X_shape": [
+        6000,
+        1,
+        64,
+        64
+      ],
+      "y_shape": [
+        6000
+      ],
+      "B_shape": [
+        6000,
+        4
+      ],
+      "memory_MB": 98.4
+    },
+    "test": {
+      "images": 1000,
+      "X_shape": [
+        1000,
+        1,
+        64,
+        64
+      ],
+      "y_shape": [
+        1000
+      ],
+      "B_shape": [
+        1000,
+        4
+      ],
+      "memory_MB": 16.4
+    }
+  },
+  "variables": [
+    {
+      "name": "X",
+      "meaning": "grey-level image",
+      "dtype": "float32",
+      "per_image_shape": [
+        1,
+        64,
+        64
+      ],
+      "unit": "dimensionless intensity (arbitrary units, not 0-255)",
+      "design_range": "[0, 1.2] after clipping",
+      "observed_train": [
+        0.0,
+        1.2
+      ],
+      "observed_test": [
+        0.0,
+        1.2
+      ]
+    },
+    {
+      "name": "y",
+      "meaning": "class label",
+      "dtype": "int64",
+      "per_image_shape": [],
+      "unit": "nominal category: 0 circle, 1 square, 2 triangle (no order, no distance)",
+      "design_range": "{0, 1, 2}",
+      "observed_train": [
+        0,
+        1,
+        2
+      ],
+      "observed_test": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "B[:, 0] x_centre",
+      "meaning": "box centre, horizontal",
+      "dtype": "float32",
+      "per_image_shape": [],
+      "unit": "fraction of the image side (multiply by 64 for pixels)",
+      "design_range": "[6/64, 58/64] = [0.094, 0.906]",
+      "observed_train": [
+        0.101973,
+        0.898674
+      ],
+      "observed_test": [
+        0.111761,
+        0.889073
+      ]
+    },
+    {
+      "name": "B[:, 1] y_centre",
+      "meaning": "box centre, vertical (rows downwards)",
+      "dtype": "float32",
+      "per_image_shape": [],
+      "unit": "fraction of the image side (multiply by 64 for pixels)",
+      "design_range": "[0.094, 0.906]",
+      "observed_train": [
+        0.103165,
+        0.899573
+      ],
+      "observed_test": [
+        0.105406,
+        0.889849
+      ]
+    },
+    {
+      "name": "B[:, 2] width",
+      "meaning": "box width",
+      "dtype": "float32",
+      "per_image_shape": [],
+      "unit": "fraction of the image side (multiply by 64 for pixels)",
+      "design_range": "[10/64, 26/64] = [0.156, 0.406]",
+      "observed_train": [
+        0.156268,
+        0.406235
+      ],
+      "observed_test": [
+        0.156609,
+        0.406243
+      ]
+    },
+    {
+      "name": "B[:, 3] height",
+      "meaning": "box height (always equal to width)",
+      "dtype": "float32",
+      "per_image_shape": [],
+      "unit": "fraction of the image side (multiply by 64 for pixels)",
+      "design_range": "[0.156, 0.406]",
+      "observed_train": [
+        0.156268,
+        0.406235
+      ],
+      "observed_test": [
+        0.156609,
+        0.406243
+      ]
+    }
+  ],
+  "missing_values": {
+    "train": {
+      "X_nan": 0,
+      "X_inf": 0,
+      "B_nan": 0,
+      "B_inf": 0,
+      "y_outside_0_1_2": 0
+    },
+    "test": {
+      "X_nan": 0,
+      "X_inf": 0,
+      "B_nan": 0,
+      "B_inf": 0,
+      "y_outside_0_1_2": 0
+    }
+  },
+  "class_balance": {
+    "train": {
+      "counts": {
+        "circle": 2003,
+        "square": 2015,
+        "triangle": 1982
+      },
+      "percent": {
+        "circle": 33.3833,
+        "square": 33.5833,
+        "triangle": 33.0333
+      },
+      "chi_square_vs_equal_shares": 0.279,
+      "p_value": 0.869793,
+      "max_to_min_ratio": 1.01665
+    },
+    "test": {
+      "counts": {
+        "circle": 339,
+        "square": 343,
+        "triangle": 318
+      },
+      "percent": {
+        "circle": 33.9,
+        "square": 34.3,
+        "triangle": 31.8
+      },
+      "chi_square_vs_equal_shares": 1.082,
+      "p_value": 0.582166,
+      "max_to_min_ratio": 1.07862
+    }
+  },
+  "pixel_intensity": {
+    "train_all_pixels": {
+      "count": 24576000,
+      "mean": 0.199095,
+      "std": 0.180142,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0243809,
+      "p25": 0.104713,
+      "median": 0.162569,
+      "p75": 0.225726,
+      "p95": 0.710431,
+      "p99": 0.931565,
+      "max": 1.2
+    },
+    "train_background_pixels": {
+      "count": 22987816,
+      "mean": 0.157214,
+      "std": 0.0809636,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0217353,
+      "p25": 0.100371,
+      "median": 0.155446,
+      "p75": 0.211208,
+      "p95": 0.293977,
+      "p99": 0.355661,
+      "max": 0.707137
+    },
+    "train_object_pixels": {
+      "count": 1588184,
+      "mean": 0.80529,
+      "std": 0.120062,
+      "min": 0.32463,
+      "p01": 0.541783,
+      "p05": 0.610642,
+      "p25": 0.719582,
+      "median": 0.804249,
+      "p75": 0.889984,
+      "p95": 1.00315,
+      "p99": 1.0775,
+      "max": 1.2
+    },
+    "test_all_pixels": {
+      "count": 4096000,
+      "mean": 0.199233,
+      "std": 0.180488,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0244027,
+      "p25": 0.104796,
+      "median": 0.16258,
+      "p75": 0.225737,
+      "p95": 0.713975,
+      "p99": 0.932137,
+      "max": 1.2
+    },
+    "train_object_pixel_percent": 6.46234,
+    "train_clipped_to_0_percent": 2.60216,
+    "train_clipped_to_1.2_percent": 0.00166829,
+    "test_clipped_to_0_percent": 2.6125,
+    "test_clipped_to_1.2_percent": 0.00144043,
+    "note": "Background = pixels outside the object mask (includes clutter blobs). The spike at 0 comes from clipping negative noise values; the object step is added before clipping at 1.2."
+  },
+  "boxes": {
+    "train": {
+      "x_centre": {
+        "count": 6000,
+        "mean": 0.500632,
+        "std": 0.196345,
+        "min": 0.101973,
+        "p01": 0.144546,
+        "p05": 0.194833,
+        "p25": 0.334888,
+        "median": 0.499242,
+        "p75": 0.667648,
+        "p95": 0.803893,
+        "p99": 0.860022,
+        "max": 0.898674
+      },
+      "y_centre": {
+        "count": 6000,
+        "mean": 0.495631,
+        "std": 0.200253,
+        "min": 0.103165,
+        "p01": 0.138224,
+        "p05": 0.188601,
+        "p25": 0.323723,
+        "median": 0.496768,
+        "p75": 0.665378,
+        "p95": 0.806376,
+        "p99": 0.863243,
+        "max": 0.899573
+      },
+      "width": {
+        "count": 6000,
+        "mean": 0.282333,
+        "std": 0.0714911,
+        "min": 0.156268,
+        "p01": 0.159122,
+        "p05": 0.169225,
+        "p25": 0.219985,
+        "median": 0.285104,
+        "p75": 0.342899,
+        "p95": 0.393711,
+        "p99": 0.403803,
+        "max": 0.406235
+      },
+      "height": {
+        "count": 6000,
+        "mean": 0.282333,
+        "std": 0.0714911,
+        "min": 0.156268,
+        "p01": 0.159122,
+        "p05": 0.169225,
+        "p25": 0.219985,
+        "median": 0.285104,
+        "p75": 0.342899,
+        "p95": 0.393711,
+        "p99": 0.403803,
+        "max": 0.406235
+      },
+      "area": {
+        "count": 6000,
+        "mean": 0.0848223,
+        "std": 0.0404935,
+        "min": 0.0244197,
+        "p01": 0.02532,
+        "p05": 0.0286371,
+        "p25": 0.0483932,
+        "median": 0.0812843,
+        "p75": 0.11758,
+        "p95": 0.155008,
+        "p99": 0.163057,
+        "max": 0.165027
+      },
+      "aspect_ratio": {
+        "count": 6000,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p01": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "p75": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "centre_offset": {
+        "count": 6000,
+        "mean": 0.261268,
+        "std": 0.101979,
+        "min": 0.00837761,
+        "p01": 0.0342076,
+        "p05": 0.0821336,
+        "p25": 0.188574,
+        "median": 0.269788,
+        "p75": 0.334322,
+        "p95": 0.418807,
+        "p99": 0.474141,
+        "max": 0.555378
+      },
+      "size_px": {
+        "count": 6000,
+        "mean": 18.0693,
+        "std": 4.57543,
+        "min": 10.0011,
+        "p01": 10.1838,
+        "p05": 10.8304,
+        "p25": 14.079,
+        "median": 18.2467,
+        "p75": 21.9455,
+        "p95": 25.1975,
+        "p99": 25.8434,
+        "max": 25.9991
+      },
+      "area_px": {
+        "count": 6000,
+        "mean": 347.432,
+        "std": 165.861,
+        "min": 100.023,
+        "p01": 103.711,
+        "p05": 117.298,
+        "p25": 198.219,
+        "median": 332.941,
+        "p75": 481.606,
+        "p95": 634.915,
+        "p99": 667.882,
+        "max": 675.951
+      },
+      "border_margin_px": {
+        "count": 6000,
+        "mean": 8.39224,
+        "std": 5.31538,
+        "min": 1.00018,
+        "p01": 1.08054,
+        "p05": 1.51609,
+        "p25": 3.89518,
+        "median": 7.48499,
+        "p75": 12.1056,
+        "p95": 18.4177,
+        "p99": 21.5198,
+        "max": 26.0805
+      }
+    },
+    "test": {
+      "x_centre": {
+        "count": 1000,
+        "mean": 0.493404,
+        "std": 0.202278,
+        "min": 0.111761,
+        "p01": 0.131321,
+        "p05": 0.1873,
+        "p25": 0.315995,
+        "median": 0.501403,
+        "p75": 0.659,
+        "p95": 0.813852,
+        "p99": 0.859508,
+        "max": 0.889073
+      },
+      "y_centre": {
+        "count": 1000,
+        "mean": 0.495214,
+        "std": 0.199177,
+        "min": 0.105406,
+        "p01": 0.141321,
+        "p05": 0.189147,
+        "p25": 0.322024,
+        "median": 0.493145,
+        "p75": 0.664179,
+        "p95": 0.804535,
+        "p99": 0.867464,
+        "max": 0.889849
+      },
+      "width": {
+        "count": 1000,
+        "mean": 0.280819,
+        "std": 0.0718374,
+        "min": 0.156609,
+        "p01": 0.160199,
+        "p05": 0.169694,
+        "p25": 0.218753,
+        "median": 0.280286,
+        "p75": 0.344032,
+        "p95": 0.393885,
+        "p99": 0.401527,
+        "max": 0.406243
+      },
+      "height": {
+        "count": 1000,
+        "mean": 0.280819,
+        "std": 0.0718374,
+        "min": 0.156609,
+        "p01": 0.160199,
+        "p05": 0.169694,
+        "p25": 0.218753,
+        "median": 0.280286,
+        "p75": 0.344032,
+        "p95": 0.393885,
+        "p99": 0.401527,
+        "max": 0.406243
+      },
+      "area": {
+        "count": 1000,
+        "mean": 0.0840149,
+        "std": 0.0406412,
+        "min": 0.0245264,
+        "p01": 0.0256638,
+        "p05": 0.0287961,
+        "p25": 0.047853,
+        "median": 0.0785603,
+        "p75": 0.118358,
+        "p95": 0.155146,
+        "p99": 0.161224,
+        "max": 0.165033
+      },
+      "aspect_ratio": {
+        "count": 1000,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p01": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "p75": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "centre_offset": {
+        "count": 1000,
+        "mean": 0.26465,
+        "std": 0.102687,
+        "min": 0.00610046,
+        "p01": 0.0308376,
+        "p05": 0.08764,
+        "p25": 0.193428,
+        "median": 0.271407,
+        "p75": 0.337386,
+        "p95": 0.425207,
+        "p99": 0.498501,
+        "max": 0.543099
+      },
+      "size_px": {
+        "count": 1000,
+        "mean": 17.9724,
+        "std": 4.59759,
+        "min": 10.023,
+        "p01": 10.2528,
+        "p05": 10.8604,
+        "p25": 14.0002,
+        "median": 17.9383,
+        "p75": 22.018,
+        "p95": 25.2087,
+        "p99": 25.6977,
+        "max": 25.9995
+      },
+      "area_px": {
+        "count": 1000,
+        "mean": 344.125,
+        "std": 166.466,
+        "min": 100.46,
+        "p01": 105.119,
+        "p05": 117.949,
+        "p25": 196.006,
+        "median": 321.783,
+        "p75": 484.794,
+        "p95": 635.477,
+        "p99": 660.374,
+        "max": 675.976
+      },
+      "border_margin_px": {
+        "count": 1000,
+        "mean": 8.32726,
+        "std": 5.27026,
+        "min": 1.02339,
+        "p01": 1.1414,
+        "p05": 1.60406,
+        "p25": 3.76994,
+        "median": 7.44364,
+        "p75": 11.7781,
+        "p95": 18.0699,
+        "p99": 22.745,
+        "max": 24.5484
+      }
+    }
+  },
+  "design_vs_observed_train": {
+    "size_px_mean": {
+      "design": 18.0,
+      "observed": 18.0693
+    },
+    "size_px_std": {
+      "design": 4.6188,
+      "observed": 4.57543
+    },
+    "area_px_mean": {
+      "design": 345.333,
+      "observed": 347.432
+    },
+    "brightness_step_mean": {
+      "design": 0.65,
+      "observed": 0.648242
+    }
+  },
+  "correlations": {
+    "variables": [
+      "x_centre",
+      "y_centre",
+      "width",
+      "height",
+      "area",
+      "centre_offset"
+    ],
+    "pearson": {
+      "x_centre": {
+        "x_centre": 1.0,
+        "y_centre": 0.0146532,
+        "width": -0.0112679,
+        "height": -0.0112679,
+        "area": -0.0101653,
+        "centre_offset": 0.00407606
+      },
+      "y_centre": {
+        "x_centre": 0.0146532,
+        "y_centre": 1.0,
+        "width": 0.0100261,
+        "height": 0.0100261,
+        "area": 0.00884813,
+        "centre_offset": -0.0194343
+      },
+      "width": {
+        "x_centre": -0.0112679,
+        "y_centre": 0.0100261,
+        "width": 1.0,
+        "height": 1.0,
+        "area": 0.993459,
+        "centre_offset": -0.258451
+      },
+      "height": {
+        "x_centre": -0.0112679,
+        "y_centre": 0.0100261,
+        "width": 1.0,
+        "height": 1.0,
+        "area": 0.993459,
+        "centre_offset": -0.258451
+      },
+      "area": {
+        "x_centre": -0.0101653,
+        "y_centre": 0.00884813,
+        "width": 0.993459,
+        "height": 0.993459,
+        "area": 1.0,
+        "centre_offset": -0.258525
+      },
+      "centre_offset": {
+        "x_centre": 0.00407606,
+        "y_centre": -0.0194343,
+        "width": -0.258451,
+        "height": -0.258451,
+        "area": -0.258525,
+        "centre_offset": 1.0
+      }
+    },
+    "spearman": {
+      "x_centre": {
+        "x_centre": 1.0,
+        "y_centre": 0.0147671,
+        "width": -0.0113493,
+        "height": -0.0113493,
+        "area": -0.0113493,
+        "centre_offset": 0.00393694
+      },
+      "y_centre": {
+        "x_centre": 0.0147671,
+        "y_centre": 1.0,
+        "width": 0.0112975,
+        "height": 0.0112975,
+        "area": 0.0112975,
+        "centre_offset": -0.0252596
+      },
+      "width": {
+        "x_centre": -0.0113493,
+        "y_centre": 0.0112975,
+        "width": 1.0,
+        "height": 1.0,
+        "area": 1.0,
+        "centre_offset": -0.258007
+      },
+      "height": {
+        "x_centre": -0.0113493,
+        "y_centre": 0.0112975,
+        "width": 1.0,
+        "height": 1.0,
+        "area": 1.0,
+        "centre_offset": -0.258007
+      },
+      "area": {
+        "x_centre": -0.0113493,
+        "y_centre": 0.0112975,
+        "width": 1.0,
+        "height": 1.0,
+        "area": 1.0,
+        "centre_offset": -0.258007
+      },
+      "centre_offset": {
+        "x_centre": 0.00393694,
+        "y_centre": -0.0252596,
+        "width": -0.258007,
+        "height": -0.258007,
+        "area": -0.258007,
+        "centre_offset": 1.0
+      }
+    },
+    "excluded": {
+      "aspect_ratio": "constant 1 for every box (standard deviation 0), so a correlation coefficient is undefined",
+      "class_id": "nominal category; association measured with eta squared instead (see class_association)"
+    },
+    "size_vs_centre_offset_pearson": -0.258451
+  },
+  "class_association": {
+    "eta_squared": {
+      "size_px": 0.000102312,
+      "x_centre": 5.74619e-05,
+      "y_centre": 0.000259149,
+      "mask_area_px": 0.220668,
+      "fill_ratio": 0.985516,
+      "contrast": 0.000171312,
+      "clutter_near_max": 0.0026797
+    },
+    "pearson_r_with_class_id_coding_shapes_py (circle 0, square 1, triangle 2)": {
+      "size_px": 0.00657165,
+      "x_centre": 0.00725137,
+      "y_centre": -0.00681586,
+      "mask_area_px": -0.266432,
+      "fill_ratio": -0.561784,
+      "contrast": 0.00706093,
+      "clutter_near_max": 0.0357225
+    },
+    "pearson_r_with_class_id_recoded (triangle 0, circle 1, square 2)": {
+      "size_px": -0.00993763,
+      "x_centre": -0.00168375,
+      "y_centre": -0.00927379,
+      "mask_area_px": 0.468121,
+      "fill_ratio": 0.989409,
+      "contrast": 0.0060592,
+      "clutter_near_max": -0.0502585
+    },
+    "per_class_means": {
+      "circle": {
+        "size_px": 18.0575,
+        "x_centre": 0.498585,
+        "y_centre": 0.499365,
+        "mask_area_px": 272.436,
+        "fill_ratio": 0.784956,
+        "contrast": 0.64596,
+        "clutter_near_max": 0.0775686
+      },
+      "square": {
+        "size_px": 18.02,
+        "x_centre": 0.501248,
+        "y_centre": 0.491518,
+        "mask_area_px": 345.315,
+        "fill_ratio": 0.999053,
+        "contrast": 0.648752,
+        "clutter_near_max": 0.075187
+      },
+      "triangle": {
+        "size_px": 18.1315,
+        "x_centre": 0.502075,
+        "y_centre": 0.496038,
+        "mask_area_px": 174.917,
+        "fill_ratio": 0.50005,
+        "contrast": 0.647467,
+        "clutter_near_max": 0.083493
+      }
+    }
+  },
+  "objects": {
+    "fill_ratio_by_class": {
+      "circle": 0.784956,
+      "square": 0.999053,
+      "triangle": 0.50005
+    },
+    "mask_area_px_by_class": {
+      "circle": {
+        "count": 2003.0,
+        "mean": 272.436,
+        "std": 130.454,
+        "min": 78.0,
+        "25%": 156.0,
+        "50%": 258.0,
+        "75%": 382.0,
+        "max": 534.0
+      },
+      "square": {
+        "count": 2015.0,
+        "mean": 345.315,
+        "std": 165.655,
+        "min": 100.0,
+        "25%": 196.0,
+        "50%": 324.0,
+        "75%": 484.0,
+        "max": 676.0
+      },
+      "triangle": {
+        "count": 1982.0,
+        "mean": 174.917,
+        "std": 83.3352,
+        "min": 45.0,
+        "25%": 98.0,
+        "50%": 171.0,
+        "75%": 242.0,
+        "max": 351.0
+      }
+    },
+    "brightness_step": {
+      "count": 6000,
+      "mean": 0.648242,
+      "std": 0.0864375,
+      "min": 0.500021,
+      "p01": 0.502988,
+      "p05": 0.514241,
+      "p25": 0.574941,
+      "median": 0.646719,
+      "p75": 0.721963,
+      "p95": 0.784657,
+      "p99": 0.7975,
+      "max": 0.799931
+    },
+    "contrast": {
+      "count": 6000,
+      "mean": 0.647395,
+      "std": 0.0873521,
+      "min": 0.476022,
+      "p01": 0.49481,
+      "p05": 0.51273,
+      "p25": 0.573209,
+      "median": 0.646115,
+      "p75": 0.720564,
+      "p95": 0.785245,
+      "p99": 0.80442,
+      "max": 0.863273
+    },
+    "contrast_test": {
+      "count": 1000,
+      "mean": 0.647291,
+      "std": 0.0858026,
+      "min": 0.484209,
+      "p01": 0.497343,
+      "p05": 0.513289,
+      "p25": 0.572788,
+      "median": 0.644944,
+      "p75": 0.719156,
+      "p95": 0.779297,
+      "p99": 0.802936,
+      "max": 0.81906
+    },
+    "contrast_to_noise_ratio": {
+      "count": 6000,
+      "mean": 8.0632,
+      "std": 1.19088,
+      "min": 4.78543,
+      "p01": 5.74164,
+      "p05": 6.23074,
+      "p25": 7.12629,
+      "median": 8.0105,
+      "p75": 8.9941,
+      "p95": 10.0367,
+      "p99": 10.5447,
+      "max": 11.754
+    },
+    "local_background_sd": {
+      "count": 6000,
+      "mean": 0.080564,
+      "std": 0.00459196,
+      "min": 0.0667422,
+      "p01": 0.0722399,
+      "p05": 0.0742776,
+      "p25": 0.077413,
+      "median": 0.0799028,
+      "p75": 0.0830798,
+      "p95": 0.0887323,
+      "p99": 0.0941093,
+      "max": 0.115261
+    },
+    "corr_contrast_vs_brightness_step": 0.98846,
+    "iou_label_vs_tight_pixel_box": {
+      "all": {
+        "count": 6000,
+        "mean": 0.9339,
+        "std": 0.0319482,
+        "min": 0.715269,
+        "p01": 0.827104,
+        "p05": 0.872294,
+        "p25": 0.919246,
+        "median": 0.940454,
+        "p75": 0.955632,
+        "p95": 0.972901,
+        "p99": 0.984706,
+        "max": 0.99791
+      },
+      "by_class": {
+        "circle": 0.943411,
+        "square": 0.942289,
+        "triangle": 0.91576
+      },
+      "by_size_band_px": {
+        "(14.0, 18.0]": 0.929994,
+        "(18.0, 22.0]": 0.943981,
+        "(22.0, 26.0]": 0.952929,
+        "(9.999, 14.0]": 0.907507
+      },
+      "note": "IoU between the label box and the tightest box made of whole pixels around the drawn shape; measures how much pixelation blurs the true edges."
+    }
+  },
+  "clutter": {
+    "clutter_near_max": {
+      "count": 6000,
+      "mean": 0.0787258,
+      "std": 0.0673688,
+      "min": 1.80881e-42,
+      "p01": 6.55496e-20,
+      "p05": 1.54057e-11,
+      "p25": 0.00231429,
+      "median": 0.0817176,
+      "p75": 0.147985,
+      "p95": 0.149957,
+      "p99": 0.224658,
+      "max": 0.298271
+    },
+    "percent_images_with_blob_centre_inside_box": 22.2333,
+    "percent_images_with_blob_within_4px_of_box": 40.9,
+    "nearest_blob_px": {
+      "count": 6000,
+      "mean": 8.26051,
+      "std": 8.43986,
+      "min": 0.0,
+      "p01": 0.0,
+      "p05": 0.0,
+      "p25": 0.588384,
+      "median": 6.09783,
+      "p75": 13.117,
+      "p95": 25.4873,
+      "p99": 33.2042,
+      "max": 47.0671
+    },
+    "clutter_on_object_mean": {
+      "count": 6000,
+      "mean": 0.00673872,
+      "std": 0.0122822,
+      "min": 4.04631e-54,
+      "p01": 2.21133e-29,
+      "p05": 2.32974e-19,
+      "p25": 4.09685e-08,
+      "median": 0.000232774,
+      "p75": 0.0087363,
+      "p95": 0.0329694,
+      "p99": 0.0549153,
+      "max": 0.0928928
+    },
+    "blob_peak_vs_noise_sd": 1.875,
+    "blob_peak_vs_min_object_step": 0.3
+  },
+  "positions": {
+    "border_margin_px": {
+      "count": 6000,
+      "mean": 8.39224,
+      "std": 5.31538,
+      "min": 1.00018,
+      "p01": 1.08054,
+      "p05": 1.51609,
+      "p25": 3.89518,
+      "median": 7.48499,
+      "p75": 12.1056,
+      "p95": 18.4177,
+      "p99": 21.5198,
+      "max": 26.0805
+    },
+    "percent_within_3px_of_border": 17.5,
+    "centre_offset_by_size_band": {
+      "(14.0, 18.0]": 0.277263,
+      "(18.0, 22.0]": 0.250436,
+      "(22.0, 26.0]": 0.226469,
+      "(9.999, 14.0]": 0.292549
+    }
+  },
+  "integrity_checks": {
+    "train": {
+      "array shapes": {
+        "passed": true,
+        "detail": "X (6000, 1, 64, 64), y (6000,), B (6000, 4)"
+      },
+      "data types": {
+        "passed": true,
+        "detail": "X float32, y int64, B float32"
+      },
+      "no missing (NaN) or infinite values": {
+        "passed": true,
+        "detail": "NaN in X 0, in B 0; inf in X 0, in B 0"
+      },
+      "class labels only 0, 1, 2": {
+        "passed": true,
+        "detail": "labels found [0, 1, 2]"
+      },
+      "pixel values within [0, 1.2]": {
+        "passed": true,
+        "detail": "min 0.0000, max 1.2000"
+      },
+      "every box lies inside the image": {
+        "passed": true,
+        "detail": "x_min >= 0.0157, x_max <= 0.9844, y_min >= 0.0158, y_max <= 0.9843"
+      },
+      "every box keeps the designed 1-pixel margin": {
+        "passed": true,
+        "detail": "smallest margin 1.000 px"
+      },
+      "width equals height (square boxes)": {
+        "passed": true,
+        "detail": "max |w - h| = 0.0"
+      },
+      "box size within the designed 10-26 px": {
+        "passed": true,
+        "detail": "10.00-26.00 px"
+      },
+      "every object has visible pixels": {
+        "passed": true,
+        "detail": "smallest object covers 45 pixels"
+      },
+      "every object pixel lies inside its box": {
+        "passed": true,
+        "detail": "0 violations"
+      },
+      "replayed generator is bit-identical": {
+        "passed": true,
+        "detail": "checked image by image in replay_and_measure"
+      },
+      "regenerating with the same seed gives identical arrays": {
+        "passed": true,
+        "detail": "make_shapes called twice"
+      }
+    },
+    "test": {
+      "array shapes": {
+        "passed": true,
+        "detail": "X (1000, 1, 64, 64), y (1000,), B (1000, 4)"
+      },
+      "data types": {
+        "passed": true,
+        "detail": "X float32, y int64, B float32"
+      },
+      "no missing (NaN) or infinite values": {
+        "passed": true,
+        "detail": "NaN in X 0, in B 0; inf in X 0, in B 0"
+      },
+      "class labels only 0, 1, 2": {
+        "passed": true,
+        "detail": "labels found [0, 1, 2]"
+      },
+      "pixel values within [0, 1.2]": {
+        "passed": true,
+        "detail": "min 0.0000, max 1.2000"
+      },
+      "every box lies inside the image": {
+        "passed": true,
+        "detail": "x_min >= 0.0164, x_max <= 0.9840, y_min >= 0.0162, y_max <= 0.9839"
+      },
+      "every box keeps the designed 1-pixel margin": {
+        "passed": true,
+        "detail": "smallest margin 1.023 px"
+      },
+      "width equals height (square boxes)": {
+        "passed": true,
+        "detail": "max |w - h| = 0.0"
+      },
+      "box size within the designed 10-26 px": {
+        "passed": true,
+        "detail": "10.02-26.00 px"
+      },
+      "every object has visible pixels": {
+        "passed": true,
+        "detail": "smallest object covers 45 pixels"
+      },
+      "every object pixel lies inside its box": {
+        "passed": true,
+        "detail": "0 violations"
+      },
+      "replayed generator is bit-identical": {
+        "passed": true,
+        "detail": "checked image by image in replay_and_measure"
+      },
+      "regenerating with the same seed gives identical arrays": {
+        "passed": true,
+        "detail": "make_shapes called twice"
+      }
+    }
+  },
+  "duplicates": {
+    "duplicate_images_within_train": 0,
+    "duplicate_images_within_test": 0,
+    "images_shared_by_train_and_test": 0
+  },
+  "train_vs_test": {
+    "ks_statistic": {
+      "size_px": 0.02,
+      "x_centre": 0.0346667,
+      "y_centre": 0.0153333,
+      "contrast": 0.0251667,
+      "clutter_near_max": 0.0188333
+    },
+    "ks_critical_value_alpha_0.05": 0.0463845,
+    "note": "D below the critical value: no evidence that the test images come from a different distribution. Descriptive check only; nothing is tuned with the test set."
+  },
+  "sample_images": {
+    "rule": "np.random.default_rng(2026).choice(6000, 12, replace=False), sorted",
+    "indices": [
+      158,
+      478,
+      1071,
+      2128,
+      2190,
+      2221,
+      2800,
+      3834,
+      3858,
+      4743,
+      4985,
+      5101
+    ],
+    "hardest_by_combined_rank": [
+      2221,
+      158,
+      2190,
+      5101,
+      4743,
+      2800,
+      2128,
+      3834,
+      4985,
+      1071,
+      478,
+      3858
+    ]
+  },
+  "challenging_examples": {
+    "definitions": {
+      "size": "object side length s in pixels (small = hard)",
+      "clutter_near_max": "largest clutter-blob intensity in the frame of 4 px around the box, excluding the object itself (high = a blob touches or overlaps the object outline)",
+      "contrast": "mean intensity of the object pixels minus mean intensity of the 4-px frame around the box (low = object stands out less)",
+      "combined": "mean of the three percentile ranks (1.0 = hardest on that indicator)"
+    },
+    "rows": {
+      "Smallest objects": [
+        824,
+        5629,
+        4718,
+        4158
+      ],
+      "Most clutter beside the object": [
+        4502,
+        2020,
+        3955,
+        368
+      ],
+      "Lowest contrast": [
+        5248,
+        2577,
+        1576,
+        2354
+      ],
+      "Hardest on all three (combined rank)": [
+        5042,
+        18,
+        1032,
+        2450
+      ]
+    },
+    "share_small_below_12px_percent": 11.6333,
+    "share_contrast_below_0.55_percent": 17.0333,
+    "share_clutter_near_above_0.10_percent": 46.25,
+    "class_percent_in_hardest_5_percent": {
+      "difficulty_small": {
+        "square": 35.0,
+        "circle": 34.6667,
+        "triangle": 30.3333
+      },
+      "difficulty_clutter": {
+        "triangle": 37.6667,
+        "square": 34.6667,
+        "circle": 27.6667
+      },
+      "difficulty_contrast": {
+        "circle": 36.3333,
+        "triangle": 34.6667,
+        "square": 29.0
+      },
+      "difficulty_combined": {
+        "square": 36.6667,
+        "triangle": 33.3333,
+        "circle": 30.0
+      }
+    },
+    "note": "Triangles fill only half of their box, so their surrounding frame is larger (more chance that a clutter blob falls in it) and their contrast is averaged over fewer pixels (noisier, more extreme values). The clutter and contrast indicators therefore flag triangles more often."
+  }
+}

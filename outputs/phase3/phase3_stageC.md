@@ -1,0 +1,13 @@
+| ID | Change | Reference | Seeds | Accuracy | Mean IoU | IoU ≥ 0.5 | IoU ≥ 0.75 | Δ mean IoU (± 2 SE) | Decision | Params | Train s | Trained on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `p3_comb` | C = R + cosine + soft-argmax + smooth-L1 + GIoU | — | 5 | 0.9974 ± 0.0019 | 0.9309 ± 0.0032 | 1.0000 ± 0.0000 | 0.9998 ± 0.0004 | — | reference | 548,422 | 113.9 | Modal CPU (8 thr) |
+| `p3_hp_ep60` | C with 60 epochs instead of 30 | `p3_comb` | 3 | 0.9983 ± 0.0006 | 0.9444 ± 0.0012 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | +0.0121 ± 0.0018 | keep | 548,422 | 965.1 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_lr2e3` | C with learning rate 0.002 instead of 0.001 | `p3_comb` | 2 | 0.9990 ± 0.0014 | 0.9406 ± 0.0005 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | +0.0084 ± 0.0021 | screening (2 seeds) | 548,422 | 455.4 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_lr5e4` | C with learning rate 0.0005 instead of 0.001 | `p3_comb` | 2 | 0.9960 ± 0.0028 | 0.9189 ± 0.0047 | 1.0000 ± 0.0000 | 0.9980 ± 0.0000 | -0.0133 ± 0.0070 | screening (2 seeds) | 548,422 | 460.9 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_bs32` | C with batch size 32 instead of 64 | `p3_comb` | 3 | 0.9990 ± 0.0000 | 0.9419 ± 0.0041 | 1.0000 ± 0.0000 | 0.9997 ± 0.0006 | +0.0096 ± 0.0048 | keep | 548,422 | 492.2 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_bs128` | C with batch size 128 instead of 64 | `p3_comb` | 2 | 0.9965 ± 0.0035 | 0.9160 ± 0.0082 | 1.0000 ± 0.0000 | 0.9975 ± 0.0035 | -0.0162 ± 0.0117 | screening (2 seeds) | 548,422 | 453.3 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_giou1` | C with GIoU weight 1 instead of 2 | `p3_comb` | 2 | 0.9980 ± 0.0014 | 0.9306 ± 0.0029 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | -0.0016 ± 0.0046 | screening (2 seeds) | 548,422 | 571.1 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_giou4` | C with GIoU weight 4 instead of 2 | `p3_comb` | 2 | 0.9980 ± 0.0000 | 0.9308 ± 0.0030 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | -0.0014 ± 0.0048 | screening (2 seeds) | 548,422 | 566.1 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_l1w10` | C with smooth-L1 weight 10 instead of 5 | `p3_comb` | 2 | 0.9985 ± 0.0007 | 0.9311 ± 0.0006 | 1.0000 ± 0.0000 | 0.9990 ± 0.0014 | -0.0011 ± 0.0022 | screening (2 seeds) | 548,422 | 348.1 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_wide` | C with channels 32-64-128 instead of 16-32-64 | `p3_comb` | 2 | 0.9990 ± 0.0000 | 0.9411 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | +0.0089 ± 0.0020 | screening (2 seeds) | 1,142,150 | 861.3 | local CPU (2 thr, 6 parallel) |
+| `p3_hp_deep` | C with two 3x3 convolutions per block | `p3_comb` | 3 | 0.9997 ± 0.0006 | 0.9512 ± 0.0031 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | +0.0189 ± 0.0037 | keep | 596,918 | 911.7 | local CPU (2 thr, 6 parallel) |

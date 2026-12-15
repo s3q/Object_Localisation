@@ -1,0 +1,55 @@
+{
+  "name": "p3_sa",
+  "phase": 3,
+  "category": "architecture",
+  "title": "R + soft-argmax centre head",
+  "hypothesis": "Kept in Phase 2 (+0.046 at 6 epochs); tests whether the gain survives longer training.",
+  "reference": "p2_epochs30",
+  "trainable": true,
+  "derived_from": null,
+  "model": {
+    "channels": [
+      16,
+      32,
+      64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "softargmax",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 5.0,
+    "beta": 0.05,
+    "iou_type": null,
+    "iou_weight": 0.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "last",
+  "patience": null,
+  "distill": null,
+  "full_epochs": null,
+  "postprocess": {
+    "square": false
+  }
+}

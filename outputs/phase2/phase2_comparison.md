@@ -1,0 +1,20 @@
+| ID | Category | Change | Reference | Seeds | Accuracy | Mean IoU | IoU ≥ 0.5 | IoU ≥ 0.75 | Δ mean IoU (± 2 SE) | Decision | Params | Train s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `p2_baseline` | reference | Controlled baseline (baseline.py recipe, dev split) | — | 5 | 0.9984 ± 0.0013 | 0.8066 ± 0.0160 | 0.9860 ± 0.0039 | 0.7700 ± 0.0710 | — | reference | 548,615 | 21.5 |
+| `p2_epochs30` | training | 30 epochs instead of 6 | `p2_baseline` | 5 | 0.9994 ± 0.0005 | 0.8727 ± 0.0091 | 0.9976 ± 0.0009 | 0.9508 ± 0.0140 | +0.0661 ± 0.0165 | keep | 548,615 | 91.4 |
+| `p2_earlystop` | training | Early stopping: keep the best validation epoch of p2_epochs30 | `p2_epochs30` | 5 | 0.9992 ± 0.0004 | 0.8850 ± 0.0031 | 0.9976 ± 0.0005 | 0.9616 ± 0.0035 | +0.0123 ± 0.0086 | keep | 548,615 | 91.4 |
+| `p2_cosine` | training | Cosine learning-rate decay to 0 over the 6 epochs | `p2_baseline` | 3 | 0.9943 ± 0.0057 | 0.8072 ± 0.0100 | 0.9763 ± 0.0015 | 0.7940 ± 0.0411 | -0.0022 ± 0.0276 | reject | 548,615 | 18.1 |
+| `p2_adamw` | training | AdamW with decoupled weight decay 0.05 (30 epochs) | `p2_epochs30` | 3 | 1.0000 ± 0.0000 | 0.8731 ± 0.0267 | 0.9980 ± 0.0010 | 0.9450 ± 0.0376 | -0.0017 ± 0.0335 | reject | 548,615 | 86.4 |
+| `p2_boxw1` | loss | Box-loss weight 1 instead of 5 | `p2_baseline` | 3 | 0.9967 ± 0.0049 | 0.7471 ± 0.0128 | 0.9577 ± 0.0064 | 0.5723 ± 0.0543 | -0.0623 ± 0.0291 | reject | 548,615 | 19.2 |
+| `p2_boxw2` | loss | Box-loss weight 2 instead of 5 | `p2_baseline` | 3 | 0.9993 ± 0.0006 | 0.7870 ± 0.0298 | 0.9800 ± 0.0092 | 0.7100 ± 0.1125 | -0.0224 ± 0.0425 | reject | 548,615 | 17.8 |
+| `p2_boxw10` | loss | Box-loss weight 10 instead of 5 | `p2_baseline` | 5 | 0.9984 ± 0.0021 | 0.8212 ± 0.0187 | 0.9906 ± 0.0036 | 0.8196 ± 0.0595 | +0.0146 ± 0.0220 | no clear benefit | 548,615 | 19.9 |
+| `p2_boxw20` | loss | Box-loss weight 20 instead of 5 | `p2_baseline` | 5 | 0.9976 ± 0.0013 | 0.8255 ± 0.0204 | 0.9928 ± 0.0089 | 0.8330 ± 0.0658 | +0.0189 ± 0.0232 | no clear benefit | 548,615 | 20.1 |
+| `p2_giou` | loss | GIoU loss (weight 2) instead of smooth-L1 | `p2_baseline` | 5 | 0.9966 ± 0.0049 | 0.8417 ± 0.0187 | 0.9978 ± 0.0004 | 0.8884 ± 0.0447 | +0.0351 ± 0.0220 | keep | 548,615 | 15.3 |
+| `p2_diou` | loss | DIoU loss (weight 2) instead of smooth-L1 | `p2_baseline` | 3 | 0.9907 ± 0.0137 | 0.8408 ± 0.0094 | 0.9980 ± 0.0017 | 0.8880 ± 0.0165 | +0.0314 ± 0.0274 | reject (accuracy) | 548,615 | 21.1 |
+| `p2_sl1_giou` | loss | Smooth-L1 (5) + GIoU (2), as in DETR | `p2_baseline` | 3 | 0.9903 ± 0.0058 | 0.8544 ± 0.0189 | 0.9987 ± 0.0015 | 0.9210 ± 0.0431 | +0.0450 ± 0.0333 | reject (accuracy) | 548,615 | 15.4 |
+| `p2_bn` | architecture | BatchNorm after every convolution | `p2_baseline` | 3 | 0.9657 ± 0.0586 | 0.6524 ± 0.1054 | 0.8540 ± 0.1406 | 0.2897 ± 0.2702 | -0.1570 ± 0.1243 | reject (accuracy) | 548,727 | 38.8 |
+| `p2_coordconv` | architecture | CoordConv: x and y coordinate channels added to the input | `p2_baseline` | 3 | 0.9983 ± 0.0006 | 0.7735 ± 0.0282 | 0.9767 ± 0.0188 | 0.6543 ± 0.1060 | -0.0359 ± 0.0411 | reject | 548,903 | 15.0 |
+| `p2_softargmax` | architecture | Spatial soft-argmax centre head (16x16 heat map) | `p2_baseline` | 3 | 0.9980 ± 0.0010 | 0.8554 ± 0.0108 | 0.9980 ± 0.0010 | 0.9300 ± 0.0175 | +0.0460 ± 0.0280 | keep | 548,422 | 17.6 |
+| `p2_hflip` | data | Horizontal flips (p = 0.5, x-centre -> 63/64 - x-centre) | `p2_baseline` | 5 | 0.9980 ± 0.0019 | 0.8111 ± 0.0068 | 0.9884 ± 0.0021 | 0.7868 ± 0.0220 | +0.0045 ± 0.0156 | no clear benefit | 548,615 | 19.2 |
+| `p2_hvflip` | data | Horizontal and vertical flips (p = 0.5 each) | `p2_baseline` | 3 | 0.9693 ± 0.0419 | 0.7919 ± 0.0041 | 0.9870 ± 0.0017 | 0.7280 ± 0.0165 | -0.0175 ± 0.0255 | reject (accuracy) | 548,615 | 18.9 |
+| `p2_square` | post-processing | Square boxes: w = h = mean(predicted w, h) | `p2_baseline` | 5 | 0.9984 ± 0.0013 | 0.8083 ± 0.0157 | 0.9852 ± 0.0043 | 0.7720 ± 0.0707 | +0.0017 ± 0.0201 | keep (free; effect within noise) | 548,615 | 21.5 |

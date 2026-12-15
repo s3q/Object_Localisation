@@ -1,6 +1,15 @@
+# Original course requirements (unchanged copy: outputs/baseline/requirements_original.txt)
 numpy
 pandas
 matplotlib
 scikit-learn>=1.2
 torch
 # optional for enhancements: imbalanced-learn, xgboost, lightgbm
+
+# Added for Phases 2-4 (enhancements, deployment, measurements)
+scipy                 # connected components in the non-learned threshold reference (phase2_report.py)
+onnx                  # ONNX export and file inspection
+onnxscript            # required by the torch.export-based ONNX exporter
+onnxruntime           # offline CPU inference, INT8 quantisation (infer.py, phase4_report.py)
+psutil                # peak-memory measurement (Windows)
+# optional: modal     # cloud training (modal_train.py); not needed to train or run the models
