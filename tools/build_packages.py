@@ -266,7 +266,7 @@ def review():
 
 
 def checksums():
-    with open(os.path.join(DIST, 'SHA256SUMS.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(DIST, 'SHA256SUMS.txt'), 'w', encoding='utf-8', newline='\n') as f:
         for z in ('ShapeVisionAI.zip', 'ShapeVision_Submission.zip'):
             with open(os.path.join(DIST, z), 'rb') as h:
                 f.write(f'{hashlib.sha256(h.read()).hexdigest()}  {z}\n')
