@@ -1,0 +1,65 @@
+{
+  "name": "p4_n7_kd",
+  "phase": 4,
+  "category": "distilled",
+  "title": "p4_n7 distilled from the teacher (p3_d)",
+  "hypothesis": "Soft labels carry class similarity and the teacher boxes are a smoother target than the labels, so a small student should get closer to the teacher than when trained on the ground truth alone.",
+  "reference": "p4_n7",
+  "trainable": true,
+  "derived_from": null,
+  "model": {
+    "channels": [
+      8,
+      16,
+      32
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 1,
+    "hidden": 32,
+    "centre": "softargmax",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 5.0,
+    "beta": 0.05,
+    "iou_type": "giou",
+    "iou_weight": 2.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "schedule": "cosine",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "last",
+  "patience": null,
+  "distill": {
+    "teacher": {
+      "config": "p3_d",
+      "split": "same",
+      "seed": 0
+    },
+    "T": 4.0,
+    "alpha_cls": 1.0,
+    "alpha_box": 5.0,
+    "beta": 0.05
+  },
+  "full_epochs": null,
+  "postprocess": {
+    "square": false
+  }
+}

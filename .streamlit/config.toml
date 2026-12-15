@@ -1,0 +1,18 @@
+# Dashboard settings. Offline and private: no usage statistics, no external requests.
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = false
+runOnSave = false
+maxUploadSize = 25            # MB; the app itself refuses files above 25 MB
+
+[client]
+toolbarMode = "minimal"
+
+# Both themes are offered; the app follows the system light/dark setting (switch under the top-right menu).
+[theme.light]
+primaryColor = "#257de0"
+
+[theme.dark]
+primaryColor = "#338ced"

@@ -1,0 +1,7 @@
+33 run(s), 6 at a time, 2 threads each
+[   779 s] p3_hp_bs32_dev_s2: ok  done in 772.5 s (training 734.4 s)  val mIoU 0.9418  IoU>=.75 1.000  acc 0.999
+[  1137 s] p3_hp_deep_dev_s2: ok  done in 1131.1 s (training 1058.6 s)  val mIoU 0.9519  IoU>=.75 1.000  acc 0.999
+[  1259 s] p3_hp_ep60_dev_s2: ok  done in 1252.5 s (training 1170.2 s)  val mIoU 0.9456  IoU>=.75 1.000  acc 0.999
+[  1409 s] p4_s150_dev_s0: ok  done in 619.3 s (training 570.6 s)  val mIoU 0.9387  IoU>=.75 1.000  acc 0.999
+[  1773 s] p4_s150_dev_s1: ok  done in 624.7 s (training 571.7 s)  val mIoU 0.9318  IoU>=.75 0.999  acc 1.000
+[  1892 s] p4_s150_dev_s2: ok  done in 621.2 s (training 566.6 s)  val mIoU 0.9397  IoU>=.75 1.000  acc 1.000

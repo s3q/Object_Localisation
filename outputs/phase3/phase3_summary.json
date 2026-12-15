@@ -1,0 +1,257 @@
+{
+  "teacher": "p3_d",
+  "additivity": [
+    {
+      "component": "cosine decay",
+      "single": "p3_cos",
+      "leave_one_out": "p3_loo_cos",
+      "gain_alone": 0.019243359565734863,
+      "se_alone": 0.007468337212537396,
+      "n_alone": 3,
+      "gain_in_C": 0.013324117660522439,
+      "se_in_C": 0.004895501550675931,
+      "n_in_C": 5,
+      "interaction": -0.0059192419052124245,
+      "se_interaction": 0.008929837409093252
+    },
+    {
+      "component": "soft-argmax centre",
+      "single": "p3_sa",
+      "leave_one_out": "p3_loo_sa",
+      "gain_alone": 0.03704887628555298,
+      "se_alone": 0.008066555386542922,
+      "n_alone": 3,
+      "gain_in_C": 0.0011001706123351385,
+      "se_in_C": 0.002496659453322091,
+      "n_in_C": 5,
+      "interaction": -0.03594870567321784,
+      "se_interaction": 0.008444088123061435
+    },
+    {
+      "component": "GIoU term (added to smooth-L1)",
+      "single": "p3_sl1giou",
+      "leave_one_out": "p3_loo_giou",
+      "gain_alone": 0.031810879707336426,
+      "se_alone": 0.006967464530185549,
+      "n_alone": 3,
+      "gain_in_C": 0.023539388179779075,
+      "se_in_C": 0.0016182401396624734,
+      "n_in_C": 5,
+      "interaction": -0.00827149152755735,
+      "se_interaction": 0.007152919902320209
+    }
+  ],
+  "additivity_total": {
+    "sum_of_single_gains": 0.08810311555862427,
+    "se_sum": 0.013015027410794387,
+    "combined_gain_C_minus_R": 0.05815989971160884,
+    "se_combined": 0.004335384730756666,
+    "n_combined": 5,
+    "sum_of_contributions_in_C": 0.03796367645263665
+  },
+  "hp_screening": [
+    {
+      "config": "p3_hp_deep",
+      "title": "C with two 3x3 convolutions per block",
+      "seeds": "0,1,2",
+      "mean_IoU": 0.9512171149253845,
+      "delta_mean": 0.01893142859141032,
+      "delta_min": 0.01665562391281128,
+      "delta_max": 0.02063673734664917,
+      "delta_accuracy": 0.001666666666666668,
+      "parameters": 596918,
+      "train_time_s": 911.6750000000001
+    },
+    {
+      "config": "p3_hp_ep60",
+      "title": "C with 60 epochs instead of 30",
+      "seeds": "0,1,2",
+      "mean_IoU": 0.9443701108296713,
+      "delta_mean": 0.012084424495697021,
+      "delta_min": 0.011046409606933594,
+      "delta_max": 0.013150513172149658,
+      "delta_accuracy": 0.00033333333333333365,
+      "parameters": 548422,
+      "train_time_s": 965.051
+    },
+    {
+      "config": "p3_hp_bs32",
+      "title": "C with batch size 32 instead of 64",
+      "seeds": "0,1,2",
+      "mean_IoU": 0.9419184525807699,
+      "delta_mean": 0.009632766246795654,
+      "delta_min": 0.006710827350616455,
+      "delta_max": 0.012839138507843018,
+      "delta_accuracy": 0.0010000000000000009,
+      "parameters": 548422,
+      "train_time_s": 492.2296666666667
+    },
+    {
+      "config": "p3_hp_wide",
+      "title": "C with channels 32-64-128 instead of 16-32-64",
+      "seeds": "0,1",
+      "mean_IoU": 0.941071480512619,
+      "delta_mean": 0.00885668396949768,
+      "delta_min": 0.007848143577575684,
+      "delta_max": 0.009865224361419678,
+      "delta_accuracy": 0.0020000000000000018,
+      "parameters": 1142150,
+      "train_time_s": 861.288
+    },
+    {
+      "config": "p3_hp_lr2e3",
+      "title": "C with learning rate 0.002 instead of 0.001",
+      "seeds": "0,1",
+      "mean_IoU": 0.9405718147754669,
+      "delta_mean": 0.008357018232345581,
+      "delta_min": 0.007728993892669678,
+      "delta_max": 0.008985042572021484,
+      "delta_accuracy": 0.0020000000000000018,
+      "parameters": 548422,
+      "train_time_s": 455.423
+    },
+    {
+      "config": "p3_hp_l1w10",
+      "title": "C with smooth-L1 weight 10 instead of 5",
+      "seeds": "0,1",
+      "mean_IoU": 0.9311086237430573,
+      "delta_mean": -0.001106172800064087,
+      "delta_min": -0.0025169849395751953,
+      "delta_max": 0.0003046393394470215,
+      "delta_accuracy": 0.0015000000000000013,
+      "parameters": 548422,
+      "train_time_s": 348.053
+    },
+    {
+      "config": "p3_hp_giou4",
+      "title": "C with GIoU weight 4 instead of 2",
+      "seeds": "0,1",
+      "mean_IoU": 0.9308419227600098,
+      "delta_mean": -0.0013728737831115723,
+      "delta_min": -0.0025287270545959473,
+      "delta_max": -0.00021702051162719727,
+      "delta_accuracy": 0.0010000000000000009,
+      "parameters": 548422,
+      "train_time_s": 566.1185
+    },
+    {
+      "config": "p3_hp_giou1",
+      "title": "C with GIoU weight 1 instead of 2",
+      "seeds": "0,1",
+      "mean_IoU": 0.9305785298347473,
+      "delta_mean": -0.0016362667083740234,
+      "delta_min": -0.0027181506156921387,
+      "delta_max": -0.0005543828010559082,
+      "delta_accuracy": 0.0010000000000000009,
+      "parameters": 548422,
+      "train_time_s": 571.0805
+    },
+    {
+      "config": "p3_hp_lr5e4",
+      "title": "C with learning rate 0.0005 instead of 0.001",
+      "seeds": "0,1",
+      "mean_IoU": 0.9189493954181671,
+      "delta_mean": -0.013265401124954224,
+      "delta_min": -0.015594244003295898,
+      "delta_max": -0.010936558246612549,
+      "delta_accuracy": -0.0010000000000000009,
+      "parameters": 548422,
+      "train_time_s": 460.86249999999995
+    },
+    {
+      "config": "p3_hp_bs128",
+      "title": "C with batch size 128 instead of 64",
+      "seeds": "0,1",
+      "mean_IoU": 0.9159831404685974,
+      "delta_mean": -0.016231656074523926,
+      "delta_min": -0.02102041244506836,
+      "delta_max": -0.011442899703979492,
+      "delta_accuracy": -0.0005000000000000004,
+      "parameters": 548422,
+      "train_time_s": 453.3315
+    }
+  ],
+  "threshold_reference_val": {
+    "mean_IoU": 0.9328417181968689,
+    "IoU_ge_0.75": 1.0
+  },
+  "teacher_error_decomposition_mean": {
+    "mean_IoU": 0.9590159058570862,
+    "mean_IoU_centre_error_only": 0.9725698828697205,
+    "mean_IoU_size_error_only": 0.9701114296913147,
+    "mae_x_px": 0.10569802671670914,
+    "mae_y_px": 0.1292031854391098,
+    "mae_w_px": 0.2541176378726959,
+    "mae_h_px": 0.2541201114654541,
+    "mean_signed_w_px": 0.0026716210413724184,
+    "mean_signed_h_px": 0.0004917929763905704,
+    "n_IoU_below_0.75": 0.0,
+    "n_IoU_below_0.85": 2.6666666666666665,
+    "n_misclassified": 0.3333333333333333,
+    "train_mean_IoU": 0.9672751426696777
+  },
+  "teacher_failure_correlates": [
+    {
+      "property": "size_px",
+      "spearman_rho_with_IoU": 0.4696348696348697
+    },
+    {
+      "property": "cnr",
+      "spearman_rho_with_IoU": -0.01780052385392543
+    },
+    {
+      "property": "contrast",
+      "spearman_rho_with_IoU": -0.022663253955059463
+    },
+    {
+      "property": "border_margin_px",
+      "spearman_rho_with_IoU": -0.12176557376557376
+    },
+    {
+      "property": "clutter_near_max",
+      "spearman_rho_with_IoU": 0.06149014577009786
+    },
+    {
+      "property": "nearest_blob_px",
+      "spearman_rho_with_IoU": -0.1306993276641984
+    },
+    {
+      "property": "iou_label_vs_pixel_box",
+      "spearman_rho_with_IoU": 0.5351458909277496
+    },
+    {
+      "property": "fill_ratio",
+      "spearman_rho_with_IoU": -0.021663551873234276
+    }
+  ],
+  "teacher_by_class": [
+    {
+      "class": "circle",
+      "mean": 0.9781996607780457,
+      "min": 0.9177051186561584,
+      "share_below_0.85": 0.0
+    },
+    {
+      "class": "square",
+      "mean": 0.9489846229553223,
+      "min": 0.8553876876831055,
+      "share_below_0.85": 0.0
+    },
+    {
+      "class": "triangle",
+      "mean": 0.9498134851455688,
+      "min": 0.839445173740387,
+      "share_below_0.85": 0.0060606058686971664
+    }
+  ],
+  "figures": [
+    "outputs\\phase3\\fig_p3_effects.png",
+    "outputs\\phase3\\fig_p3_additivity.png",
+    "outputs\\phase3\\fig_p3_hp_screening.png",
+    "outputs\\phase3\\fig_p3_learning_curves.png",
+    "outputs\\phase3\\fig_p3_iou_distribution.png",
+    "outputs\\phase3\\fig_p3_breakdown.png",
+    "outputs\\phase3\\fig_p3_worst_p3_d.png",
+    "outputs\\phase3\\fig_p3_teacher_errors_p3_d.png"
+  ]
+}

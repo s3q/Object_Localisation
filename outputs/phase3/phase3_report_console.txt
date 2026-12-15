@@ -1,0 +1,84 @@
+--- stage A
+     config  n_seeds  class_accuracy_mean  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean   delta     se         decision  train_time_s_mean
+p2_epochs30        5               0.9994         0.8727       0.0091            0.9508     NaN    NaN              NaN            91.3932
+     p3_cos        3               0.9993         0.8941       0.0061            0.9683  0.0192 0.0075             keep           101.9240
+      p3_sa        3               0.9993         0.9119       0.0081            0.9940  0.0370 0.0081             keep           111.8253
+    p3_giou        3               0.9997         0.9018       0.0123            0.9910  0.0270 0.0097             keep            81.0460
+ p3_sl1giou        3               0.9990         0.9066       0.0039            0.9930  0.0318 0.0070             keep           106.8327
+   p3_hflip        5               0.9990         0.8760       0.0119            0.9540  0.0033 0.0067 no clear benefit           222.9084
+  p3_cos_bn        3               1.0000         0.8730       0.0079            0.9347 -0.0211 0.0058           reject           111.7670
+--- stage B
+       config  n_seeds  class_accuracy_mean  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean   delta     se         decision  train_time_s_mean
+  p2_epochs30        5               0.9994         0.8727       0.0091            0.9508     NaN    NaN              NaN            91.3932
+      p3_comb        5               0.9974         0.9309       0.0032            0.9998  0.0582 0.0043             keep           113.8562
+ p3_comb_giou        5               0.9976         0.9313       0.0036            0.9992  0.0004 0.0022 no clear benefit            97.1298
+p3_comb_hflip        5               0.9994         0.9330       0.0018            0.9996  0.0022 0.0016 no clear benefit            85.8564
+   p3_loo_cos        5               0.9988         0.9175       0.0105            0.9946 -0.0133 0.0049           reject            65.0148
+    p3_loo_sa        5               0.9992         0.9298       0.0046            0.9978 -0.0011 0.0025           reject           349.8454
+  p3_loo_giou        5               0.9994         0.9073       0.0017            0.9910 -0.0235 0.0016           reject           381.9090
+--- stage C
+     config  n_seeds  class_accuracy_mean  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean   delta     se            decision  train_time_s_mean
+    p3_comb        5               0.9974         0.9309       0.0032            0.9998     NaN    NaN                 NaN           113.8562
+ p3_hp_ep60        3               0.9983         0.9444       0.0012            1.0000  0.0121 0.0009                keep           965.0510
+p3_hp_lr2e3        2               0.9990         0.9406       0.0005            1.0000  0.0084 0.0011 screening (2 seeds)           455.4230
+p3_hp_lr5e4        2               0.9960         0.9189       0.0047            0.9980 -0.0133 0.0035 screening (2 seeds)           460.8625
+ p3_hp_bs32        3               0.9990         0.9419       0.0041            0.9997  0.0096 0.0024                keep           492.2297
+p3_hp_bs128        2               0.9965         0.9160       0.0082            0.9975 -0.0162 0.0059 screening (2 seeds)           453.3315
+p3_hp_giou1        2               0.9980         0.9306       0.0029            1.0000 -0.0016 0.0023 screening (2 seeds)           571.0805
+p3_hp_giou4        2               0.9980         0.9308       0.0030            1.0000 -0.0014 0.0024 screening (2 seeds)           566.1185
+p3_hp_l1w10        2               0.9985         0.9311       0.0006            0.9990 -0.0011 0.0011 screening (2 seeds)           348.0530
+ p3_hp_wide        2               0.9990         0.9411       0.0000            1.0000  0.0089 0.0010 screening (2 seeds)           861.2880
+ p3_hp_deep        3               0.9997         0.9512       0.0031            1.0000  0.0189 0.0019                keep           911.6750
+--- stage D
+ config  n_seeds  class_accuracy_mean  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean  delta     se decision  train_time_s_mean
+p3_comb        5               0.9974         0.9309       0.0032            0.9998    NaN    NaN      NaN           113.8562
+   p3_d        3               0.9997         0.9590       0.0004            1.0000 0.0267 0.0006     keep            92.9017
+--- additivity
+                     component     single leave_one_out  gain_alone  se_alone  n_alone  gain_in_C  se_in_C  n_in_C  interaction  se_interaction
+                  cosine decay     p3_cos    p3_loo_cos      0.0192    0.0075        3     0.0133   0.0049       5      -0.0059          0.0089
+            soft-argmax centre      p3_sa     p3_loo_sa      0.0370    0.0081        3     0.0011   0.0025       5      -0.0359          0.0084
+GIoU term (added to smooth-L1) p3_sl1giou   p3_loo_giou      0.0318    0.0070        3     0.0235   0.0016       5      -0.0083          0.0072
+{
+ "sum_of_single_gains": 0.08810311555862427,
+ "se_sum": 0.013015027410794387,
+ "combined_gain_C_minus_R": 0.05815989971160884,
+ "se_combined": 0.004335384730756666,
+ "n_combined": 5,
+ "sum_of_contributions_in_C": 0.03796367645263665
+}
+--- HP screening
+     config                                         title seeds  mean_IoU  delta_mean  delta_min  delta_max  delta_accuracy  parameters  train_time_s
+ p3_hp_deep         C with two 3x3 convolutions per block 0,1,2    0.9512      0.0189     0.0167     0.0206          0.0017      596918      911.6750
+ p3_hp_ep60                C with 60 epochs instead of 30 0,1,2    0.9444      0.0121     0.0110     0.0132          0.0003      548422      965.0510
+ p3_hp_bs32            C with batch size 32 instead of 64 0,1,2    0.9419      0.0096     0.0067     0.0128          0.0010      548422      492.2297
+ p3_hp_wide C with channels 32-64-128 instead of 16-32-64   0,1    0.9411      0.0089     0.0078     0.0099          0.0020     1142150      861.2880
+p3_hp_lr2e3   C with learning rate 0.002 instead of 0.001   0,1    0.9406      0.0084     0.0077     0.0090          0.0020      548422      455.4230
+p3_hp_l1w10       C with smooth-L1 weight 10 instead of 5   0,1    0.9311     -0.0011    -0.0025     0.0003          0.0015      548422      348.0530
+p3_hp_giou4             C with GIoU weight 4 instead of 2   0,1    0.9308     -0.0014    -0.0025    -0.0002          0.0010      548422      566.1185
+p3_hp_giou1             C with GIoU weight 1 instead of 2   0,1    0.9306     -0.0016    -0.0027    -0.0006          0.0010      548422      571.0805
+p3_hp_lr5e4  C with learning rate 0.0005 instead of 0.001   0,1    0.9189     -0.0133    -0.0156    -0.0109         -0.0010      548422      460.8625
+p3_hp_bs128           C with batch size 128 instead of 64   0,1    0.9160     -0.0162    -0.0210    -0.0114         -0.0005      548422      453.3315
+--- teacher p3_d
+ seed  mean_IoU  mean_IoU_centre_error_only  mean_IoU_size_error_only  mae_x_px  mae_y_px  mae_w_px  mae_h_px  mean_signed_w_px  mean_signed_h_px  n_IoU_below_0.75  n_IoU_below_0.85  n_misclassified  train_mean_IoU
+    0    0.9590                      0.9726                    0.9701    0.1051    0.1295    0.2566    0.2538            0.0042            0.0048                 0                 0                0          0.9677
+    1    0.9594                      0.9726                    0.9703    0.1062    0.1290    0.2519    0.2522            0.0089            0.0104                 0                 3                0          0.9668
+    2    0.9586                      0.9725                    0.9699    0.1058    0.1291    0.2539    0.2563           -0.0051           -0.0137                 0                 5                1          0.9673
+           mean    min  share_below_0.85
+class                                   
+circle   0.9782 0.9177            0.0000
+square   0.9490 0.8554            0.0000
+triangle 0.9498 0.8394            0.0061
+              property  spearman_rho_with_IoU
+               size_px                  0.470
+                   cnr                 -0.018
+              contrast                 -0.023
+      border_margin_px                 -0.122
+      clutter_near_max                  0.061
+       nearest_blob_px                 -0.131
+iou_label_vs_pixel_box                  0.535
+            fill_ratio                 -0.022
+     config  n_seeds  class_accuracy_mean  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean  train_time_s_mean  parameters     MACs  epochs
+p2_baseline        5               0.9984         0.8066       0.0160            0.7700            21.4666      548615 10552192       6
+p2_epochs30        5               0.9994         0.8727       0.0091            0.9508            91.3932      548615 10552192      30
+    p3_comb        5               0.9974         0.9309       0.0032            0.9998           113.8562      548422 10568832      30
+       p3_d        3               0.9997         0.9590       0.0004            1.0000            92.9017      596918 38880384      60

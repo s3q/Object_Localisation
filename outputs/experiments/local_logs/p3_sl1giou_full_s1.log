@@ -1,0 +1,32 @@
+p3_sl1giou full seed 1 on cpu
+  epoch   1/30  loss 2.2508
+  epoch   2/30  loss 1.5042
+  epoch   3/30  loss 1.1008
+  epoch   4/30  loss 0.7857
+  epoch   5/30  loss 0.5596
+  epoch   6/30  loss 0.3780
+  epoch   7/30  loss 0.3138
+  epoch   8/30  loss 0.2750
+  epoch   9/30  loss 0.2579
+  epoch  10/30  loss 0.2483
+  epoch  11/30  loss 0.2248
+  epoch  12/30  loss 0.2205
+  epoch  13/30  loss 0.2043
+  epoch  14/30  loss 0.1959
+  epoch  15/30  loss 0.1898
+  epoch  16/30  loss 0.1869
+  epoch  17/30  loss 0.1776
+  epoch  18/30  loss 0.1863
+  epoch  19/30  loss 0.1627
+  epoch  20/30  loss 0.1645
+  epoch  21/30  loss 0.1568
+  epoch  22/30  loss 0.1611
+  epoch  23/30  loss 0.1666
+  epoch  24/30  loss 0.1515
+  epoch  25/30  loss 0.1499
+  epoch  26/30  loss 0.1481
+  epoch  27/30  loss 0.1505
+  epoch  28/30  loss 0.1380
+  epoch  29/30  loss 0.1407
+  epoch  30/30  loss 0.1366
+  done in 637.7 s (training 630.1 s)

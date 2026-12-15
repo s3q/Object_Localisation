@@ -1,0 +1,4 @@
+p3_comb dev seed 13 on cpu
+  epoch   1/2  loss 2.4379  val acc 0.496  mIoU 0.7372  IoU>=.75 0.520
+  epoch   2/2  loss 1.4931  val acc 0.500  mIoU 0.7767  IoU>=.75 0.618
+  done in 33.9 s (training 27.1 s)  val mIoU 0.7767  IoU>=.75 0.618  acc 0.500

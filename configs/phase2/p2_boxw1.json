@@ -1,0 +1,55 @@
+{
+  "name": "p2_boxw1",
+  "phase": 2,
+  "category": "loss",
+  "title": "Box-loss weight 1 instead of 5",
+  "hypothesis": "The weight 5 was chosen by hand; it sets how strongly the shared layers serve the box head.",
+  "reference": "p2_baseline",
+  "trainable": true,
+  "derived_from": null,
+  "model": {
+    "channels": [
+      16,
+      32,
+      64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "regress",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 1.0,
+    "beta": 0.05,
+    "iou_type": null,
+    "iou_weight": 0.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "epochs": 6,
+    "schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "last",
+  "patience": null,
+  "distill": null,
+  "full_epochs": null,
+  "postprocess": {
+    "square": false
+  }
+}

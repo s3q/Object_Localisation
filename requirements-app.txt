@@ -1,0 +1,6 @@
+# ShapeVision AI dashboard (streamlit run dashboard/app.py): the inference runtime plus the user interface.
+# Still no PyTorch: every chart reads recorded results from dashboard/data/, every prediction runs in ONNX Runtime.
+-r requirements-inference.txt
+pandas>=2.0          # [3.1.2]
+plotly>=6.0          # [7.2.0]
+streamlit>=1.68      # [1.68.0]  the pages use the API of this version

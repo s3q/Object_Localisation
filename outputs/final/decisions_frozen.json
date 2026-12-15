@@ -1,0 +1,908 @@
+{
+ "frozen_at": "2026-12-15 20:48:16",
+ "statement": "All configurations, selections and deployed files below were chosen on the validation split only. The test set has not been loaded before this point.",
+ "n_configurations": 44,
+ "n_models": 132,
+ "configurations": {
+  "p2_baseline": {
+   "phase": 2,
+   "category": "reference",
+   "title": "Controlled baseline (baseline.py recipe, dev split)",
+   "source_runs": "p2_baseline",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "cb6e17b47688e6ca54747433f3ea0c12dd2c8140c69d1108859a122667066964",
+    "1": "5a279fcd4c4d3b02eb20f51e3ef00b8ea7f318df43705ab51abcc7e001dea0fe",
+    "2": "5c561681e03b2d551a6d1ad9090acabdf5e8242338f8c6a0bd42d156f1c8908d"
+   }
+  },
+  "p2_epochs30": {
+   "phase": 2,
+   "category": "training",
+   "title": "30 epochs instead of 6",
+   "source_runs": "p2_epochs30",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "fc83512aca6890974ef826928c406d0c14bf1ba07ab2a2136ba5afa55511bc6a",
+    "1": "72c06a113f3ab463342a538c3bb17618d5f3a13a821a45f4d0cda525793884f3",
+    "2": "13135480f6b81585799bf9c9ef44964ae4fc99c10c25a9d5206dc9db20c80779"
+   }
+  },
+  "p2_earlystop": {
+   "phase": 2,
+   "category": "training",
+   "title": "Early stopping: keep the best validation epoch of p2_epochs30",
+   "source_runs": "p2_earlystop",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "b487ea055aa6f9251ab32ee175544ce188fd660d05ab9c5cdfedd54244d6c354",
+    "1": "3565cf434ff0368acb9395a25b6ce26123c7ca074c2cb57698b1f48d1c93a277",
+    "2": "0faf4ba65b98c0a01b9acf62cf85a68cc91630141cd18b7facdb2c5905f86fe9"
+   }
+  },
+  "p2_cosine": {
+   "phase": 2,
+   "category": "training",
+   "title": "Cosine learning-rate decay to 0 over the 6 epochs",
+   "source_runs": "p2_cosine",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "7f15bb51bee84ed63f398fec2db55dfa421c7ccf30792e320adea5360fc2a01e",
+    "1": "0d6df5ab803d972cdb51fa21155bfd36a2c254efbb0f1ed121837970fb38b105",
+    "2": "bb8de11f3c9176ce4fd8b052830226bd6d3009109a31c58bbbcf14c220ad3a6e"
+   }
+  },
+  "p2_adamw": {
+   "phase": 2,
+   "category": "training",
+   "title": "AdamW with decoupled weight decay 0.05 (30 epochs)",
+   "source_runs": "p2_adamw",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "914d34fb187249de0eec684dd9b6d86441adeb443b64e4ece11a495a96e96941",
+    "1": "b198446ed8366996da3e08f152636ca8489f629bcedd4d4ad84c6aa4e1bc41b1",
+    "2": "1f65c8d3d129adcc0605126d90dfa76d7296f472b1dc3430f2eccf029922a68f"
+   }
+  },
+  "p2_boxw1": {
+   "phase": 2,
+   "category": "loss",
+   "title": "Box-loss weight 1 instead of 5",
+   "source_runs": "p2_boxw1",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "db049f9e1ebd59b0c907ad5dfb1db6d59c3410a7d68bded0f293591bf7af34bd",
+    "1": "12134fd92683b155d99604b92539683b3dd536c955a6ed5ff776bded801f3035",
+    "2": "8d1a14f8c9d63b75db0c9bb2e1ddd6493b5be64775f77be03e16fc5ff705b0a2"
+   }
+  },
+  "p2_boxw2": {
+   "phase": 2,
+   "category": "loss",
+   "title": "Box-loss weight 2 instead of 5",
+   "source_runs": "p2_boxw2",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "921556b963797e32401da0420b460cc7c05f9bd91f7309641bb04d615e0aaf67",
+    "1": "7891a289690c1d31b4c4c0c4b274deaec9d65b8370273136ac114a4b9e2280b1",
+    "2": "e99845cb1569e3935f2b99758a5d525ad01694be83cbe96c1c1664801b522157"
+   }
+  },
+  "p2_boxw10": {
+   "phase": 2,
+   "category": "loss",
+   "title": "Box-loss weight 10 instead of 5",
+   "source_runs": "p2_boxw10",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "9dc6e4ff33f69b65922f4889d251b677b0590a70a34653304e316f0ab2760855",
+    "1": "462517891a1eb9009b4b269835462ced3ef9e0c28cbea8f4a6650fe17d4a25bd",
+    "2": "ca3fad4fdd0c046ecb633ecbbe24b14673de1109463cceee9f401630390d533a"
+   }
+  },
+  "p2_boxw20": {
+   "phase": 2,
+   "category": "loss",
+   "title": "Box-loss weight 20 instead of 5",
+   "source_runs": "p2_boxw20",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "91a18369c1f475a5b2f5280ef4881abbe1c40bfeca110cb31f7a90924efa838d",
+    "1": "4d80569fa90c4838ccca2d88898b6ce6025ebec7cc89ea5eb229bb6de55ad13b",
+    "2": "9164f1f4a9a6a4b3e08f05e0a8fc0d803bb11739d1cdd48c64b8e67b96cf63e6"
+   }
+  },
+  "p2_giou": {
+   "phase": 2,
+   "category": "loss",
+   "title": "GIoU loss (weight 2) instead of smooth-L1",
+   "source_runs": "p2_giou",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "621e04bdae7791e3543b1cb2109f92119cc8edf594630c1ca60ae203a84c1c9c",
+    "1": "a603bf7c0d8258e1f902d2f8425b34c80c05dcef875e3e6dd89147f5253a55db",
+    "2": "02eaa3663de3dda179c44c7843be931b921f15273732a03e9998f7d4c18b1bb3"
+   }
+  },
+  "p2_diou": {
+   "phase": 2,
+   "category": "loss",
+   "title": "DIoU loss (weight 2) instead of smooth-L1",
+   "source_runs": "p2_diou",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "acac706b7b4f73e5b2536107401387da5e44ca95b9121002de420578725d3d00",
+    "1": "48a2092d33096fa0bc59ff3e6a3bd0d99b3cd79f211831f632ecbd2a899e231b",
+    "2": "5b73e1bbf10658245183dcec1790bc40fde504fb35091a15493eebff91a1744b"
+   }
+  },
+  "p2_sl1_giou": {
+   "phase": 2,
+   "category": "loss",
+   "title": "Smooth-L1 (5) + GIoU (2), as in DETR",
+   "source_runs": "p2_sl1_giou",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "d2f7de6057bb3798f9c3cd548837fc09173d89322fa4c896defbf44c1688e27f",
+    "1": "2c8567c957565d84553dea75a8fe01702b4197e51a254adc86d8df30ad57ea9e",
+    "2": "30c2f3b0e357ce7fdd47c43452f7d9062235ac5168cdfea771cdefd505bf929e"
+   }
+  },
+  "p2_bn": {
+   "phase": 2,
+   "category": "architecture",
+   "title": "BatchNorm after every convolution",
+   "source_runs": "p2_bn",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "d78db5566df562dac58b0fccc3bfde02ad808dbc0647b9089539f7ef0eb9ff80",
+    "1": "280d9ffeab06bba27639c092917fd37e44735a03183a46684e813e09051ed1eb",
+    "2": "1103074f8411fb1c33098c1477c43c7c91e0ee56e23f8b28cc3257c1a961d1d2"
+   }
+  },
+  "p2_coordconv": {
+   "phase": 2,
+   "category": "architecture",
+   "title": "CoordConv: x and y coordinate channels added to the input",
+   "source_runs": "p2_coordconv",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "23af59c64d4bdc44a474e18487834b0b581baa84def522813aa5aa6dea9430b9",
+    "1": "2cc948f7c084e5aa3f4aae517aec4994165720157ba124a10b2f3e09993d3fbf",
+    "2": "7b8ca5cb0394ffb5aa72c6c21eff6303c548645c82057f7fea4ea6ca413d9cb5"
+   }
+  },
+  "p2_softargmax": {
+   "phase": 2,
+   "category": "architecture",
+   "title": "Spatial soft-argmax centre head (16x16 heat map)",
+   "source_runs": "p2_softargmax",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "dfe398248a6d566e78e411ba9ea82ec229664547935ad7827921c334cb119c79",
+    "1": "ca40ee61fc6d37870ab3b3e994e6cc546c63ca6b91848150604450391b7ca88d",
+    "2": "d969cd3d018562f9ba3f35ca33240c6f58058324f6144065130d21bb67c075a1"
+   }
+  },
+  "p2_hflip": {
+   "phase": 2,
+   "category": "data",
+   "title": "Horizontal flips (p = 0.5, x-centre -> 63/64 - x-centre)",
+   "source_runs": "p2_hflip",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "9d68f4d64f62a859db8c58c376d7855486217b6b7504fde18107b86dde769c70",
+    "1": "15236b2ef50f392b0d6dcff7671a65fd99e573beb89f6f78410ce529dce80681",
+    "2": "e86c9adf2780a7eaae27ff9e7d11d6a76572c0e1f5cc3c0b699f6694d7f97fe4"
+   }
+  },
+  "p2_hvflip": {
+   "phase": 2,
+   "category": "data",
+   "title": "Horizontal and vertical flips (p = 0.5 each)",
+   "source_runs": "p2_hvflip",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "4595b996620792d11aa11625a9ea4f61bfdf67846afb6fb9a09d001f2dfdaf04",
+    "1": "4423f45cbf89aa555f20f9640ce054a190c2773b560b4d784904bdb4f224bc5e",
+    "2": "e92be5fe866178d57fc105e7e2a8c3eec50daf8ca7a6b302599ea695db63dcb5"
+   }
+  },
+  "p2_square": {
+   "phase": 2,
+   "category": "post-processing",
+   "title": "Square boxes: w = h = mean(predicted w, h)",
+   "source_runs": "p2_baseline",
+   "square": true,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "cb6e17b47688e6ca54747433f3ea0c12dd2c8140c69d1108859a122667066964",
+    "1": "5a279fcd4c4d3b02eb20f51e3ef00b8ea7f318df43705ab51abcc7e001dea0fe",
+    "2": "5c561681e03b2d551a6d1ad9090acabdf5e8242338f8c6a0bd42d156f1c8908d"
+   }
+  },
+  "p3_cos": {
+   "phase": 3,
+   "category": "training",
+   "title": "R + cosine learning-rate decay over the 30 epochs",
+   "source_runs": "p3_cos",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "fcbc18c419b2f6e35376ee3ea839df155914cade8fed7fe765512fb45300844f",
+    "1": "686f0b0ac23e0a399f882d40e9e8480189b6f9705fa92b190de94fbc7498d75d",
+    "2": "80d07bb33761df806d5c256d5b55c2b091294417fa953e0c991ef94c102ca5ca"
+   }
+  },
+  "p3_sa": {
+   "phase": 3,
+   "category": "architecture",
+   "title": "R + soft-argmax centre head",
+   "source_runs": "p3_sa",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "bab35b661a20e1a0574ddb75ee0ea030dd337ab6bc115bd414aa8bd8accf0767",
+    "1": "61a884e7c7cd83fc978620bc9b9f6307f31a40a64be6e46a08835d5cf5b2e406",
+    "2": "ae403e3421ff4330bfab470cbe3c66bf89a35dfe53b8d31b39d6360992ad9229"
+   }
+  },
+  "p3_giou": {
+   "phase": 3,
+   "category": "loss",
+   "title": "R + GIoU loss (weight 2) instead of smooth-L1",
+   "source_runs": "p3_giou",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "b70e7218b1319a1a1e731d03e6faed59f7d0c5de662d28de90af9f8d2a49f6e3",
+    "1": "482826036f71c426860ce01c4854d85c0dc48e183db087ec93bcb6841375087e",
+    "2": "605912888d91e158fb1b5a74e516e64f3f25e3a22ee6b0a70ad0bd07b7fb2d31"
+   }
+  },
+  "p3_sl1giou": {
+   "phase": 3,
+   "category": "loss",
+   "title": "R + smooth-L1 (5) + GIoU (2)",
+   "source_runs": "p3_sl1giou",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "066257a21738341c7ac098b3bf443bb8372abe7facef40a5110b5f2623b34dbe",
+    "1": "0be3590dcb309bdba385dd9002e0b3e6b6c3ed1e40859fd894d7356d470a1598",
+    "2": "3fa93772e1b5a7c73fff5d8277b57b418d2d6285a09830b77f7bf766b00955a1"
+   }
+  },
+  "p3_comb": {
+   "phase": 3,
+   "category": "combination",
+   "title": "C = R + cosine + soft-argmax + smooth-L1 + GIoU",
+   "source_runs": "p3_comb",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "4eff2620dead6f6aea842afcabe6a642787419dbe7dc7357497076a63fa3fd21",
+    "1": "555a5a14a21b55ef2475acd9382ce07e5b60fd4e072dc6d2e9fe2a5127e5fa26",
+    "2": "c033f3a5ffceb47dae8130f119050bf1d14683658dcd44e1e9c813b6bff99956"
+   }
+  },
+  "p3_hp_ep60": {
+   "phase": 3,
+   "category": "tuning",
+   "title": "C with 60 epochs instead of 30",
+   "source_runs": "p3_hp_ep60",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "39711db09e43dc018e0c2f0078167083c7b19d594c851436ff8a2b87aae4401f",
+    "1": "56dc13ed7ebbc9b76af46593f0964b0a37490f877204fb5bcb01dcdec04b6aca",
+    "2": "127c8cf5fbfeb95829e4fd286c57a14c654b6b3eb01449d024e30aeab60102c9"
+   }
+  },
+  "p3_hp_bs32": {
+   "phase": 3,
+   "category": "tuning",
+   "title": "C with batch size 32 instead of 64",
+   "source_runs": "p3_hp_bs32",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "1b565becd6a48ada15974cdeec4178986fef9ac52e65d8cef5ea6d6905cd1d58",
+    "1": "3266a54d0c9add0458bd9d11eaec11b343258bb6efba0c7f0dbb99e8bdbe3467",
+    "2": "4742c29d6383f85fb4713c2e2b605132a4e17ab23ffba2fe0df70652371bc024"
+   }
+  },
+  "p3_hp_deep": {
+   "phase": 3,
+   "category": "tuning",
+   "title": "C with two 3x3 convolutions per block",
+   "source_runs": "p3_hp_deep",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "f0ecd030df715307a4e39b305aa7f71a6e029ab16629979c6b22d75ceb5b418e",
+    "1": "0952e03b77d0e201269330d60b27a977e69f70a3d00ce5f1dca2d197644e4b7e",
+    "2": "f52460024b28acc5d586e7dfcf35d16543d8e5bc0b593d9a95762d522b5ac379"
+   }
+  },
+  "p3_d": {
+   "phase": 3,
+   "category": "teacher",
+   "title": "C + two convolutions per block + 60 epochs + batch size 32",
+   "source_runs": "p3_d",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "92d2a785ed02cc872cdc973d804272a5880e30d69354c73fe64108f481e39ed4",
+    "1": "69a4ee3fc9a67e99b6022dca0053b805345d41a36a35a46161932d5b6cf65924",
+    "2": "3fded1998e21589907fb84292478844272f568dbcfcbdee3180ff3e7de55b55d"
+   }
+  },
+  "p4_s150": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~150k: 16-32-64 trunk, 4x4 average-pooled grid, dense 128",
+   "source_runs": "p4_s150",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "b6694c7c63bab56dbaa48109c49ca8371d817940b52bdcd05ffeebdc33731f56",
+    "1": "b3dd4ca60cdfb528f15f80720b06d9336b3a556613449f77119a680d0d8fce04",
+    "2": "684ce325e5874e0699e6a8b0c23d4f0fc16c5db1ff540714c88233a3a85bbb58"
+   }
+  },
+  "p4_s75": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~75k: 16-32-64 trunk, 4x4 pooled grid, dense 48",
+   "source_runs": "p4_s75",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "08146a505db72622f9564e2646bb5105f33e58c3bdc62fc3587713c160dd2a59",
+    "1": "9e3b07fe7d08d02a320ca2f2fb28d97e2e19728604fd0ed118d4867e869602e9",
+    "2": "fc1c0205777c09ef06c2ff4c4f4e0da442b8025fad1772f19e03db963f449a01"
+   }
+  },
+  "p4_s50": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~45k: 16-32-64 trunk, 2x2 pooled grid, dense 80",
+   "source_runs": "p4_s50",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "3288620d27b489867ef4b2e282767e2387b12adf2aaa0d81ad8f2d9d81f224f8",
+    "1": "4cadbcedb315156501473d7cfdc00a60b73e5a51466469f27e8e6ee08a8ad3d8",
+    "2": "e041a68263d370fe1ae36115f14f3eb8a28880b640a0047d47b98dd2e64fc5fb"
+   }
+  },
+  "p4_s25": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~25k: 16-32-64 trunk, global average pooling, dense 32",
+   "source_runs": "p4_s25",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "43ce069a8173e56a1aa6054d5e99884ebb6ca4bdf319f5f41b9c5314e8e4c505",
+    "1": "655c292e0c4922c1f0e87934ca7fe4ad5551c3436f332d45a77e4e8b3c120ad0",
+    "2": "9f14c9ef7397f92884b395ee4bccdd7077eabd9c085f8a809961d7bc3798bf63"
+   }
+  },
+  "p4_d25": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~26k: deep narrow trunk 8-16-40 (two 3x3 convs per block), GAP, dense 32",
+   "source_runs": "p4_d25",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "2e60691dd8ba244868a9256427eb2ac622fa3afb7b991a485bf93ff1250d41ee",
+    "1": "734948482dc2dbbe7c856c38a96144a56df8f2719ce6d0f40aae4a8e5d6b0ff6",
+    "2": "87340debb2d61822bbf1f3fb87b0494928e6e289c3cb4fd7144b963aec178939"
+   }
+  },
+  "p4_n7": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~7k: narrow trunk 8-16-32, GAP, dense 32",
+   "source_runs": "p4_n7",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "8c36b3f5575a0420e75c03a8fbc167eb6db4443b663ceed4597428153974abfb",
+    "1": "7a5165d349beb8860159600e27048960a55de30aa7ebc6f6f6818363d99d83a6",
+    "2": "68929a36989e9369214dfab66d8254189fed403e96f146756749dd6346163a06"
+   }
+  },
+  "p4_sep": {
+   "phase": 4,
+   "category": "student",
+   "title": "Student ~6k: depthwise-separable blocks 2-3 (16-32-64), GAP, dense 32",
+   "source_runs": "p4_sep",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "baa2b6e6f33056e498ea0db227ce4cfa73413ee3640ca61ce26fbb191c7d1acb",
+    "1": "9b43f6ff32ad5eca092119f8a393eb5a1f4b88bf287e7ea34527352fbba246cb",
+    "2": "7fd097ccb85f41a9ac99800dd13e65e745050374cf8b2360b94d6e2b56810f94"
+   }
+  },
+  "p4_s50_kd": {
+   "phase": 4,
+   "category": "distilled",
+   "title": "p4_s50 distilled from the teacher (p3_d)",
+   "source_runs": "p4_s50_kd",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "915fe458a7aba6c699c23cb76eeb83c1974e08e2ebc31c2732e65bcc5863f222",
+    "1": "d77d2887958ddec0db4ad2e9749cd69baf6507774cc4795798dae7adf8afedfe",
+    "2": "dd43a7515844af0ffd20302039d415ddf647048cdcd10e39c0c5794448fdb409"
+   }
+  },
+  "p4_s25_kd": {
+   "phase": 4,
+   "category": "distilled",
+   "title": "p4_s25 distilled from the teacher (p3_d)",
+   "source_runs": "p4_s25_kd",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "4fc2b2ea3e8c901efd792ff9b19d9fec4f83ecf452dbe51993a04980f40c8213",
+    "1": "cc842ac0535bec9d70aba7c42a91f423a32bd91760cf2a60e68e884593b60499",
+    "2": "2754efb10388fb90e16e16c302ed94562a2fbd0d3e5b9c83bde8ca11831224ab"
+   }
+  },
+  "p4_d25_kd": {
+   "phase": 4,
+   "category": "distilled",
+   "title": "p4_d25 distilled from the teacher (p3_d)",
+   "source_runs": "p4_d25_kd",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "7585df792ee98a4a4c7221502f46ea2d66e1cc1429317bb38ffb3675d573d952",
+    "1": "bdbeb2ceff2fed0a9b3b9b3d46c9c7e338baad0c8a9442ec911af71315b5e7f8",
+    "2": "2653677110d54597afa8387230d2d06d71548c2c91d61d5fed79221f4f7533e7"
+   }
+  },
+  "p4_n7_kd": {
+   "phase": 4,
+   "category": "distilled",
+   "title": "p4_n7 distilled from the teacher (p3_d)",
+   "source_runs": "p4_n7_kd",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "4719f382bffaa929fa9f23328340056340ce58fceddab62562b72ca664b64030",
+    "1": "8fe6377bd8dff603d33dd199ff5c121a5a618f9cbe44b673e06cfb0f467aa41d",
+    "2": "9aaa62386ce3fa4ce45c087a389bbaaebe05acdeaeeb59b309ef0f6b0716c32d"
+   }
+  },
+  "p4_sep_kd": {
+   "phase": 4,
+   "category": "distilled",
+   "title": "p4_sep distilled from the teacher (p3_d)",
+   "source_runs": "p4_sep_kd",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "44aa13267136e8ddd647e146c5e056529ad389d0865fbf086e77dd67a863583f",
+    "1": "4a6d49a12cdd8d2b2397e9fa867718d3a1146212f9c5da62683649e57538a8b2",
+    "2": "fe4d9873e75c4bbfc9e008090c95e5d8546efec04894200c86924c9bb388b577"
+   }
+  },
+  "p4_s25_cls5": {
+   "phase": 4,
+   "category": "student",
+   "title": "p4_s25 with classification-loss weight 5 instead of 1",
+   "source_runs": "p4_s25_cls5",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "6ecbf7c3c6b440e3ad7ff225a82ffc05e9e705f58b6a5788e0a013c9b3aebdba",
+    "1": "ba7ed585c23c57a8392f940523310afdbe86164ce8a75a123d87ccc973678052",
+    "2": "ae27b03fd22217a0a954bd9da00b5849c59a28fa1b20e5a2302bfd07337249e4"
+   }
+  },
+  "p4_d25_cls5": {
+   "phase": 4,
+   "category": "student",
+   "title": "p4_d25 with classification-loss weight 5 instead of 1",
+   "source_runs": "p4_d25_cls5",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "2d99ed4ffaafbbe14a8313ccb84c4eb5c6cf1dbfdee2b5e5b8783b7969acba1c",
+    "1": "58c35b4d316868a4cb02879b9dec2f9d9b3cc3320c644e78bf18a0aedd7de4a1",
+    "2": "b81aa500ee30ea8338ceac4f331dbc5953bf99006b8092e6a8da236b733c2f87"
+   }
+  },
+  "p4_n7_cls5": {
+   "phase": 4,
+   "category": "student",
+   "title": "p4_n7 with classification-loss weight 5 instead of 1",
+   "source_runs": "p4_n7_cls5",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "a64d2f7ef3874a9beca38d97ef923c0337c193b67d55f2a89f2b6b8fea110f4a",
+    "1": "911820b123463a48fff2b1112e5ec16522e584dc53f6ab85e90b90d87f5a262d",
+    "2": "ae4392dceca88a8a184a20f2c5cb3d491203d899cda8cb096096e1a3a7e5b4da"
+   }
+  },
+  "p4_sep_cls5": {
+   "phase": 4,
+   "category": "student",
+   "title": "p4_sep with classification-loss weight 5 instead of 1",
+   "source_runs": "p4_sep_cls5",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "bbd1fcacbb9483fa4aa54ac511c254e2cf4bd55a87b37fd7520de05e976ff924",
+    "1": "43ff6d99301749cfdfb1080fbba025416c07f8611885b10a5c020bfb0a721080",
+    "2": "f0ca9ff4a75f40ebdd3dd9136676e71a8dbc99d712a781a0dff6487260b50ba4"
+   }
+  },
+  "p4_s50_long": {
+   "phase": 4,
+   "category": "student",
+   "title": "p4_s50 with 60 epochs and batch size 32",
+   "source_runs": "p4_s50_long",
+   "square": false,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "sha256": {
+    "0": "f589c57dca794279bec90f17870bc8497e75ae19438af883d7a75b0fd92d7d84",
+    "1": "bb77007c5376370ad84613bac24b18c5390a4f0a7ec2616109369c2f305f13bd",
+    "2": "065d188ff98bd4a468b9c33f68ddea7e984f2fb2f628f2317a4e0de799b70e77"
+   }
+  }
+ },
+ "deployed_files": {
+  "models/manifest.json": "d2086c8689ea2a1f14350492e5a3e700ff1d32c3b71ad360fd4a068c801b4002",
+  "models/recommended.onnx": "c13be1c6c9a0a2f7f7353ccd6278e9a0ce58ca307d28d5c8f3f1c5cb917b151c",
+  "models/recommended.pt": "f589c57dca794279bec90f17870bc8497e75ae19438af883d7a75b0fd92d7d84",
+  "models/recommended_int8.onnx": "15a143434058e07bd7717af588c3b28ecf5e6c9bd849c8675ef5a76e889767fc",
+  "models/teacher.onnx": "4475ff597b7ef8fcc5a3859918d1a2436d78e9024b2dd8fb2af798dd86d2116b",
+  "models/teacher.pt": "92d2a785ed02cc872cdc973d804272a5880e30d69354c73fe64108f481e39ed4",
+  "models/teacher_int8.onnx": "b6db1c55ba2886cebd3f853b991a6b73f066e25b13b872927f3a8b28e13710af"
+ },
+ "selections": {
+  "outputs/phase3/teacher.json": {
+   "config": "p3_d",
+   "rule": "highest mean validation IoU among C, kept stage-C changes and stage D; accuracy >= 0.99 and within 0.005 of C; seeds 0-2",
+   "candidates": [
+    {
+     "config": "p3_comb",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "mean_IoU": 0.9322856863339742,
+     "class_accuracy": 0.9979999999999999,
+     "eligible": true
+    },
+    {
+     "config": "p3_hp_ep60",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "mean_IoU": 0.9443701108296713,
+     "class_accuracy": 0.9983333333333334,
+     "eligible": true
+    },
+    {
+     "config": "p3_hp_bs32",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "mean_IoU": 0.9419184525807699,
+     "class_accuracy": 0.999,
+     "eligible": true
+    },
+    {
+     "config": "p3_hp_deep",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "mean_IoU": 0.9512171149253845,
+     "class_accuracy": 0.9996666666666667,
+     "eligible": true
+    },
+    {
+     "config": "p3_d",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "mean_IoU": 0.959015945593516,
+     "class_accuracy": 0.9996666666666667,
+     "eligible": true
+    }
+   ],
+   "selected_at": "2026-12-15 20:27:10"
+  },
+  "outputs/phase4/selection.json": {
+   "recommended": "p4_s50_long",
+   "reason": "smallest model with validation mean IoU >= 0.90 and within 0.010 of the best (0.9590), accuracy >= 0.99 (pre-registered rule)",
+   "teacher": "p3_d",
+   "best_val_mean_IoU": 0.959015945593516,
+   "rule": "pre-registered rule",
+   "eligible": [
+    "p4_s50_long"
+   ],
+   "pareto_front_params": [
+    "p4_s25_cls5",
+    "p4_d25_cls5",
+    "p4_s50_long",
+    "p3_d"
+   ],
+   "int8_deployed": false,
+   "figures": [
+    "outputs\\phase4\\fig_p4_pareto.png",
+    "outputs\\phase4\\fig_p4_latency_size.png",
+    "outputs\\phase4\\fig_p4_distillation.png"
+   ]
+  },
+  "models/manifest.json": {
+   "models": [
+    {
+     "role": "teacher",
+     "config": "p3_d",
+     "seed": 0,
+     "split": "full (6000 training images)",
+     "pytorch": "teacher.pt",
+     "onnx_fp32": "teacher.onnx",
+     "onnx_int8": "teacher_int8.onnx",
+     "parameters": 596918,
+     "exporter": "torch.export (opset 18)",
+     "check_demo_images": {
+      "n": 64,
+      "seed": 2026,
+      "max_abs_box_diff_onnx_fp32": 3.5762786865234375e-07,
+      "max_abs_box_diff_int8_px": 0.6080360412597656,
+      "class_agreement_int8": 1.0
+     },
+     "bytes": {
+      "pytorch": 2394625,
+      "onnx_fp32": 2395674,
+      "onnx_int8": 623031
+     }
+    },
+    {
+     "role": "recommended",
+     "config": "p4_s50_long",
+     "seed": 0,
+     "split": "full (6000 training images)",
+     "pytorch": "recommended.pt",
+     "onnx_fp32": "recommended.onnx",
+     "onnx_int8": "recommended_int8.onnx",
+     "parameters": 44326,
+     "exporter": "torch.export (opset 18)",
+     "check_demo_images": {
+      "n": 64,
+      "seed": 2026,
+      "max_abs_box_diff_onnx_fp32": 2.384185791015625e-07,
+      "max_abs_box_diff_int8_px": 0.48443031311035156,
+      "class_agreement_int8": 1.0
+     },
+     "bytes": {
+      "pytorch": 182605,
+      "onnx_fp32": 184215,
+      "onnx_int8": 62979
+     }
+    }
+   ],
+   "deployed_file": "recommended.onnx",
+   "int8_rule": "INT8 is deployed only if its validation mean IoU is at most 0.005 below FP32 and its accuracy stays >= 0.99 (dev seeds 0-2): failed, so the INT8 file is optional",
+   "input": "float32 (N, 1, 64, 64), values as produced by shapes.make_shapes",
+   "outputs": {
+    "logits": "(N, 3) class scores: circle, square, triangle",
+    "box": "(N, 4) xc, yc, w, h in image units (multiply by 64 for pixels)"
+   }
+  }
+ }
+}

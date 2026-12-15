@@ -1,0 +1,62 @@
+{
+  "config": "p3_d",
+  "rule": "highest mean validation IoU among C, kept stage-C changes and stage D; accuracy >= 0.99 and within 0.005 of C; seeds 0-2",
+  "candidates": [
+    {
+      "config": "p3_comb",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mean_IoU": 0.9322856863339742,
+      "class_accuracy": 0.9979999999999999,
+      "eligible": true
+    },
+    {
+      "config": "p3_hp_ep60",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mean_IoU": 0.9443701108296713,
+      "class_accuracy": 0.9983333333333334,
+      "eligible": true
+    },
+    {
+      "config": "p3_hp_bs32",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mean_IoU": 0.9419184525807699,
+      "class_accuracy": 0.999,
+      "eligible": true
+    },
+    {
+      "config": "p3_hp_deep",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mean_IoU": 0.9512171149253845,
+      "class_accuracy": 0.9996666666666667,
+      "eligible": true
+    },
+    {
+      "config": "p3_d",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "mean_IoU": 0.959015945593516,
+      "class_accuracy": 0.9996666666666667,
+      "eligible": true
+    }
+  ],
+  "selected_at": "2026-12-15 20:27:10"
+}

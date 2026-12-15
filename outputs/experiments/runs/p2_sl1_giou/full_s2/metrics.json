@@ -1,0 +1,82 @@
+{
+  "config": "p2_sl1_giou",
+  "config_hash": "298a0028d9380753",
+  "seed": 2,
+  "split": "full",
+  "device": "cpu",
+  "gpu": null,
+  "cpu": "x86_64",
+  "threads": 8,
+  "platform": "modal",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "data_fingerprint": "b9cd619e7c700b3c7c9035b0b49763f2b6d44e08a02e3b972d0face1f5658ece",
+  "n_train": 6000,
+  "n_val": 0,
+  "parameters": 548615,
+  "epochs_planned": 6,
+  "epochs_run": 6,
+  "stop_reason": "completed",
+  "select": "last",
+  "best_epoch": 0,
+  "train_time_s": 24.9,
+  "history": [
+    {
+      "epoch": 1,
+      "lr_last": 0.001,
+      "train_time_s": 4.143,
+      "train_cls": 1.0752300505942487,
+      "train_smooth_l1": 0.03459745518704678,
+      "train_giou": 0.4784590538511885,
+      "train_total": 2.205135588950299
+    },
+    {
+      "epoch": 2,
+      "lr_last": 0.001,
+      "train_time_s": 8.33,
+      "train_cls": 1.0116929399206283,
+      "train_smooth_l1": 0.006832994045095241,
+      "train_giou": 0.2410761650572432,
+      "train_total": 1.5280102668924536
+    },
+    {
+      "epoch": 3,
+      "lr_last": 0.001,
+      "train_time_s": 12.551,
+      "train_cls": 0.8322757964438581,
+      "train_smooth_l1": 0.0035241122575516396,
+      "train_giou": 0.18473292411641873,
+      "train_total": 1.2193622994930187
+    },
+    {
+      "epoch": 4,
+      "lr_last": 0.001,
+      "train_time_s": 16.621,
+      "train_cls": 0.41834295556900347,
+      "train_smooth_l1": 0.001783770132572093,
+      "train_giou": 0.14689386651871053,
+      "train_total": 0.7210495319772274
+    },
+    {
+      "epoch": 5,
+      "lr_last": 0.001,
+      "train_time_s": 20.724,
+      "train_cls": 0.12920809806661404,
+      "train_smooth_l1": 0.00170402577582826,
+      "train_giou": 0.1460176630223051,
+      "train_total": 0.42976355045399767
+    },
+    {
+      "epoch": 6,
+      "lr_last": 0.001,
+      "train_time_s": 24.9,
+      "train_cls": 0.048984228296482815,
+      "train_smooth_l1": 0.0012800387562589442,
+      "train_giou": 0.12543742200161548,
+      "train_total": 0.3062592973100378
+    }
+  ],
+  "selected_epoch": 6,
+  "wall_time_s": 25.133,
+  "finished": "2026-12-15 13:13:14"
+}

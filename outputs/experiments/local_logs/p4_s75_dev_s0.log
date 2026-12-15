@@ -1,0 +1,25 @@
+p4_s75 dev seed 0 on cpu
+  epoch   1/30  loss 2.2366  val acc 0.473  mIoU 0.7617  IoU>=.75 0.612
+  epoch   2/30  loss 1.5137  val acc 0.481  mIoU 0.7692  IoU>=.75 0.577
+  epoch   3/30  loss 1.4686  val acc 0.471  mIoU 0.8024  IoU>=.75 0.675
+  epoch   4/30  loss 1.4099  val acc 0.492  mIoU 0.8142  IoU>=.75 0.732
+  epoch   5/30  loss 1.3744  val acc 0.487  mIoU 0.8277  IoU>=.75 0.760
+  epoch   6/30  loss 1.3618  val acc 0.490  mIoU 0.8393  IoU>=.75 0.807
+  epoch   7/30  loss 1.3402  val acc 0.477  mIoU 0.8416  IoU>=.75 0.841
+  epoch   8/30  loss 1.2456  val acc 0.563  mIoU 0.8158  IoU>=.75 0.751
+  epoch   9/30  loss 1.0421  val acc 0.664  mIoU 0.8419  IoU>=.75 0.857
+  epoch  10/30  loss 0.7567  val acc 0.863  mIoU 0.9079  IoU>=.75 0.998
+  epoch  11/30  loss 0.5579  val acc 0.970  mIoU 0.9053  IoU>=.75 0.991
+  epoch  12/30  loss 0.3897  val acc 0.989  mIoU 0.9075  IoU>=.75 0.999
+  epoch  13/30  loss 0.3058  val acc 0.993  mIoU 0.9135  IoU>=.75 1.000
+  epoch  14/30  loss 0.2527  val acc 0.998  mIoU 0.9054  IoU>=.75 0.996
+  epoch  15/30  loss 0.2256  val acc 0.998  mIoU 0.9184  IoU>=.75 1.000
+  epoch  16/30  loss 0.2229  val acc 0.999  mIoU 0.9212  IoU>=.75 1.000
+  epoch  17/30  loss 0.1928  val acc 0.999  mIoU 0.9220  IoU>=.75 0.999
+  epoch  18/30  loss 0.1841  val acc 0.999  mIoU 0.9245  IoU>=.75 1.000
+  epoch  19/30  loss 0.1789  val acc 0.998  mIoU 0.9148  IoU>=.75 0.999
+  epoch  20/30  loss 0.1761  val acc 0.999  mIoU 0.9273  IoU>=.75 1.000
+  epoch  21/30  loss 0.1692  val acc 0.998  mIoU 0.9245  IoU>=.75 0.999
+  epoch  22/30  loss 0.1660  val acc 0.999  mIoU 0.9285  IoU>=.75 1.000
+  epoch  23/30  loss 0.1651  val acc 0.998  mIoU 0.9279  IoU>=.75 1.000
+  epoch  24/30  loss 0.1604  val acc 0.998  mIoU 0.9287  IoU>=.75 1.000

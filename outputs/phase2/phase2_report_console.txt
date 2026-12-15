@@ -1,0 +1,42 @@
+       config  mean_IoU_mean  mean_IoU_sd  IoU_ge_0.75_mean  class_accuracy_mean   delta     se                         decision  train_time_s_mean
+  p2_baseline         0.8066       0.0160            0.7700               0.9984     NaN    NaN                              NaN            21.4666
+  p2_epochs30         0.8727       0.0091            0.9508               0.9994  0.0661 0.0083                             keep            91.3932
+ p2_earlystop         0.8850       0.0031            0.9616               0.9992  0.0123 0.0043                             keep            91.3932
+    p2_cosine         0.8072       0.0100            0.7940               0.9943 -0.0022 0.0138                           reject            18.0777
+     p2_adamw         0.8731       0.0267            0.9450               1.0000 -0.0017 0.0168                           reject            86.3820
+     p2_boxw1         0.7471       0.0128            0.5723               0.9967 -0.0623 0.0146                           reject            19.1787
+     p2_boxw2         0.7870       0.0298            0.7100               0.9993 -0.0224 0.0213                           reject            17.7897
+    p2_boxw10         0.8212       0.0187            0.8196               0.9984  0.0146 0.0110                 no clear benefit            19.9326
+    p2_boxw20         0.8255       0.0204            0.8330               0.9976  0.0189 0.0116                 no clear benefit            20.0958
+      p2_giou         0.8417       0.0187            0.8884               0.9966  0.0351 0.0110                             keep            15.3214
+      p2_diou         0.8408       0.0094            0.8880               0.9907  0.0314 0.0137                reject (accuracy)            21.1460
+  p2_sl1_giou         0.8544       0.0189            0.9210               0.9903  0.0450 0.0166                reject (accuracy)            15.4100
+        p2_bn         0.6524       0.1054            0.2897               0.9657 -0.1570 0.0622                reject (accuracy)            38.7750
+ p2_coordconv         0.7735       0.0282            0.6543               0.9983 -0.0359 0.0206                           reject            14.9727
+p2_softargmax         0.8554       0.0108            0.9300               0.9980  0.0460 0.0140                             keep            17.5553
+     p2_hflip         0.8111       0.0068            0.7868               0.9980  0.0045 0.0078                 no clear benefit            19.2022
+    p2_hvflip         0.7919       0.0041            0.7280               0.9693 -0.0175 0.0128                reject (accuracy)            18.8693
+    p2_square         0.8083       0.0157            0.7720               0.9984  0.0017 0.0101 keep (free; effect within noise)            21.4666
+{
+ "kept": [
+  "p2_epochs30",
+  "p2_earlystop",
+  "p2_giou",
+  "p2_softargmax",
+  "p2_square"
+ ],
+ "threshold_reference": {
+  "mean_IoU": 0.9328417181968689,
+  "IoU_ge_0.5": 1.0,
+  "IoU_ge_0.75": 1.0
+ },
+ "thr": 0.5
+}
+              property  spearman_rho_with_IoU
+               size_px                  0.673
+                   cnr                 -0.120
+              contrast                 -0.133
+      border_margin_px                 -0.002
+      clutter_near_max                  0.155
+       nearest_blob_px                 -0.202
+iou_label_vs_pixel_box                  0.414

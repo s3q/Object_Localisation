@@ -1,0 +1,37 @@
+# Local environment and caches (never submit)
+.venv/
+.venv-app/
+wheels/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Temporary checkpoints of unfinished runs (finished runs keep model.pt only)
+*.pt.tmp
+outputs/experiments/smoke/
+
+# Rebuilt by tools/build_packages.py and enhanced.py
+dist/
+outputs/enhanced/
+
+# 341 experiment checkpoints (about 0.5 GB) and development ONNX files: too large for plain Git. Their SHA-256 values are in
+# outputs/final/decisions_frozen.json. Keep them in an archive or use Git LFS; the final models in models/ stay in Git.
+outputs/experiments/**/*.pt
+outputs/phase4/onnx_dev/
+
+# Credentials must never enter the project (Modal keeps its token in the user's home folder)
+.modal.toml
+*.env
+
+# Links to Streamlit's agent instructions inside the local environment, and lock files of Office
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
+~$*
+
+# Raw cloud logs and the cost ledger name the cloud accounts; the console log holds a local path
+outputs/modal/
+outputs/modal_smoke_console.log
+outputs/final/tables_console.txt
+
+# Copies of the report and the slides for the dashboard (they can carry names and student IDs); the tools rebuild them
+dashboard/data/downloads/

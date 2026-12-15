@@ -20,7 +20,8 @@ from shapevision.train import train_run          # noqa: E402
 
 def baseline_localiser_class():
     """The Localiser class of baseline.py, loaded from its source without running the script."""
-    tree = ast.parse(open(os.path.join(ROOT, 'baseline.py'), encoding='utf-8').read())
+    with open(os.path.join(ROOT, 'baseline.py'), encoding='utf-8') as f:
+        tree = ast.parse(f.read())
     node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'Localiser')
     ns = {'torch': torch, 'nn': torch.nn, 'F': F}
     exec(compile(ast.Module(body=[node], type_ignores=[]), 'baseline.py', 'exec'), ns)

@@ -1,0 +1,211 @@
+{
+ "baseline_reproduced": {
+  "mean_IoU": 0.8385,
+  "IoU_ge_0.75": 0.868,
+  "source": "unchanged baseline.py, run 1 (Phase 1)"
+ },
+ "baseline_controlled": {
+  "mean_IoU": 0.8364,
+  "sd": 0.0124
+ },
+ "reference_lecturer": {
+  "mean_IoU": 0.8305,
+  "IoU_ge_0.75": 0.874
+ },
+ "recommended_deployed": {
+  "mean_IoU": 0.9539,
+  "accuracy": 1.0,
+  "IoU_ge_0.75": 1.0,
+  "size_kB": 179.9,
+  "latency_ms": 0.148
+ },
+ "teacher_three_seeds": {
+  "mean_IoU": 0.9598
+ },
+ "parameters": {
+  "baseline": 548615,
+  "recommended": 44326,
+  "teacher": 596918,
+  "reduction": 0.9192
+ },
+ "selection": {
+  "recommended": "p4_s50_long",
+  "reason": "smallest model with validation mean IoU >= 0.90 and within 0.010 of the best (0.9590), accuracy >= 0.99 (pre-registered rule)",
+  "teacher": "p3_d",
+  "best_val_mean_IoU": 0.959015945593516,
+  "rule": "pre-registered rule",
+  "eligible": [
+   "p4_s50_long"
+  ],
+  "pareto_front_params": [
+   "p4_s25_cls5",
+   "p4_d25_cls5",
+   "p4_s50_long",
+   "p3_d"
+  ],
+  "int8_deployed": false,
+  "figures": [
+   "outputs\\phase4\\fig_p4_pareto.png",
+   "outputs\\phase4\\fig_p4_latency_size.png",
+   "outputs\\phase4\\fig_p4_distillation.png"
+  ]
+ },
+ "cost_usd": {
+  "actual": 2.2275,
+  "ledger_estimate": 3.313,
+  "budget": 5.0
+ },
+ "audit": {
+  "checks": 23,
+  "PASS": 21,
+  "WARN": 1,
+  "FAIL": 0,
+  "INFO": 1,
+  "rows": [
+   {
+    "id": "A1",
+    "title": "Single logged test access after the freeze",
+    "status": "PASS",
+    "summary": "1 access(es); frozen 2026-12-15 20:48:16, accessed 2026-12-15 20:48:18"
+   },
+   {
+    "id": "A2",
+    "title": "Frozen model files unchanged (SHA-256)",
+    "status": "PASS",
+    "summary": "139/139 files match (44 configurations, 132 full-data models, 7 deployed files)"
+   },
+   {
+    "id": "A3",
+    "title": "Course files unchanged; original template preserved",
+    "status": "PASS",
+    "summary": "baseline.py and shapes.py match the SHA-256 recorded at the start of Phase 1; the brief matches the first commit; the preserved original template still holds the lecturer reference row (0.8305 / 0.874 / 35 s)"
+   },
+   {
+    "id": "A4",
+    "title": "Saved test predictions complete",
+    "status": "PASS",
+    "summary": "132 model predictions (expected 132), 6 deployed files, 1000 test labels (classes [339, 343, 318])"
+   },
+   {
+    "id": "B1",
+    "title": "results_template.csv: all 61 rows re-derived",
+    "status": "PASS",
+    "summary": "61 rows: row 0 = baseline.py output; 44 rows with test means re-computed from saved predictions (also with an independent float64 IoU), 16 rows without test results; parameters rebuilt for all 60; validation summaries and kept flags re-derived"
+   },
+   {
+    "id": "B2",
+    "title": "final_comparison.csv traced to predictions, benchmark and run records",
+    "status": "PASS",
+    "summary": "27 rows: test metrics, sizes, latencies and parameters match their sources"
+   },
+   {
+    "id": "B3",
+    "title": "Deployed checkpoint vs three-seed mean",
+    "status": "PASS",
+    "summary": "recommended.onnx (seed 0): accuracy 1.0000, mean IoU 0.9539; three full-data seeds: 0.9523 \u00b1 0.0024 (seeds {0: 0.9539, 1: 0.9496, 2: 0.9535}); ONNX vs frozen seed-0 checkpoint: max box difference 1.91e-05 px"
+   },
+   {
+    "id": "C1",
+    "title": "Every run trained on the regenerated training images (data fingerprints)",
+    "status": "PASS",
+    "summary": "327/327 finished runs match the local regeneration of make_shapes(6000, seed=0); (split, n_train, n_val) seen: [('dev', 5000, 1000), ('full', 6000, 0)]"
+   },
+   {
+    "id": "C2",
+    "title": "Fixed, stratified, disjoint validation split used by every development run",
+    "status": "PASS",
+    "summary": "5000 / 1000 split (seed 4216), class counts {'pool': [2003, 2015, 1982], 'validation': [334, 336, 330]}; the saved validation indices of all 193 development runs equal the split"
+   },
+   {
+    "id": "C3",
+    "title": "Test set used only through the logged loader; no overlap with training labels",
+    "status": "PASS",
+    "summary": "23 code references to the test seed, 0 unexpected. Expected: the unchanged baseline and three Phase 1 scripts (descriptive, no model selection), the locked loader and its two callers, a unit test, and the application generator, which refuses the seed; 0 of 1000 test labels equal a training label"
+   },
+   {
+    "id": "D1",
+    "title": "Pre-registered keep/reject rule re-applied to every judged comparison",
+    "status": "PASS",
+    "summary": "45/45 recorded decisions reproduced from the run records; 7 two-seed screening runs are not judged by the rule (checked in D1b)"
+   },
+   {
+    "id": "D1b",
+    "title": "Stage C screening: the three largest 2-seed gains were completed",
+    "status": "PASS",
+    "summary": "ranking by paired gain on seeds 0-1: p3_hp_deep +0.0186, p3_hp_ep60 +0.0116, p3_hp_bs32 +0.0098, p3_hp_wide +0.0089, p3_hp_lr2e3 +0.0084; completed to 3 seeds: ['p3_hp_bs32', 'p3_hp_deep', 'p3_hp_ep60']"
+   },
+   {
+    "id": "D2",
+    "title": "Teacher rule (highest validation IoU among C, kept stage-C changes and stage D)",
+    "status": "PASS",
+    "summary": "rule gives p3_d; recorded p3_d (validation mean IoU 0.9590)"
+   },
+   {
+    "id": "D3",
+    "title": "Phase 4 deployment rule (smallest model with val. IoU >= 0.90, within 0.010 of the best, acc. >= 0.99)",
+    "status": "PASS",
+    "summary": "best = p3_d (0.9590); eligible ['p4_s50_long'] -> p4_s50_long (recorded p4_s50_long). Reading \"best compact model\" gives p4_s50_long. Before p4_s50_long existed: vs teacher -> none; vs best compact (0.9360) -> p4_s50"
+   },
+   {
+    "id": "D4",
+    "title": "INT8 deployment rule (validation drop <= 0.005, accuracy >= 0.99)",
+    "status": "PASS",
+    "summary": "p4_s50_long: FP32 0.9506 -> INT8 0.9455 (drop 0.0051, seeds [0, 1, 2]), INT8 accuracy 0.9990: rule failed; INT8 deployed = False"
+   },
+   {
+    "id": "E1",
+    "title": "Configurations reproducible (configs/ = registry; each run kept its exact configuration)",
+    "status": "PASS",
+    "summary": "configs/ in sync: True; 327/327 run configurations match their recorded hash; 0 differ from the current registry"
+   },
+   {
+    "id": "F1",
+    "title": "Parameter counts, MACs and file sizes",
+    "status": "PASS",
+    "summary": "recommended: 44,326 parameters (91.9% fewer than 548,615), 10.06 M MACs; FP32 theory 177,304 B vs ONNX file 184,215 B (179.9 KiB); INT8 theory 44,326 B vs file 62,979 B (61.5 KiB, weight tensors 49,631 B)"
+   },
+   {
+    "id": "F2",
+    "title": "ONNX files valid, path-free, and equal to PyTorch (64 demo images, seed 2026)",
+    "status": "PASS",
+    "summary": "recommended.onnx: max box diff 1.5e-05 px, class agreement 1.000; recommended_int8.onnx: max box diff 4.8e-01 px, class agreement 1.000; teacher.onnx: max box diff 2.3e-05 px, class agreement 1.000; teacher_int8.onnx: max box diff 6.1e-01 px, class agreement 1.000"
+   },
+   {
+    "id": "F3",
+    "title": "Latency of the deployed file re-measured (ONNX Runtime, batch 1, 1 thread)",
+    "status": "PASS",
+    "summary": "now 0.181 ms median (0.215 ms p95, 5374 img/s batch 256) vs recorded 0.148 ms"
+   },
+   {
+    "id": "G1",
+    "title": "Modal expenditure within the 5 USD budget",
+    "status": "PASS",
+    "summary": "33 ledger entries, 488 container jobs {'none': 352, 'T4': 136}; ledger estimate 3.313 USD; billed app costs 1.2148 (first workspace) + 1.0127 (second) = 2.2275 USD"
+   },
+   {
+    "id": "H1",
+    "title": "Headline numbers present and consistent in the main documents",
+    "status": "PASS",
+    "summary": "29 of 33 (document, claim) pairs present; 0 contradicting values"
+   },
+   {
+    "id": "I1",
+    "title": "Privacy and secrets scan (all project files except environments and built packages)",
+    "status": "WARN",
+    "summary": "1884 files (628 MB) scanned; no credentials; 31 files contain the home folder path or user name of this computer; 21 files contain cloud account names (raw logs and records; the submission package holds redacted copies)"
+   },
+   {
+    "id": "J1",
+    "title": "Validation vs test (generalisation check; the test numbers were never used for selection)",
+    "status": "INFO",
+    "summary": "test - validation mean IoU ranges from -0.0011 to +0.0298; full-data retrains have 20 % more training images than the development runs"
+   }
+  ]
+ },
+ "test_access_log_entries": 1,
+ "recommended_three_seeds": {
+  "mean_IoU": 0.9523,
+  "sd": 0.0024,
+  "accuracy": 0.9997
+ }
+}

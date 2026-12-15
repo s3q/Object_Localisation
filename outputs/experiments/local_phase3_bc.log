@@ -1,0 +1,34 @@
+32 run(s), 6 at a time, 2 threads each
+[   908 s] p3_hp_deep_dev_s1: ok  done in 903.8 s (training 829.3 s)  val mIoU 0.9479  IoU>=.75 1.000  acc 1.000
+[   927 s] p3_hp_deep_dev_s0: ok  done in 921.7 s (training 847.2 s)  val mIoU 0.9539  IoU>=.75 1.000  acc 1.000
+[   947 s] p3_hp_ep60_dev_s0: ok  done in 942.6 s (training 863.1 s)  val mIoU 0.9443  IoU>=.75 1.000  acc 0.998
+[   948 s] p3_hp_ep60_dev_s1: ok  done in 944.1 s (training 861.8 s)  val mIoU 0.9433  IoU>=.75 1.000  acc 0.998
+[   951 s] p3_hp_wide_dev_s1: ok  done in 946.9 s (training 859.9 s)  val mIoU 0.9411  IoU>=.75 1.000  acc 0.999
+[   953 s] p3_hp_wide_dev_s0: ok  done in 949.2 s (training 862.7 s)  val mIoU 0.9411  IoU>=.75 1.000  acc 0.999
+[  1328 s] p3_hp_bs32_dev_s0: ok  done in 410.6 s (training 370.1 s)  val mIoU 0.9461  IoU>=.75 1.000  acc 0.999
+[  1335 s] p3_loo_sa_dev_s0: ok  done in 382.1 s (training 344.7 s)  val mIoU 0.9317  IoU>=.75 0.999  acc 1.000
+[  1338 s] p3_loo_sa_dev_s1: ok  done in 384.3 s (training 346.6 s)  val mIoU 0.9219  IoU>=.75 0.996  acc 0.999
+[  1344 s] p3_loo_sa_dev_s2: ok  done in 388.5 s (training 349.3 s)  val mIoU 0.9321  IoU>=.75 0.998  acc 0.999
+[  1347 s] p3_hp_bs32_dev_s1: ok  done in 412.3 s (training 372.2 s)  val mIoU 0.9379  IoU>=.75 0.999  acc 0.999
+[  1347 s] p3_loo_sa_dev_s3: ok  done in 388.2 s (training 347.3 s)  val mIoU 0.9299  IoU>=.75 0.999  acc 0.999
+[  1740 s] p3_loo_sa_dev_s4: ok  done in 404.6 s (training 361.3 s)  val mIoU 0.9332  IoU>=.75 0.997  acc 0.999
+[  1760 s] p3_loo_giou_dev_s0: ok  done in 418.7 s (training 376.2 s)  val mIoU 0.9077  IoU>=.75 0.987  acc 0.999
+[  1769 s] p3_loo_giou_dev_s1: ok  done in 425.1 s (training 381.7 s)  val mIoU 0.9091  IoU>=.75 0.993  acc 1.000
+[  1774 s] p3_loo_giou_dev_s2: ok  done in 424.5 s (training 381.4 s)  val mIoU 0.9086  IoU>=.75 0.992  acc 0.999
+[  1780 s] p3_loo_giou_dev_s3: ok  done in 427.8 s (training 384.3 s)  val mIoU 0.9062  IoU>=.75 0.993  acc 1.000
+[  1781 s] p3_loo_giou_dev_s4: ok  done in 428.4 s (training 385.9 s)  val mIoU 0.9051  IoU>=.75 0.990  acc 0.999
+[  2178 s] p3_hflip_dev_s3: ok  done in 428.0 s (training 382.0 s)  val mIoU 0.8697  IoU>=.75 0.932  acc 1.000
+[  2212 s] p3_hflip_dev_s4: ok  done in 442.2 s (training 386.7 s)  val mIoU 0.8616  IoU>=.75 0.934  acc 0.998
+[  2267 s] p3_hp_lr2e3_dev_s0: ok  done in 490.3 s (training 445.2 s)  val mIoU 0.9409  IoU>=.75 1.000  acc 0.998
+[  2291 s] p3_hp_lr2e3_dev_s1: ok  done in 510.5 s (training 465.6 s)  val mIoU 0.9402  IoU>=.75 1.000  acc 1.000
+[  2293 s] p3_hp_lr5e4_dev_s0: ok  done in 505.6 s (training 459.5 s)  val mIoU 0.9223  IoU>=.75 0.998  acc 0.998
+[  2296 s] p3_hp_lr5e4_dev_s1: ok  done in 507.5 s (training 462.2 s)  val mIoU 0.9156  IoU>=.75 0.998  acc 0.994
+[  2689 s] p3_hp_bs128_dev_s0: ok  done in 500.3 s (training 453.3 s)  val mIoU 0.9218  IoU>=.75 1.000  acc 0.999
+[  2722 s] p3_hp_bs128_dev_s1: ok  done in 499.8 s (training 453.4 s)  val mIoU 0.9102  IoU>=.75 0.995  acc 0.994
+[  2897 s] p3_hp_giou1_dev_s0: ok  done in 618.5 s (training 571.2 s)  val mIoU 0.9327  IoU>=.75 1.000  acc 0.999
+[  2906 s] p3_hp_giou4_dev_s0: ok  done in 605.0 s (training 561.2 s)  val mIoU 0.9330  IoU>=.75 1.000  acc 0.998
+[  2916 s] p3_hp_giou1_dev_s1: ok  done in 616.5 s (training 570.9 s)  val mIoU 0.9285  IoU>=.75 1.000  acc 0.997
+[  2921 s] p3_hp_giou4_dev_s1: ok  done in 617.5 s (training 571.1 s)  val mIoU 0.9287  IoU>=.75 1.000  acc 0.998
+[  3093 s] p3_hp_l1w10_dev_s0: ok  done in 394.4 s (training 356.3 s)  val mIoU 0.9307  IoU>=.75 1.000  acc 0.999
+[  3108 s] p3_hp_l1w10_dev_s1: ok  done in 377.0 s (training 339.8 s)  val mIoU 0.9315  IoU>=.75 0.998  acc 0.998
+finished in 3108 s; failed: none

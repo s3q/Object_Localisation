@@ -1,0 +1,8 @@
+property,spearman_rho_with_IoU
+size_px,0.6731
+cnr,-0.1197
+contrast,-0.1331
+border_margin_px,-0.0025
+clutter_near_max,0.1550
+nearest_blob_px,-0.2021
+iou_label_vs_pixel_box,0.4139

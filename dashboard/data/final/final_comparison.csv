@@ -1,0 +1,28 @@
+group,model,config,data,accuracy,mean_IoU,IoU_ge_0.5,IoU_ge_0.75,train_time_s,timing,parameters,size_kB,size_kind,mean_IoU_sd,val_mean_IoU,latency_ms,latency_p95_ms
+reference,Lecturer reference (Project_Brief.md),,test (reported),1,0.8305,0.99,0.874,35,laptop CPU (model not stated),548615,2143.03,params x 4 B,,,,
+reference,"Reproduced baseline (unchanged baseline.py, Phase 1)",,"test, 1 run (seed 0)",1,0.8385,0.99,0.868,17.6,"local Ryzen 5 7600X, PyTorch default threads",548615,2143.03,params x 4 B,,,,
+reference,"Controlled baseline (this pipeline, 6 epochs)",p2_baseline,"test, mean of 3 seeds",0.999333,0.836382,0.989333,0.868667,3.48,Modal T4 + 2 CPU cores,548615,2146.5,ONNX FP32 file,0.0124293,0.806579,0.2016,0.21341
+individual enhancement,Best single change: 30 epochs,p2_epochs30,"test, mean of 3 seeds",1,0.88634,0.997667,0.966667,13.699,Modal T4 + 2 CPU cores,548615,2143.03,params x 4 B,0.00779501,0.872696,,
+individual enhancement,Single change: soft-argmax centre,p2_softargmax,"test, mean of 3 seeds",0.999667,0.874675,0.999,0.971333,3.984,Modal T4 + 2 CPU cores,548422,2142.27,params x 4 B,0.00744494,0.855434,,
+individual enhancement,Single change: GIoU loss,p2_giou,"test, mean of 3 seeds",0.997,0.851405,0.997,0.918,5.691,Modal T4 + 2 CPU cores,548615,2143.03,params x 4 B,0.00486309,0.841661,,
+combined,C: 30 epochs + cosine + soft-argmax + smooth-L1 + GIoU,p3_comb,"test, mean of 3 seeds",0.999,0.934698,1,1,21.969,Modal T4 + 2 CPU cores,548422,2148.88,ONNX FP32 file,0.00190733,0.930856,0.217,0.236325
+combined,Highest-accuracy model (teacher): p3_d,p3_d,"test, mean of 3 seeds",1,0.959766,1,1,100.067,Modal T4 + 2 CPU cores,596918,2339.53,ONNX FP32 file,0.000366849,0.959016,0.616,0.649295
+compact (direct),Student ~150k,p4_s150,"test, mean of 3 seeds",0.997667,0.936759,1,0.999667,20.966,Modal T4 + 2 CPU cores,155206,613.058,ONNX FP32 file,0.00554466,0.935977,0.1537,0.157415
+compact (direct),Student ~75k,p4_s75,"test, mean of 3 seeds",0.998667,0.934585,1,0.999667,24.21,Modal T4 + 2 CPU cores,72806,291.179,ONNX FP32 file,0.00284454,0.930169,0.1497,0.180225
+compact (direct),Student ~45k,p4_s50,"test, mean of 3 seeds",0.997667,0.934762,1,1,22.797,Modal T4 + 2 CPU cores,44326,179.897,ONNX FP32 file,0.00219853,0.931431,0.1482,0.178305
+compact (direct),Student ~25k,p4_s25,"test, mean of 3 seeds",0.954667,0.920178,1,0.991333,19.658,Modal T4 + 2 CPU cores,25606,106.736,ONNX FP32 file,0.0107182,0.90846,0.1485,0.1643
+compact (direct),Student ~26k,p4_d25,"test, mean of 3 seeds",0.794333,0.933409,1,1,26.874,Modal T4 + 2 CPU cores,25910,109.125,ONNX FP32 file,0.0104072,0.920111,0.2377,0.25052
+compact (direct),Student ~7k,p4_n7,"test, mean of 3 seeds",0.613667,0.861451,0.999667,0.893333,21.71,Modal T4 + 2 CPU cores,7142,34.6074,ONNX FP32 file,0.0300495,0.848927,0.0756,0.13383
+compact (direct),Student ~6k,p4_sep,"test, mean of 3 seeds",0.612667,0.890208,1,0.964,19.517,Modal T4 + 2 CPU cores,5606,29.4102,ONNX FP32 file,0.0251736,0.880296,0.0585,0.059625
+compact (direct),p4_s25 with classification-loss weight 5 instead of 1,p4_s25_cls5,"test, mean of 3 seeds",0.998333,0.916099,1,0.996667,22.233,Modal T4 + 2 CPU cores,25606,106.736,ONNX FP32 file,0.00706741,0.871713,0.148,0.1779
+compact (direct),p4_d25 with classification-loss weight 5 instead of 1,p4_d25_cls5,"test, mean of 3 seeds",0.999667,0.920304,1,0.994,26.422,Modal T4 + 2 CPU cores,25910,109.125,ONNX FP32 file,0.0179503,0.901809,0.2391,0.25012
+compact (direct),p4_n7 with classification-loss weight 5 instead of 1,p4_n7_cls5,"test, mean of 3 seeds",0.975667,0.890359,1,0.969667,17.483,Modal T4 + 2 CPU cores,7142,34.6074,ONNX FP32 file,0.0103919,0.87245,0.0725,0.12215
+compact (direct),p4_sep with classification-loss weight 5 instead of 1,p4_sep_cls5,"test, mean of 3 seeds",0.950333,0.861902,1,0.901667,18.457,Modal T4 + 2 CPU cores,5606,29.4102,ONNX FP32 file,0.0362767,0.83539,0.06,0.0923
+compact (direct),p4_s50 with 60 epochs and batch size 32,p4_s50_long,"test, mean of 3 seeds",0.999667,0.952323,1,1,66.619,Modal T4 + 2 CPU cores,44326,179.897,ONNX FP32 file,0.00237546,0.950575,0.1482,0.179905
+distilled,p4_s50 distilled from the teacher (p3_d),p4_s50_kd,"test, mean of 3 seeds",0.999667,0.907905,1,0.991667,21.73,Modal T4 + 2 CPU cores,44326,179.897,ONNX FP32 file,0.00261553,0.909029,0.1482,0.151915
+distilled,p4_s25 distilled from the teacher (p3_d),p4_s25_kd,"test, mean of 3 seeds",0.993667,0.883806,1,0.949,24.304,Modal T4 + 2 CPU cores,25606,106.736,ONNX FP32 file,0.0223167,0.870152,0.181,0.204635
+distilled,p4_d25 distilled from the teacher (p3_d),p4_d25_kd,"test, mean of 3 seeds",0.999667,0.907275,1,0.976,31.646,Modal T4 + 2 CPU cores,25910,109.125,ONNX FP32 file,0.0232303,0.891122,0.2394,0.24571
+distilled,p4_n7 distilled from the teacher (p3_d),p4_n7_kd,"test, mean of 3 seeds",0.941667,0.879833,1,0.954333,19.049,Modal T4 + 2 CPU cores,7142,34.6074,ONNX FP32 file,0.003025,0.852592,0.0714,0.0753
+distilled,p4_sep distilled from the teacher (p3_d),p4_sep_kd,"test, mean of 3 seeds",0.960333,0.83984,0.999,0.846667,20.219,Modal T4 + 2 CPU cores,5606,29.4102,ONNX FP32 file,0.034355,0.81643,0.0585,0.073205
+quantised,"Recommended model, ONNX INT8 (seed 0; optional, not deployed: validation drop > 0.005)",p4_s50_long,"test, 1 deployed file",1,0.95166,1,1,66.619,Modal T4 + 2 CPU cores,44326,61.5029,ONNX INT8 file,,,0.2086,0.222815
+recommended (deployed),"Recommended model, deployed ONNX FP32 (seed 0)",p4_s50_long,"test, 1 deployed file",1,0.953869,1,1,66.619,Modal T4 + 2 CPU cores,44326,179.897,ONNX FP32 file,,,0.1482,0.179905

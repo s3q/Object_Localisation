@@ -1,0 +1,17 @@
+step,layer,output_shape,values_per_image,parameters,macs_per_image,receptive_field_px
+input,"image batch","64 x 1 x 64 x 64",4096,0,0,1
+body[0],"Conv2d 1->16, 3x3, stride 1, padding 1","64 x 16 x 64 x 64",65536,160,589824,3
+body[1],"ReLU","64 x 16 x 64 x 64",65536,0,0,3
+body[2],"MaxPool2d 2x2, stride 2","64 x 16 x 32 x 32",16384,0,0,4
+body[3],"Conv2d 16->32, 3x3, stride 1, padding 1","64 x 32 x 32 x 32",32768,4640,4718592,8
+body[4],"ReLU","64 x 32 x 32 x 32",32768,0,0,8
+body[5],"MaxPool2d 2x2, stride 2","64 x 32 x 16 x 16",8192,0,0,10
+body[6],"Conv2d 32->64, 3x3, stride 1, padding 1","64 x 64 x 16 x 16",16384,18496,4718592,18
+body[7],"ReLU","64 x 64 x 16 x 16",16384,0,0,18
+body[8],"MaxPool2d 2x2, stride 2","64 x 64 x 8 x 8",4096,0,0,22
+body[9],"Flatten","64 x 4096",4096,0,0,22
+body[10],"Linear 4096->128","64 x 128",128,524416,524288,whole image
+body[11],"ReLU","64 x 128",128,0,0,whole image
+cls,"Linear 128->3 (class scores = logits)","64 x 3",3,387,384,whole image
+box,"Linear 128->4 (raw box values)","64 x 4",4,516,512,whole image
+sigmoid,"sigmoid(raw box) -> (xc, yc, w, h) in 0..1","64 x 4",4,0,0,whole image

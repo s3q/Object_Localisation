@@ -1,0 +1,22 @@
+{
+ "recommended": "p4_s50_long",
+ "reason": "smallest model with validation mean IoU >= 0.90 and within 0.010 of the best (0.9590), accuracy >= 0.99 (pre-registered rule)",
+ "teacher": "p3_d",
+ "best_val_mean_IoU": 0.959015945593516,
+ "rule": "pre-registered rule",
+ "eligible": [
+  "p4_s50_long"
+ ],
+ "pareto_front_params": [
+  "p4_s25_cls5",
+  "p4_d25_cls5",
+  "p4_s50_long",
+  "p3_d"
+ ],
+ "int8_deployed": false,
+ "figures": [
+  "outputs\\phase4\\fig_p4_pareto.png",
+  "outputs\\phase4\\fig_p4_latency_size.png",
+  "outputs\\phase4\\fig_p4_distillation.png"
+ ]
+}

@@ -1,0 +1,1373 @@
+{
+ "schema": 1,
+ "name": "ShapeVision AI model registry",
+ "default": "recommended",
+ "selection": {
+  "recommended": "p4_s50_long",
+  "rule": "smallest model with validation mean IoU >= 0.90 and within 0.010 of the best (0.9590), accuracy >= 0.99 (pre-registered rule)",
+  "int8_deployed": false
+ },
+ "classes": [
+  "circle",
+  "square",
+  "triangle"
+ ],
+ "input": {
+  "name": "image",
+  "dtype": "float32",
+  "shape": [
+   "N",
+   1,
+   64,
+   64
+  ],
+  "scale": "shapes.make_shapes: background about 0.15 (noise SD 0.08), objects 0.5-0.8 brighter, clipped to [0, 1.2]; no normalisation layer",
+  "uploads": "photos are converted by shapevision_ai/preprocess.py: greyscale, square (pad or crop), 64 x 64, bright-object polarity, background -> 0.15, bright pixels -> 0.80"
+ },
+ "outputs": {
+  "logits": "(N, 3) class scores; softmax gives probabilities",
+  "box": "(N, 4) xc, yc, w, h as fractions of the image; multiply by 64 for pixels; pixel (row r, column c) is centred at (c, r)"
+ },
+ "runtime": {
+  "engine": "onnxruntime (CPUExecutionProvider)",
+  "opset": 18,
+  "threads": 1
+ },
+ "models": {
+  "recommended": {
+   "file": "models/recommended.onnx",
+   "label": "Recommended compact CNN (p4_s50_long), ONNX FP32",
+   "role": "deployed default",
+   "config": "p4_s50_long",
+   "title": "p4_s50 with 60 epochs and batch size 32",
+   "seed": 0,
+   "trained_on": "all 6000 training images (make_shapes(6000, seed=0))",
+   "quantised": false,
+   "parameters": 44326,
+   "MACs": 10064784,
+   "bytes": 184215,
+   "sha256": "c13be1c6c9a0a2f7f7353ccd6278e9a0ce58ca307d28d5c8f3f1c5cb917b151c",
+   "source_checkpoint": "models/recommended.pt",
+   "source_sha256": "f589c57dca794279bec90f17870bc8497e75ae19438af883d7a75b0fd92d7d84",
+   "check_vs_pytorch": {
+    "images": "make_shapes(64, seed=2026)",
+    "max_abs_box_diff_px": 1.52587890625e-05,
+    "class_agreement": 1.0
+   },
+   "model_config": {
+    "channels": [
+     16,
+     32,
+     64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 2,
+    "hidden": 80,
+    "centre": "softargmax",
+    "square": false
+   },
+   "training": {
+    "loss": {
+     "cls_weight": 1.0,
+     "l1_weight": 5.0,
+     "beta": 0.05,
+     "iou_type": "giou",
+     "iou_weight": 2.0
+    },
+    "optim": {
+     "name": "adam",
+     "lr": 0.001,
+     "weight_decay": 0.0,
+     "batch_size": 32,
+     "epochs": 60,
+     "schedule": "cosine",
+     "warmup_epochs": 0,
+     "min_lr": 0.0
+    },
+    "distill": null
+   },
+   "architecture": [
+    {
+     "layer": "blocks.0.0",
+     "type": "Conv2d 1->16, 3x3",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 160,
+     "MACs": 589824
+    },
+    {
+     "layer": "blocks.0.1",
+     "type": "ReLU",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      16,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.1.0",
+     "type": "Conv2d 16->32, 3x3",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 4640,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.1.1",
+     "type": "ReLU",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      32,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.2.0",
+     "type": "Conv2d 32->64, 3x3",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 18496,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.2.1",
+     "type": "ReLU",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      64,
+      8,
+      8
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "reduce",
+     "type": "AdaptiveAvgPool -> 2x2",
+     "output_shape": [
+      64,
+      2,
+      2
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "dense.0",
+     "type": "Linear 256->80",
+     "output_shape": [
+      80
+     ],
+     "parameters": 20560,
+     "MACs": 20480
+    },
+    {
+     "layer": "dense.1",
+     "type": "ReLU",
+     "output_shape": [
+      80
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "cls",
+     "type": "Linear 80->3",
+     "output_shape": [
+      3
+     ],
+     "parameters": 243,
+     "MACs": 240
+    },
+    {
+     "layer": "box",
+     "type": "Linear 80->2",
+     "output_shape": [
+      2
+     ],
+     "parameters": 162,
+     "MACs": 160
+    },
+    {
+     "layer": "heat",
+     "type": "Conv2d 64->1, 1x1",
+     "output_shape": [
+      1,
+      16,
+      16
+     ],
+     "parameters": 65,
+     "MACs": 16384
+    },
+    {
+     "layer": "softargmax",
+     "type": "softmax over 256 heat-map cells, expected (x, y)",
+     "output_shape": [
+      2
+     ],
+     "parameters": 0,
+     "MACs": 512
+    }
+   ],
+   "metrics": {
+    "validation": {
+     "class_accuracy": 0.999,
+     "mean_IoU": 0.9506,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 0.9997,
+     "mean_IoU_sd": 0.0027,
+     "seeds": 3,
+     "source": "dev split (5000 train / 1000 validation), mean over seeds; used for selection"
+    },
+    "test_three_seed_mean": {
+     "class_accuracy": 0.9997,
+     "mean_IoU": 0.9523,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "mean_IoU_sd": 0.0024,
+     "seeds": 3,
+     "source": "outputs/final/test_summary.csv (single logged test evaluation)"
+    },
+    "test_this_file": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9539,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "source": "outputs/final/test_deployed_models.csv (this exact file)"
+    },
+    "latency_ms": {
+     "median": 0.148,
+     "p95": 0.18,
+     "source": "outputs/phase4/phase4_benchmark.csv: ONNX Runtime, batch 1, 1 thread, Ryzen 5 7600X (same architecture, dev seed-0 weights)"
+    }
+   }
+  },
+  "recommended_int8": {
+   "file": "models/recommended_int8.onnx",
+   "label": "Recommended model, ONNX INT8 (optional; failed its deployment rule)",
+   "role": "optional variant, not deployed",
+   "config": "p4_s50_long",
+   "title": "p4_s50 with 60 epochs and batch size 32",
+   "seed": 0,
+   "trained_on": "all 6000 training images (make_shapes(6000, seed=0))",
+   "quantised": true,
+   "parameters": 44326,
+   "MACs": 10064784,
+   "bytes": 62979,
+   "sha256": "15a143434058e07bd7717af588c3b28ecf5e6c9bd849c8675ef5a76e889767fc",
+   "source_checkpoint": "models/recommended.pt",
+   "source_sha256": "f589c57dca794279bec90f17870bc8497e75ae19438af883d7a75b0fd92d7d84",
+   "check_vs_pytorch": {
+    "images": "make_shapes(64, seed=2026)",
+    "max_abs_box_diff_px": 0.48443031311035156,
+    "class_agreement": 1.0
+   },
+   "model_config": {
+    "channels": [
+     16,
+     32,
+     64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 2,
+    "hidden": 80,
+    "centre": "softargmax",
+    "square": false
+   },
+   "training": {
+    "loss": {
+     "cls_weight": 1.0,
+     "l1_weight": 5.0,
+     "beta": 0.05,
+     "iou_type": "giou",
+     "iou_weight": 2.0
+    },
+    "optim": {
+     "name": "adam",
+     "lr": 0.001,
+     "weight_decay": 0.0,
+     "batch_size": 32,
+     "epochs": 60,
+     "schedule": "cosine",
+     "warmup_epochs": 0,
+     "min_lr": 0.0
+    },
+    "distill": null
+   },
+   "architecture": [
+    {
+     "layer": "blocks.0.0",
+     "type": "Conv2d 1->16, 3x3",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 160,
+     "MACs": 589824
+    },
+    {
+     "layer": "blocks.0.1",
+     "type": "ReLU",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      16,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.1.0",
+     "type": "Conv2d 16->32, 3x3",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 4640,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.1.1",
+     "type": "ReLU",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      32,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.2.0",
+     "type": "Conv2d 32->64, 3x3",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 18496,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.2.1",
+     "type": "ReLU",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      64,
+      8,
+      8
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "reduce",
+     "type": "AdaptiveAvgPool -> 2x2",
+     "output_shape": [
+      64,
+      2,
+      2
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "dense.0",
+     "type": "Linear 256->80",
+     "output_shape": [
+      80
+     ],
+     "parameters": 20560,
+     "MACs": 20480
+    },
+    {
+     "layer": "dense.1",
+     "type": "ReLU",
+     "output_shape": [
+      80
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "cls",
+     "type": "Linear 80->3",
+     "output_shape": [
+      3
+     ],
+     "parameters": 243,
+     "MACs": 240
+    },
+    {
+     "layer": "box",
+     "type": "Linear 80->2",
+     "output_shape": [
+      2
+     ],
+     "parameters": 162,
+     "MACs": 160
+    },
+    {
+     "layer": "heat",
+     "type": "Conv2d 64->1, 1x1",
+     "output_shape": [
+      1,
+      16,
+      16
+     ],
+     "parameters": 65,
+     "MACs": 16384
+    },
+    {
+     "layer": "softargmax",
+     "type": "softmax over 256 heat-map cells, expected (x, y)",
+     "output_shape": [
+      2
+     ],
+     "parameters": 0,
+     "MACs": 512
+    }
+   ],
+   "metrics": {
+    "validation": {
+     "class_accuracy": 0.999,
+     "mean_IoU": 0.9455,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 0.9997,
+     "mean_IoU_sd": 0.0034,
+     "seeds": 3,
+     "source": "outputs/phase4/phase4_int8_validation.csv: dev-split ONNX INT8 files, mean over seeds; used for the INT8 decision"
+    },
+    "test_this_file": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9517,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "source": "outputs/final/test_deployed_models.csv (this exact file)"
+    },
+    "latency_ms": {
+     "median": 0.209,
+     "p95": 0.223,
+     "source": "outputs/phase4/phase4_benchmark.csv: ONNX Runtime, batch 1, 1 thread, Ryzen 5 7600X (same architecture, dev seed-0 weights)"
+    }
+   }
+  },
+  "teacher": {
+   "file": "models/teacher.onnx",
+   "label": "Teacher D (p3_d): the most accurate model",
+   "role": "accuracy reference",
+   "config": "p3_d",
+   "title": "C + two convolutions per block + 60 epochs + batch size 32",
+   "seed": 0,
+   "trained_on": "all 6000 training images (make_shapes(6000, seed=0))",
+   "quantised": false,
+   "parameters": 596918,
+   "MACs": 38880384,
+   "bytes": 2395674,
+   "sha256": "4475ff597b7ef8fcc5a3859918d1a2436d78e9024b2dd8fb2af798dd86d2116b",
+   "source_checkpoint": "models/teacher.pt",
+   "source_sha256": "92d2a785ed02cc872cdc973d804272a5880e30d69354c73fe64108f481e39ed4",
+   "check_vs_pytorch": {
+    "images": "make_shapes(64, seed=2026)",
+    "max_abs_box_diff_px": 2.288818359375e-05,
+    "class_agreement": 1.0
+   },
+   "model_config": {
+    "channels": [
+     16,
+     32,
+     64
+    ],
+    "convs_per_block": 2,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "softargmax",
+    "square": false
+   },
+   "training": {
+    "loss": {
+     "cls_weight": 1.0,
+     "l1_weight": 5.0,
+     "beta": 0.05,
+     "iou_type": "giou",
+     "iou_weight": 2.0
+    },
+    "optim": {
+     "name": "adam",
+     "lr": 0.001,
+     "weight_decay": 0.0,
+     "batch_size": 32,
+     "epochs": 60,
+     "schedule": "cosine",
+     "warmup_epochs": 0,
+     "min_lr": 0.0
+    },
+    "distill": null
+   },
+   "architecture": [
+    {
+     "layer": "blocks.0.0",
+     "type": "Conv2d 1->16, 3x3",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 160,
+     "MACs": 589824
+    },
+    {
+     "layer": "blocks.0.1",
+     "type": "ReLU",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.0.2",
+     "type": "Conv2d 16->16, 3x3",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 2320,
+     "MACs": 9437184
+    },
+    {
+     "layer": "blocks.0.3",
+     "type": "ReLU",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      16,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.1.0",
+     "type": "Conv2d 16->32, 3x3",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 4640,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.1.1",
+     "type": "ReLU",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.1.2",
+     "type": "Conv2d 32->32, 3x3",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 9248,
+     "MACs": 9437184
+    },
+    {
+     "layer": "blocks.1.3",
+     "type": "ReLU",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      32,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.2.0",
+     "type": "Conv2d 32->64, 3x3",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 18496,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.2.1",
+     "type": "ReLU",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.2.2",
+     "type": "Conv2d 64->64, 3x3",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 36928,
+     "MACs": 9437184
+    },
+    {
+     "layer": "blocks.2.3",
+     "type": "ReLU",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      64,
+      8,
+      8
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "dense.0",
+     "type": "Linear 4096->128",
+     "output_shape": [
+      128
+     ],
+     "parameters": 524416,
+     "MACs": 524288
+    },
+    {
+     "layer": "dense.1",
+     "type": "ReLU",
+     "output_shape": [
+      128
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "cls",
+     "type": "Linear 128->3",
+     "output_shape": [
+      3
+     ],
+     "parameters": 387,
+     "MACs": 384
+    },
+    {
+     "layer": "box",
+     "type": "Linear 128->2",
+     "output_shape": [
+      2
+     ],
+     "parameters": 258,
+     "MACs": 256
+    },
+    {
+     "layer": "heat",
+     "type": "Conv2d 64->1, 1x1",
+     "output_shape": [
+      1,
+      16,
+      16
+     ],
+     "parameters": 65,
+     "MACs": 16384
+    },
+    {
+     "layer": "softargmax",
+     "type": "softmax over 256 heat-map cells, expected (x, y)",
+     "output_shape": [
+      2
+     ],
+     "parameters": 0,
+     "MACs": 512
+    }
+   ],
+   "metrics": {
+    "validation": {
+     "class_accuracy": 0.9997,
+     "mean_IoU": 0.959,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "mean_IoU_sd": 0.0004,
+     "seeds": 3,
+     "source": "dev split (5000 train / 1000 validation), mean over seeds; used for selection"
+    },
+    "test_three_seed_mean": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9598,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "mean_IoU_sd": 0.0004,
+     "seeds": 3,
+     "source": "outputs/final/test_summary.csv (single logged test evaluation)"
+    },
+    "test_this_file": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.9597,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "source": "outputs/final/test_deployed_models.csv (this exact file)"
+    },
+    "latency_ms": {
+     "median": 0.616,
+     "p95": 0.649,
+     "source": "outputs/phase4/phase4_benchmark.csv: ONNX Runtime, batch 1, 1 thread, Ryzen 5 7600X (same architecture, dev seed-0 weights)"
+    }
+   }
+  },
+  "combined_c": {
+   "file": "models/extra/combined_c.onnx",
+   "label": "C: 30 epochs + cosine + soft-argmax + smooth-L1 + GIoU (p3_comb)",
+   "role": "comparison",
+   "config": "p3_comb",
+   "title": "C = R + cosine + soft-argmax + smooth-L1 + GIoU",
+   "seed": 0,
+   "trained_on": "all 6000 training images (make_shapes(6000, seed=0))",
+   "quantised": false,
+   "parameters": 548422,
+   "MACs": 10568832,
+   "bytes": 2200452,
+   "sha256": "06339847ae213d42849d0408cf9ab05b91271bca83f022def99685c118e53e24",
+   "source_checkpoint": "outputs/experiments/runs/p3_comb/full_s0/model.pt",
+   "source_sha256": "4eff2620dead6f6aea842afcabe6a642787419dbe7dc7357497076a63fa3fd21",
+   "check_vs_pytorch": {
+    "images": "make_shapes(64, seed=2026)",
+    "max_abs_box_diff_px": 1.1444091796875e-05,
+    "class_agreement": 1.0
+   },
+   "model_config": {
+    "channels": [
+     16,
+     32,
+     64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "softargmax",
+    "square": false
+   },
+   "training": {
+    "loss": {
+     "cls_weight": 1.0,
+     "l1_weight": 5.0,
+     "beta": 0.05,
+     "iou_type": "giou",
+     "iou_weight": 2.0
+    },
+    "optim": {
+     "name": "adam",
+     "lr": 0.001,
+     "weight_decay": 0.0,
+     "batch_size": 64,
+     "epochs": 30,
+     "schedule": "cosine",
+     "warmup_epochs": 0,
+     "min_lr": 0.0
+    },
+    "distill": null
+   },
+   "architecture": [
+    {
+     "layer": "blocks.0.0",
+     "type": "Conv2d 1->16, 3x3",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 160,
+     "MACs": 589824
+    },
+    {
+     "layer": "blocks.0.1",
+     "type": "ReLU",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      16,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.1.0",
+     "type": "Conv2d 16->32, 3x3",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 4640,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.1.1",
+     "type": "ReLU",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      32,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.2.0",
+     "type": "Conv2d 32->64, 3x3",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 18496,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.2.1",
+     "type": "ReLU",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      64,
+      8,
+      8
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "dense.0",
+     "type": "Linear 4096->128",
+     "output_shape": [
+      128
+     ],
+     "parameters": 524416,
+     "MACs": 524288
+    },
+    {
+     "layer": "dense.1",
+     "type": "ReLU",
+     "output_shape": [
+      128
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "cls",
+     "type": "Linear 128->3",
+     "output_shape": [
+      3
+     ],
+     "parameters": 387,
+     "MACs": 384
+    },
+    {
+     "layer": "box",
+     "type": "Linear 128->2",
+     "output_shape": [
+      2
+     ],
+     "parameters": 258,
+     "MACs": 256
+    },
+    {
+     "layer": "heat",
+     "type": "Conv2d 64->1, 1x1",
+     "output_shape": [
+      1,
+      16,
+      16
+     ],
+     "parameters": 65,
+     "MACs": 16384
+    },
+    {
+     "layer": "softargmax",
+     "type": "softmax over 256 heat-map cells, expected (x, y)",
+     "output_shape": [
+      2
+     ],
+     "parameters": 0,
+     "MACs": 512
+    }
+   ],
+   "metrics": {
+    "validation": {
+     "class_accuracy": 0.9974,
+     "mean_IoU": 0.9309,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 0.9998,
+     "mean_IoU_sd": 0.0032,
+     "seeds": 5,
+     "source": "dev split (5000 train / 1000 validation), mean over seeds; used for selection"
+    },
+    "test_three_seed_mean": {
+     "class_accuracy": 0.999,
+     "mean_IoU": 0.9347,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "mean_IoU_sd": 0.0019,
+     "seeds": 3,
+     "source": "outputs/final/test_summary.csv (single logged test evaluation)"
+    },
+    "test_this_file": {
+     "class_accuracy": 0.999,
+     "mean_IoU": 0.9364,
+     "IoU_ge_0.5": 1.0,
+     "IoU_ge_0.75": 1.0,
+     "source": "outputs/final/test_results_per_run.csv, seed 0 (the checkpoint this file was exported from; ONNX output checked equal to it)"
+    },
+    "latency_ms": {
+     "median": 0.217,
+     "p95": 0.236,
+     "source": "outputs/phase4/phase4_benchmark.csv: ONNX Runtime, batch 1, 1 thread, Ryzen 5 7600X (same architecture, dev seed-0 weights)"
+    }
+   }
+  },
+  "baseline": {
+   "file": "models/extra/baseline.onnx",
+   "label": "Controlled baseline: the baseline.py recipe, 6 epochs (p2_baseline)",
+   "role": "comparison",
+   "config": "p2_baseline",
+   "title": "Controlled baseline (baseline.py recipe, dev split)",
+   "seed": 0,
+   "trained_on": "all 6000 training images (make_shapes(6000, seed=0))",
+   "quantised": false,
+   "parameters": 548615,
+   "MACs": 10552192,
+   "bytes": 2198018,
+   "sha256": "007b9f6c059650c9090bbd0481f3a95d80563074240c6cc6f638121ca827b793",
+   "source_checkpoint": "outputs/experiments/runs/p2_baseline/full_s0/model.pt",
+   "source_sha256": "cb6e17b47688e6ca54747433f3ea0c12dd2c8140c69d1108859a122667066964",
+   "check_vs_pytorch": {
+    "images": "make_shapes(64, seed=2026)",
+    "max_abs_box_diff_px": 1.1444091796875e-05,
+    "class_agreement": 1.0
+   },
+   "model_config": {
+    "channels": [
+     16,
+     32,
+     64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 8,
+    "hidden": 128,
+    "centre": "regress",
+    "square": false
+   },
+   "training": {
+    "loss": {
+     "cls_weight": 1.0,
+     "l1_weight": 5.0,
+     "beta": 0.05,
+     "iou_type": null,
+     "iou_weight": 0.0
+    },
+    "optim": {
+     "name": "adam",
+     "lr": 0.001,
+     "weight_decay": 0.0,
+     "batch_size": 64,
+     "epochs": 6,
+     "schedule": "constant",
+     "warmup_epochs": 0,
+     "min_lr": 0.0
+    },
+    "distill": null
+   },
+   "architecture": [
+    {
+     "layer": "blocks.0.0",
+     "type": "Conv2d 1->16, 3x3",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 160,
+     "MACs": 589824
+    },
+    {
+     "layer": "blocks.0.1",
+     "type": "ReLU",
+     "output_shape": [
+      16,
+      64,
+      64
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      16,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.1.0",
+     "type": "Conv2d 16->32, 3x3",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 4640,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.1.1",
+     "type": "ReLU",
+     "output_shape": [
+      32,
+      32,
+      32
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      32,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "blocks.2.0",
+     "type": "Conv2d 32->64, 3x3",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 18496,
+     "MACs": 4718592
+    },
+    {
+     "layer": "blocks.2.1",
+     "type": "ReLU",
+     "output_shape": [
+      64,
+      16,
+      16
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "pool",
+     "type": "MaxPool 2x2",
+     "output_shape": [
+      64,
+      8,
+      8
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "dense.0",
+     "type": "Linear 4096->128",
+     "output_shape": [
+      128
+     ],
+     "parameters": 524416,
+     "MACs": 524288
+    },
+    {
+     "layer": "dense.1",
+     "type": "ReLU",
+     "output_shape": [
+      128
+     ],
+     "parameters": 0,
+     "MACs": 0
+    },
+    {
+     "layer": "cls",
+     "type": "Linear 128->3",
+     "output_shape": [
+      3
+     ],
+     "parameters": 387,
+     "MACs": 384
+    },
+    {
+     "layer": "box",
+     "type": "Linear 128->4",
+     "output_shape": [
+      4
+     ],
+     "parameters": 516,
+     "MACs": 512
+    }
+   ],
+   "metrics": {
+    "validation": {
+     "class_accuracy": 0.9984,
+     "mean_IoU": 0.8066,
+     "IoU_ge_0.5": 0.986,
+     "IoU_ge_0.75": 0.77,
+     "mean_IoU_sd": 0.016,
+     "seeds": 5,
+     "source": "dev split (5000 train / 1000 validation), mean over seeds; used for selection"
+    },
+    "test_three_seed_mean": {
+     "class_accuracy": 0.9993,
+     "mean_IoU": 0.8364,
+     "IoU_ge_0.5": 0.9893,
+     "IoU_ge_0.75": 0.8687,
+     "mean_IoU_sd": 0.0124,
+     "seeds": 3,
+     "source": "outputs/final/test_summary.csv (single logged test evaluation)"
+    },
+    "test_this_file": {
+     "class_accuracy": 1.0,
+     "mean_IoU": 0.8223,
+     "IoU_ge_0.5": 0.985,
+     "IoU_ge_0.75": 0.824,
+     "source": "outputs/final/test_results_per_run.csv, seed 0 (the checkpoint this file was exported from; ONNX output checked equal to it)"
+    },
+    "latency_ms": {
+     "median": 0.202,
+     "p95": 0.213,
+     "source": "outputs/phase4/phase4_benchmark.csv: ONNX Runtime, batch 1, 1 thread, Ryzen 5 7600X (same architecture, dev seed-0 weights)"
+    }
+   }
+  }
+ },
+ "explain": {
+  "file": "models/extra/recommended_explain.onnx",
+  "sha256": "96a5806d09db75b1a720889f872ec33bf900e0458b54037e9031e6d8123d98fd",
+  "bytes": 185462,
+  "source_checkpoint": "models/recommended.pt",
+  "outputs": {
+   "logits": [
+    3
+   ],
+   "box": [
+    4
+   ],
+   "heatmap": [
+    16,
+    16
+   ],
+   "block1": [
+    16,
+    64,
+    64
+   ],
+   "block2": [
+    32,
+    32,
+    32
+   ],
+   "block3": [
+    64,
+    16,
+    16
+   ],
+   "pooled": [
+    64,
+    2,
+    2
+   ],
+   "hidden": [
+    80
+   ]
+  },
+  "meaning": {
+   "heatmap": "softmax weights of the 16 x 16 soft-argmax heat map (sum 1); the predicted centre is their weighted mean position",
+   "block1": "block 1 output (16 channels, 64 x 64, after ReLU, before pooling)",
+   "block2": "block 2 output (32 channels, 32 x 32)",
+   "block3": "block 3 output (64 channels, 16 x 16; the heat map is a 1 x 1 convolution of it)",
+   "pooled": "block 3 after 2 x 2 max pooling and 2 x 2 average pooling (64 x 2 x 2)",
+   "hidden": "dense layer (80 values) shared by the class head and the size head"
+  },
+  "check_vs_recommended_onnx_px": 0.0
+ },
+ "provenance": "All metrics are copied from recorded results (outputs/final, outputs/phase4, run records). The test set was evaluated once, after the freeze; nothing here re-evaluates it."
+}

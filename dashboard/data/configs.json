@@ -1,0 +1,3731 @@
+{
+"p2_baseline": {
+"phase": 2,
+"category": "reference",
+"title": "Controlled baseline (baseline.py recipe, dev split)",
+"hypothesis": "Reference for every Phase 2 comparison: same model, loss, optimiser and 6 epochs as baseline.py.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_epochs30": {
+"phase": 2,
+"category": "training",
+"title": "30 epochs instead of 6",
+"hypothesis": "The baseline is undertrained: the per-seed best test epoch in Phase 1 was 5 or 6 of 6.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_earlystop": {
+"phase": 2,
+"category": "training",
+"title": "Early stopping: keep the best validation epoch of p2_epochs30",
+"hypothesis": "Selecting the epoch with the highest validation mean IoU guards against late overfitting.",
+"reference": "p2_epochs30",
+"trainable": false,
+"derived_from": "p2_epochs30",
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "best",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_cosine": {
+"phase": 2,
+"category": "training",
+"title": "Cosine learning-rate decay to 0 over the 6 epochs",
+"hypothesis": "Large constant steps leave the weights noisy at the end; decaying the step size averages the noise out.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_adamw": {
+"phase": 2,
+"category": "training",
+"title": "AdamW with decoupled weight decay 0.05 (30 epochs)",
+"hypothesis": "Weight decay regularises the 524k-weight dense layer when training is long enough to overfit.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adamw",
+"lr": 0.001,
+"weight_decay": 0.05,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_boxw1": {
+"phase": 2,
+"category": "loss",
+"title": "Box-loss weight 1 instead of 5",
+"hypothesis": "The weight 5 was chosen by hand; it sets how strongly the shared layers serve the box head.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 1.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_boxw2": {
+"phase": 2,
+"category": "loss",
+"title": "Box-loss weight 2 instead of 5",
+"hypothesis": "The weight 5 was chosen by hand; it sets how strongly the shared layers serve the box head.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 2.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_boxw10": {
+"phase": 2,
+"category": "loss",
+"title": "Box-loss weight 10 instead of 5",
+"hypothesis": "The weight 5 was chosen by hand; it sets how strongly the shared layers serve the box head.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 10.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_boxw20": {
+"phase": 2,
+"category": "loss",
+"title": "Box-loss weight 20 instead of 5",
+"hypothesis": "The weight 5 was chosen by hand; it sets how strongly the shared layers serve the box head.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 20.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_giou": {
+"phase": 2,
+"category": "loss",
+"title": "GIoU loss (weight 2) instead of smooth-L1",
+"hypothesis": "An IoU loss optimises the evaluation measure directly and is scale-invariant, so small objects count as much as large ones.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 0.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_diou": {
+"phase": 2,
+"category": "loss",
+"title": "DIoU loss (weight 2) instead of smooth-L1",
+"hypothesis": "DIoU adds a normalised centre-distance penalty; centre errors dominate the baseline IoU loss.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 0.0,
+"beta": 0.05,
+"iou_type": "diou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_sl1_giou": {
+"phase": 2,
+"category": "loss",
+"title": "Smooth-L1 (5) + GIoU (2), as in DETR",
+"hypothesis": "Smooth-L1 gives strong gradients for small coordinate errors and GIoU aligns training with IoU.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_bn": {
+"phase": 2,
+"category": "architecture",
+"title": "BatchNorm after every convolution",
+"hypothesis": "Normalised activations give a better-conditioned, faster optimisation in the same 6 epochs.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": true,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_coordconv": {
+"phase": 2,
+"category": "architecture",
+"title": "CoordConv: x and y coordinate channels added to the input",
+"hypothesis": "Explicit coordinates make absolute position directly available to the convolutions (Liu et al., 2018).",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": true,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_softargmax": {
+"phase": 2,
+"category": "architecture",
+"title": "Spatial soft-argmax centre head (16x16 heat map)",
+"hypothesis": "The centre becomes a weighted average of heat-map positions: translation-equivariant and sub-pixel.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_hflip": {
+"phase": 2,
+"category": "data",
+"title": "Horizontal flips (p = 0.5, x-centre -> 63/64 - x-centre)",
+"hypothesis": "Every mirrored image is a valid sample of the generator, which doubles the effective training data.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": true,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_hvflip": {
+"phase": 2,
+"category": "data",
+"title": "Horizontal and vertical flips (p = 0.5 each)",
+"hypothesis": "Tests the Phase 1 warning: vertical flips create upside-down triangles that never occur in the data.",
+"reference": "p2_baseline",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": true,
+"vflip": true,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p2_square": {
+"phase": 2,
+"category": "post-processing",
+"title": "Square boxes: w = h = mean(predicted w, h)",
+"hypothesis": "Every true box is square (Task 1), so averaging the two size estimates removes aspect-ratio errors.",
+"reference": "p2_baseline",
+"trainable": false,
+"derived_from": "p2_baseline",
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 6,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": true
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_cos": {
+"phase": 3,
+"category": "training",
+"title": "R + cosine learning-rate decay over the 30 epochs",
+"hypothesis": "At a constant learning rate, validation IoU fluctuates by about 0.02 from epoch to epoch (Phase 2); decaying the step removes this end-of-training noise.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_sa": {
+"phase": 3,
+"category": "architecture",
+"title": "R + soft-argmax centre head",
+"hypothesis": "Kept in Phase 2 (+0.046 at 6 epochs); tests whether the gain survives longer training.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_giou": {
+"phase": 3,
+"category": "loss",
+"title": "R + GIoU loss (weight 2) instead of smooth-L1",
+"hypothesis": "Kept in Phase 2 (+0.035 at 6 epochs); tests whether the gain survives longer training.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 0.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_sl1giou": {
+"phase": 3,
+"category": "loss",
+"title": "R + smooth-L1 (5) + GIoU (2)",
+"hypothesis": "Best IoU loss in Phase 2 but failed the accuracy guard before classification had converged; at 30 epochs accuracy converges.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_hflip": {
+"phase": 3,
+"category": "data",
+"title": "R + horizontal flips",
+"hypothesis": "At 30 epochs the validation box loss levels off while the training loss keeps falling; extra (mirrored) data targets this gap.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": true,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": []
+},
+"p3_cos_bn": {
+"phase": 3,
+"category": "architecture",
+"title": "R + cosine + BatchNorm (BatchNorm is the change; reference p3_cos)",
+"hypothesis": "BatchNorm failed through a train/eval mismatch while the weights changed fast at a constant learning rate; a decaying learning rate lets the running statistics settle.",
+"reference": "p3_cos",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": true,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": []
+},
+"p3_comb": {
+"phase": 3,
+"category": "combination",
+"title": "C = R + cosine + soft-argmax + smooth-L1 + GIoU",
+"hypothesis": "If the stage-A gains are roughly additive, C should exceed every single change.",
+"reference": "p2_epochs30",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_comb_giou": {
+"phase": 3,
+"category": "combination",
+"title": "C with GIoU only (smooth-L1 removed)",
+"hypothesis": "Alternative loss for the combination; GIoU alone was also kept in stage A.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 0.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": []
+},
+"p3_comb_hflip": {
+"phase": 3,
+"category": "combination",
+"title": "C + horizontal flips",
+"hypothesis": "Flips were inconclusive alone; tests whether extra mirrored data helps the stronger combined model.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": true,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": []
+},
+"p3_loo_cos": {
+"phase": 3,
+"category": "ablation",
+"title": "C without cosine decay (constant learning rate)",
+"hypothesis": "Leave-one-out: measures the contribution of cosine decay inside the combination.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "constant",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": []
+},
+"p3_loo_sa": {
+"phase": 3,
+"category": "ablation",
+"title": "C without soft-argmax (dense-layer centre)",
+"hypothesis": "Leave-one-out: measures the contribution of the soft-argmax head inside the combination.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": []
+},
+"p3_loo_giou": {
+"phase": 3,
+"category": "ablation",
+"title": "C without GIoU (smooth-L1 only)",
+"hypothesis": "Leave-one-out: measures the contribution of the GIoU term inside the combination.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": null,
+"iou_weight": 0.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2,
+3,
+4
+],
+"full_seeds": []
+},
+"p3_hp_ep60": {
+"phase": 3,
+"category": "tuning",
+"title": "C with 60 epochs instead of 30",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 60,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_hp_lr2e3": {
+"phase": 3,
+"category": "tuning",
+"title": "C with learning rate 0.002 instead of 0.001",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.002,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_lr5e4": {
+"phase": 3,
+"category": "tuning",
+"title": "C with learning rate 0.0005 instead of 0.001",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.0005,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_bs32": {
+"phase": 3,
+"category": "tuning",
+"title": "C with batch size 32 instead of 64",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 32,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_hp_bs128": {
+"phase": 3,
+"category": "tuning",
+"title": "C with batch size 128 instead of 64",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 128,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_giou1": {
+"phase": 3,
+"category": "tuning",
+"title": "C with GIoU weight 1 instead of 2",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 1.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_giou4": {
+"phase": 3,
+"category": "tuning",
+"title": "C with GIoU weight 4 instead of 2",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 4.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_l1w10": {
+"phase": 3,
+"category": "tuning",
+"title": "C with smooth-L1 weight 10 instead of 5",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 10.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_wide": {
+"phase": 3,
+"category": "tuning",
+"title": "C with channels 32-64-128 instead of 16-32-64",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+32,
+64,
+128
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1
+],
+"full_seeds": []
+},
+"p3_hp_deep": {
+"phase": 3,
+"category": "tuning",
+"title": "C with two 3x3 convolutions per block",
+"hypothesis": "Targeted search: one hyper-parameter of C changed; chosen on validation only.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 2,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p3_d": {
+"phase": 3,
+"category": "teacher",
+"title": "C + two convolutions per block + 60 epochs + batch size 32",
+"hypothesis": "The three finalists act on different things (depth = capacity; epochs and batch size = more optimisation steps), so part of their gains should add up.",
+"reference": "p3_comb",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 2,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 8,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 32,
+"epochs": 60,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s150": {
+"phase": 4,
+"category": "student",
+"title": "Student ~150k: 16-32-64 trunk, 4x4 average-pooled grid, dense 128",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 4,
+"hidden": 128,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s75": {
+"phase": 4,
+"category": "student",
+"title": "Student ~75k: 16-32-64 trunk, 4x4 pooled grid, dense 48",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 4,
+"hidden": 48,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s50": {
+"phase": 4,
+"category": "student",
+"title": "Student ~45k: 16-32-64 trunk, 2x2 pooled grid, dense 80",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 2,
+"hidden": 80,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s25": {
+"phase": 4,
+"category": "student",
+"title": "Student ~25k: 16-32-64 trunk, global average pooling, dense 32",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_d25": {
+"phase": 4,
+"category": "student",
+"title": "Student ~26k: deep narrow trunk 8-16-40 (two 3x3 convs per block), GAP, dense 32",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+8,
+16,
+40
+],
+"convs_per_block": 2,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_n7": {
+"phase": 4,
+"category": "student",
+"title": "Student ~7k: narrow trunk 8-16-32, GAP, dense 32",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+8,
+16,
+32
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_sep": {
+"phase": 4,
+"category": "student",
+"title": "Student ~6k: depthwise-separable blocks 2-3 (16-32-64), GAP, dense 32",
+"hypothesis": "Size ladder: how much of the teacher-level accuracy survives at this parameter budget when trained directly.",
+"reference": null,
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": true,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s25_regress": {
+"phase": 4,
+"category": "ablation",
+"title": "p4_s25 without soft-argmax (centre from the pooled dense features)",
+"hypothesis": "With global average pooling the dense head no longer knows where features are, so a regressed centre should fail.",
+"reference": "p4_s25",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": []
+},
+"p4_s25_regress_cc": {
+"phase": 4,
+"category": "ablation",
+"title": "p4_s25_regress + CoordConv input channels",
+"hypothesis": "Coordinate channels let the pooled features encode position again, partly restoring the regressed centre.",
+"reference": "p4_s25_regress",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": true,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "regress",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": []
+},
+"p4_s50_kd": {
+"phase": 4,
+"category": "distilled",
+"title": "p4_s50 distilled from the teacher (p3_d)",
+"hypothesis": "Soft labels carry class similarity and the teacher boxes are a smoother target than the labels, so a small student should get closer to the teacher than when trained on the ground truth alone.",
+"reference": "p4_s50",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 2,
+"hidden": 80,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": {
+"teacher": {
+"config": "p3_d",
+"split": "same",
+"seed": 0
+},
+"T": 4.0,
+"alpha_cls": 1.0,
+"alpha_box": 5.0,
+"beta": 0.05
+},
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s25_kd": {
+"phase": 4,
+"category": "distilled",
+"title": "p4_s25 distilled from the teacher (p3_d)",
+"hypothesis": "Soft labels carry class similarity and the teacher boxes are a smoother target than the labels, so a small student should get closer to the teacher than when trained on the ground truth alone.",
+"reference": "p4_s25",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": {
+"teacher": {
+"config": "p3_d",
+"split": "same",
+"seed": 0
+},
+"T": 4.0,
+"alpha_cls": 1.0,
+"alpha_box": 5.0,
+"beta": 0.05
+},
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_d25_kd": {
+"phase": 4,
+"category": "distilled",
+"title": "p4_d25 distilled from the teacher (p3_d)",
+"hypothesis": "Soft labels carry class similarity and the teacher boxes are a smoother target than the labels, so a small student should get closer to the teacher than when trained on the ground truth alone.",
+"reference": "p4_d25",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+8,
+16,
+40
+],
+"convs_per_block": 2,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": {
+"teacher": {
+"config": "p3_d",
+"split": "same",
+"seed": 0
+},
+"T": 4.0,
+"alpha_cls": 1.0,
+"alpha_box": 5.0,
+"beta": 0.05
+},
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_n7_kd": {
+"phase": 4,
+"category": "distilled",
+"title": "p4_n7 distilled from the teacher (p3_d)",
+"hypothesis": "Soft labels carry class similarity and the teacher boxes are a smoother target than the labels, so a small student should get closer to the teacher than when trained on the ground truth alone.",
+"reference": "p4_n7",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+8,
+16,
+32
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": {
+"teacher": {
+"config": "p3_d",
+"split": "same",
+"seed": 0
+},
+"T": 4.0,
+"alpha_cls": 1.0,
+"alpha_box": 5.0,
+"beta": 0.05
+},
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_sep_kd": {
+"phase": 4,
+"category": "distilled",
+"title": "p4_sep distilled from the teacher (p3_d)",
+"hypothesis": "Soft labels carry class similarity and the teacher boxes are a smoother target than the labels, so a small student should get closer to the teacher than when trained on the ground truth alone.",
+"reference": "p4_sep",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": true,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": {
+"teacher": {
+"config": "p3_d",
+"split": "same",
+"seed": 0
+},
+"T": 4.0,
+"alpha_cls": 1.0,
+"alpha_box": 5.0,
+"beta": 0.05
+},
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s25_cls5": {
+"phase": 4,
+"category": "student",
+"title": "p4_s25 with classification-loss weight 5 instead of 1",
+"hypothesis": "A larger cross-entropy weight should move the pooled students off the chance-level plateau.",
+"reference": "p4_s25",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 5.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_d25_cls5": {
+"phase": 4,
+"category": "student",
+"title": "p4_d25 with classification-loss weight 5 instead of 1",
+"hypothesis": "A larger cross-entropy weight should move the pooled students off the chance-level plateau.",
+"reference": "p4_d25",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+8,
+16,
+40
+],
+"convs_per_block": 2,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 5.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_n7_cls5": {
+"phase": 4,
+"category": "student",
+"title": "p4_n7 with classification-loss weight 5 instead of 1",
+"hypothesis": "A larger cross-entropy weight should move the pooled students off the chance-level plateau.",
+"reference": "p4_n7",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+8,
+16,
+32
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 5.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_sep_cls5": {
+"phase": 4,
+"category": "student",
+"title": "p4_sep with classification-loss weight 5 instead of 1",
+"hypothesis": "A larger cross-entropy weight should move the pooled students off the chance-level plateau.",
+"reference": "p4_sep",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": true,
+"pool_grid": 1,
+"hidden": 32,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 5.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 64,
+"epochs": 30,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+},
+"p4_s50_long": {
+"phase": 4,
+"category": "student",
+"title": "p4_s50 with 60 epochs and batch size 32",
+"hypothesis": "The stage C training changes (more optimisation steps) helped the teacher; the student may be under-trained in the same way.",
+"reference": "p4_s50",
+"trainable": true,
+"derived_from": null,
+"model": {
+"channels": [
+16,
+32,
+64
+],
+"convs_per_block": 1,
+"batchnorm": false,
+"coordconv": false,
+"separable": false,
+"pool_grid": 2,
+"hidden": 80,
+"centre": "softargmax",
+"square": false
+},
+"loss": {
+"cls_weight": 1.0,
+"l1_weight": 5.0,
+"beta": 0.05,
+"iou_type": "giou",
+"iou_weight": 2.0
+},
+"optim": {
+"name": "adam",
+"lr": 0.001,
+"weight_decay": 0.0,
+"batch_size": 32,
+"epochs": 60,
+"schedule": "cosine",
+"warmup_epochs": 0,
+"min_lr": 0.0
+},
+"augment": {
+"hflip": false,
+"vflip": false,
+"noise_sd": 0.0,
+"contrast": null
+},
+"select": "last",
+"distill": null,
+"postprocess": {
+"square": false
+},
+"dev_seeds": [
+0,
+1,
+2
+],
+"full_seeds": [
+0,
+1,
+2
+]
+}
+}

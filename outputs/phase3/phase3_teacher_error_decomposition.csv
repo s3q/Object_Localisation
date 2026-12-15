@@ -1,0 +1,4 @@
+seed,mean_IoU,mean_IoU_centre_error_only,mean_IoU_size_error_only,mae_x_px,mae_y_px,mae_w_px,mae_h_px,mean_signed_w_px,mean_signed_h_px,n_IoU_below_0.75,n_IoU_below_0.85,n_misclassified,train_mean_IoU
+0,0.95903,0.9726,0.97007,0.10508,0.1295,0.25655,0.25384,0.0042026,0.004799,0,0,0,0.96773
+1,0.95942,0.97258,0.97035,0.10619,0.12897,0.25188,0.25222,0.0088763,0.010422,0,3,0,0.96683
+2,0.9586,0.97253,0.96992,0.10582,0.12913,0.25392,0.25629,-0.005064,-0.013746,0,5,1,0.96727

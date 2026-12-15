@@ -1,0 +1,57 @@
+{
+ "models": [
+  {
+   "role": "teacher",
+   "config": "p3_d",
+   "seed": 0,
+   "split": "full (6000 training images)",
+   "pytorch": "teacher.pt",
+   "onnx_fp32": "teacher.onnx",
+   "onnx_int8": "teacher_int8.onnx",
+   "parameters": 596918,
+   "exporter": "torch.export (opset 18)",
+   "check_demo_images": {
+    "n": 64,
+    "seed": 2026,
+    "max_abs_box_diff_onnx_fp32": 3.5762786865234375e-07,
+    "max_abs_box_diff_int8_px": 0.6080360412597656,
+    "class_agreement_int8": 1.0
+   },
+   "bytes": {
+    "pytorch": 2394625,
+    "onnx_fp32": 2395674,
+    "onnx_int8": 623031
+   }
+  },
+  {
+   "role": "recommended",
+   "config": "p4_s50_long",
+   "seed": 0,
+   "split": "full (6000 training images)",
+   "pytorch": "recommended.pt",
+   "onnx_fp32": "recommended.onnx",
+   "onnx_int8": "recommended_int8.onnx",
+   "parameters": 44326,
+   "exporter": "torch.export (opset 18)",
+   "check_demo_images": {
+    "n": 64,
+    "seed": 2026,
+    "max_abs_box_diff_onnx_fp32": 2.384185791015625e-07,
+    "max_abs_box_diff_int8_px": 0.48443031311035156,
+    "class_agreement_int8": 1.0
+   },
+   "bytes": {
+    "pytorch": 182605,
+    "onnx_fp32": 184215,
+    "onnx_int8": 62979
+   }
+  }
+ ],
+ "deployed_file": "recommended.onnx",
+ "int8_rule": "INT8 is deployed only if its validation mean IoU is at most 0.005 below FP32 and its accuracy stays >= 0.99 (dev seeds 0-2): failed, so the INT8 file is optional",
+ "input": "float32 (N, 1, 64, 64), values as produced by shapes.make_shapes",
+ "outputs": {
+  "logits": "(N, 3) class scores: circle, square, triangle",
+  "box": "(N, 4) xc, yc, w, h in image units (multiply by 64 for pixels)"
+ }
+}

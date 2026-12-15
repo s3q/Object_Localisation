@@ -1,0 +1,65 @@
+grouping,level,config,n_images,mean_IoU,sd_over_seeds
+object size (px),10–14,p2_baseline,265,0.73327,0.015735
+object size (px),14–18,p2_baseline,210,0.80064,0.023043
+object size (px),18–22,p2_baseline,281,0.84032,0.017324
+object size (px),22–26,p2_baseline,244,0.85245,0.015015
+object size (px),10–14,p2_epochs30,265,0.82167,0.0093433
+object size (px),14–18,p2_epochs30,210,0.87231,0.01109
+object size (px),18–22,p2_epochs30,281,0.89514,0.010577
+object size (px),22–26,p2_epochs30,244,0.9026,0.011772
+object size (px),10–14,p2_giou,265,0.78999,0.022255
+object size (px),14–18,p2_giou,210,0.83199,0.027386
+object size (px),18–22,p2_giou,281,0.86335,0.017396
+object size (px),22–26,p2_giou,244,0.88113,0.010456
+object size (px),10–14,p2_softargmax,265,0.81086,0.0080758
+object size (px),14–18,p2_softargmax,210,0.86266,0.020186
+object size (px),18–22,p2_softargmax,281,0.87315,0.015615
+object size (px),22–26,p2_softargmax,244,0.87722,0.0146
+class,circle,p2_baseline,334,0.82271,0.01119
+class,square,p2_baseline,336,0.80108,0.028976
+class,triangle,p2_baseline,330,0.79586,0.024844
+class,circle,p2_epochs30,334,0.88097,0.007695
+class,square,p2_epochs30,336,0.86777,0.019802
+class,triangle,p2_epochs30,330,0.86934,0.017396
+class,circle,p2_giou,334,0.84522,0.023267
+class,square,p2_giou,336,0.84323,0.024995
+class,triangle,p2_giou,330,0.83646,0.011313
+class,circle,p2_softargmax,334,0.86677,0.011969
+class,square,p2_softargmax,336,0.86682,0.0040241
+class,triangle,p2_softargmax,330,0.83237,0.018702
+border margin (px),1–2,p2_baseline,91,0.78407,0.016715
+border margin (px),2–4,p2_baseline,160,0.80309,0.011242
+border margin (px),4–8,p2_baseline,274,0.80762,0.018856
+border margin (px),8–16,p2_baseline,367,0.81396,0.019173
+border margin (px),≥16,p2_baseline,108,0.80298,0.0173
+border margin (px),1–2,p2_epochs30,91,0.8626,0.013853
+border margin (px),2–4,p2_epochs30,160,0.87494,0.010786
+border margin (px),4–8,p2_epochs30,274,0.87643,0.014405
+border margin (px),8–16,p2_epochs30,367,0.87272,0.0088974
+border margin (px),≥16,p2_epochs30,108,0.86831,0.0072702
+border margin (px),1–2,p2_giou,91,0.81937,0.020789
+border margin (px),2–4,p2_giou,160,0.84311,0.019947
+border margin (px),4–8,p2_giou,274,0.84493,0.015582
+border margin (px),8–16,p2_giou,367,0.84536,0.021029
+border margin (px),≥16,p2_giou,108,0.83743,0.020896
+border margin (px),1–2,p2_softargmax,91,0.85329,0.012853
+border margin (px),2–4,p2_softargmax,160,0.86083,0.0085723
+border margin (px),4–8,p2_softargmax,274,0.85931,0.010603
+border margin (px),8–16,p2_softargmax,367,0.8522,0.0121
+border margin (px),≥16,p2_softargmax,108,0.8504,0.0095036
+contrast-to-noise (quartile),Q1 low,p2_baseline,250,0.79946,0.022961
+contrast-to-noise (quartile),Q2,p2_baseline,250,0.81887,0.016065
+contrast-to-noise (quartile),Q3,p2_baseline,250,0.81307,0.014644
+contrast-to-noise (quartile),Q4 high,p2_baseline,250,0.79493,0.017818
+contrast-to-noise (quartile),Q1 low,p2_epochs30,250,0.86989,0.011391
+contrast-to-noise (quartile),Q2,p2_epochs30,250,0.87766,0.010228
+contrast-to-noise (quartile),Q3,p2_epochs30,250,0.87518,0.010722
+contrast-to-noise (quartile),Q4 high,p2_epochs30,250,0.86806,0.0060069
+contrast-to-noise (quartile),Q1 low,p2_giou,250,0.83976,0.021097
+contrast-to-noise (quartile),Q2,p2_giou,250,0.85154,0.018141
+contrast-to-noise (quartile),Q3,p2_giou,250,0.84218,0.019999
+contrast-to-noise (quartile),Q4 high,p2_giou,250,0.83316,0.020758
+contrast-to-noise (quartile),Q1 low,p2_softargmax,250,0.84306,0.022241
+contrast-to-noise (quartile),Q2,p2_softargmax,250,0.86021,0.014465
+contrast-to-noise (quartile),Q3,p2_softargmax,250,0.86303,0.0062968
+contrast-to-noise (quartile),Q4 high,p2_softargmax,250,0.85543,0.0043993

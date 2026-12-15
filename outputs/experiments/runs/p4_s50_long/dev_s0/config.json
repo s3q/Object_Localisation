@@ -1,0 +1,55 @@
+{
+  "name": "p4_s50_long",
+  "phase": 4,
+  "category": "student",
+  "title": "p4_s50 with 60 epochs and batch size 32",
+  "hypothesis": "The stage C training changes (more optimisation steps) helped the teacher; the student may be under-trained in the same way.",
+  "reference": "p4_s50",
+  "trainable": true,
+  "derived_from": null,
+  "model": {
+    "channels": [
+      16,
+      32,
+      64
+    ],
+    "convs_per_block": 1,
+    "batchnorm": false,
+    "coordconv": false,
+    "separable": false,
+    "pool_grid": 2,
+    "hidden": 80,
+    "centre": "softargmax",
+    "square": false
+  },
+  "loss": {
+    "cls_weight": 1.0,
+    "l1_weight": 5.0,
+    "beta": 0.05,
+    "iou_type": "giou",
+    "iou_weight": 2.0
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 32,
+    "epochs": 60,
+    "schedule": "cosine",
+    "warmup_epochs": 0,
+    "min_lr": 0.0
+  },
+  "augment": {
+    "hflip": false,
+    "vflip": false,
+    "noise_sd": 0.0,
+    "contrast": null
+  },
+  "select": "last",
+  "patience": null,
+  "distill": null,
+  "full_epochs": null,
+  "postprocess": {
+    "square": false
+  }
+}
