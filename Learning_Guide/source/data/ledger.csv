@@ -1,0 +1,19 @@
+time_local,workspace,kind,split,gpu,cpu_cores,jobs_requested,jobs_completed,container_seconds,wall_seconds,usd_per_container_hour,estimated_cost_usd,configurations
+2026-12-15 16:59:53,first,smoke test,dev,none,4.0,1,1,10.6,33.4,0.2212,0.0049,p2_baseline
+2026-12-15 17:03:53,first,training,dev,none,4.0,48,48,1639.5,182.5,0.2212,0.1695,phase2
+2026-12-15 17:08:42,first,training,dev,none,4.0,12,12,526.6,151.6,0.2212,0.084,"p2_baseline,p2_epochs30,p2_boxw10,p2_boxw20,p2_giou,p2_hflip"
+2026-12-15 17:14:24,first,training,full,none,4.0,51,51,2189.8,193.9,0.2212,0.2033,phase2
+2026-12-15 17:18:57,first,training,dev,none,4.0,18,18,2150.8,259.3,0.2212,0.2009,phase3
+2026-12-15 17:30:00,first,training,dev,none,4.0,32,20,2116.0,,0.2212,0.1988,"p3_comb,p3_comb_giou,p3_comb_hflip,p3_loo_cos,p3_loo_sa,p3_loo_giou,p3_hflip"
+2026-12-15 20:19:57,second,smoke test,dev,T4,2.0,1,1,8.3,84.1,0.9332,0.0203,p2_baseline
+2026-12-15 20:21:14,second,smoke test,dev,T4,2.0,2,2,18.0,45.2,0.9332,0.0409,"p3_d,p4_s25"
+2026-12-15 20:21:18,second,smoke test,dev,none,4.0,2,2,39.4,49.1,0.3096,0.0154,"p3_d,p4_s25"
+2026-12-15 20:25:58,second,training,dev,T4,2.0,3,3,327.2,204.1,0.9332,0.1393,p3_d
+2026-12-15 20:26:01,second,training,full,T4,2.0,3,3,366.7,190.4,0.9332,0.1495,p3_d
+2026-12-15 20:26:24,second,training,dev,T4,2.0,27,27,574.8,199.3,0.9332,0.2942,"p4_s150,p4_s75,p4_s50,p4_s25,p4_d25,p4_s25_regress,p4_s25_regress_cc,p4_n7,p4_sep"
+2026-12-15 20:31:46,second,training,full,T4,2.0,14,14,493.9,131.9,0.9332,0.2732,"p3_cos,p3_giou,p3_hp_deep,p3_hp_ep60,p3_hp_bs32"
+2026-12-15 20:32:25,second,training,dev,T4,2.0,27,27,631.6,208.9,0.9332,0.3089,"p4_s50_kd,p4_s25_kd,p4_d25_kd,p4_n7_kd,p4_sep_kd,p4_s25_cls5,p4_d25_cls5,p4_n7_cls5,p4_sep_cls5"
+2026-12-15 20:35:58,second,training,dev,T4,2.0,3,3,210.3,118.3,0.9332,0.109,p4_s50_long
+2026-12-15 20:36:25,second,training,full,T4,2.0,3,3,236.9,113.4,0.9332,0.1158,p4_s50_long
+2026-12-15 20:38:21,second,training,full,T4,2.0,48,48,1296.9,220.1,0.9332,0.5176,"p4_s150,p4_s75,p4_s50,p4_s25,p4_d25,p4_n7,p4_sep,p4_s50_kd,p4_s25_kd,p4_d25_kd,p4_n7_kd,p4_sep_kd,p4_s25_cls5,p4_d25_cls5,p4_n7_cls5,p4_sep_cls5"
+2026-12-15 20:41:28,second,timing,full,T4,2.0,5,5,88.7,68.1,0.9332,0.1137,"p2_baseline,p2_epochs30,p2_softargmax,p2_giou,p3_comb"

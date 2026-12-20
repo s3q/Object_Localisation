@@ -1,0 +1,815 @@
+{
+ "figures": [
+  [
+   "1.1",
+   "Three related tasks. This project solves the second one: exactly one object per image, one class, one box. The right image was composed for this figure."
+  ],
+  [
+   "1.2",
+   "One neuron with three inputs. A large positive weight says “this input supports my feature”, a negative weight says “it speaks against it”. The bias shifts the threshold."
+  ],
+  [
+   "1.3",
+   "Gradient descent on a simple loss with its minimum at w = 3. Small steps are safe but slow, large steps jump over the minimum and can climb out of the valley."
+  ],
+  [
+   "1.4",
+   "Measured training and validation error of the 30-epoch baseline. Left: both fall, and after about 10 epochs validation stays higher. Right: the gap is small and stable, so over-fitting is mild here. The peak at epoch 10 comes from one seed."
+  ],
+  [
+   "1.5",
+   "Ten trainings of the unchanged baseline that differ only in the training seed. Band: mean ± SD. One lucky or unlucky seed changes the share of strict hits by up to 10 percentage points."
+  ],
+  [
+   "2.1",
+   "Training image 5, built step by step with the random numbers of the generator. The replay for this figure is bit-identical to the stored image."
+  ],
+  [
+   "2.2",
+   "The box of image 5 in both coordinate systems. The box edges are real numbers; the drawn object follows whole pixels."
+  ],
+  [
+   "2.3",
+   "Left: object sizes are uniform. Middle: for the same box the three classes cover different numbers of pixels. Right: correlations of the box values. Width and height have r = 1.00 because the generator writes the same number twice."
+  ],
+  [
+   "2.4",
+   "Rows 1 and 2: twelve training images, drawn at random with a fixed seed. Row 3: extremes of the training set, selected by image properties and not by model errors."
+  ],
+  [
+   "2.5",
+   "Left: IoU against the shift for three object sizes. Right: measured validation IoU by size, five seeds each."
+  ],
+  [
+   "3.1",
+   "The baseline. The picture gets smaller, the number of feature channels grows, then one large dense layer connects everything with everything."
+  ],
+  [
+   "3.2",
+   "A 3 × 3 kernel for vertical edges on a 6 × 6 patch (no padding), followed by ReLU and max-pooling. All numbers were computed, not invented. The red window gives the red result."
+  ],
+  [
+   "3.3",
+   "Receptive fields. Left: 3, 8, 18 and 22 pixels, drawn on the largest object. Right: growth from layer to layer. A pooling step doubles the effect of all later layers."
+  ],
+  [
+   "3.4",
+   "Parameters and arithmetic are in different places: the dense layer stores almost all weights, the convolutions do almost all multiplications."
+  ],
+  [
+   "3.5",
+   "Forward and backward pass with the measured values of the first training step (`outputs/model/model_inspection.json`). The shared body receives gradients from both losses; the weighted box loss is 6.7 times stronger."
+  ],
+  [
+   "3.6",
+   "Learned kernels and feature maps of the trained baseline (full-data run, seed 0) for a generated picture. Some maps react to edges, some to the bright area, some to the background, and some hardly at all."
+  ],
+  [
+   "4.1",
+   "The loop of `baseline.py`. One iteration uses 64 images and changes all parameters once."
+  ],
+  [
+   "4.2",
+   "Ten trainings of `baseline.py` (logs in `outputs/baseline/seed_runs/`). Classification is solved after two or three epochs. The boxes are still improving when training stops."
+  ],
+  [
+   "4.3",
+   "Confusion matrices on the test set, calculated from the predictions that were saved in the single official evaluation. Three trainings × 1,000 images = 3,000 decisions per matrix. Nothing was evaluated again."
+  ],
+  [
+   "4.4",
+   "Four predictions for an 18 px object. Green dashed: true box, blue: prediction, light blue: shared area."
+  ],
+  [
+   "4.5",
+   "Validation IoU of every image. At the threshold 0.5 the baseline looks almost perfect (98.6 %). At 0.75 it fails for almost a quarter of the images (77.0 %). The final model is far to the right."
+  ],
+  [
+   "4.6",
+   "A worked example (`inspect_model.py`). B and C overlap A with IoU 0.76 and 0.63, E overlaps D with 0.63. A and D remain."
+  ],
+  [
+   "4.7",
+   "Five numbers for “the baseline”. They agree within the noise of the seeds; they differ in computer, seeds, number of training images and evaluation images."
+  ],
+  [
+   "5.1",
+   "Failure analysis on the validation images. Left: small objects have lower IoU. Right: the four worst images are small triangles at the bottom edge; the predicted boxes (blue) are shifted."
+  ],
+  [
+   "5.2",
+   "The 17 changes of Phase 2. Points right of the dashed line improved validation mean IoU. A change is accepted only if its whole bar is on the right and accuracy did not suffer."
+  ],
+  [
+   "5.3",
+   "Learning curves of the 6-epoch configurations (validation mean IoU, mean of seeds 0–2)."
+  ],
+  [
+   "5.4",
+   "The same cosine in a short and in a long training. In the short one, the rate is already halved when the classifier has not converged."
+  ],
+  [
+   "5.5",
+   "Smooth-L1 and squared error. The gradient, not the loss value, moves the weights: for a 1-px error the gradient of smooth-L1 is ten times that of the squared error."
+  ],
+  [
+   "5.6",
+   "Both losses for two pairs of boxes, calculated with the project's code. For separated boxes, 1 − IoU is always 1, but GIoU and DIoU still grow with the distance."
+  ],
+  [
+   "5.7",
+   "Three mechanisms behind rejected changes. Left: BatchNorm gives unstable validation losses. Middle: CoordConv learns more slowly. Right: the stronger the box loss, the later the classifier converges."
+  ],
+  [
+   "5.8",
+   "A horizontal flip gives a picture that the generator could have produced. A vertical flip turns the triangle upside down, which never happens in the data."
+  ],
+  [
+   "6.1",
+   "The development in one picture (validation mean IoU). Each column starts from the model above it."
+  ],
+  [
+   "6.2",
+   "The rule in pictures. Dots: single trainings; thick lines: averages; right: the difference with ± 2 SE. If the bar contains zero, the result is not clear."
+  ],
+  [
+   "6.3",
+   "Left: the gain of each part alone and inside C. Right: the sum of the single gains against the measured gain of C. Bars: ± 2 SE."
+  ],
+  [
+   "6.4",
+   "Screening. Each line joins the two paired differences (same seed, variant minus C)."
+  ],
+  [
+   "6.5",
+   "Learning curves of R, C and D. The decaying rate removes the jumping of R. D is above C from the start and still improves slowly until epoch 50."
+  ],
+  [
+   "7.1",
+   "A complete soft-argmax on a 3 × 3 map."
+  ],
+  [
+   "7.2",
+   "The gradient for the 3 × 3 example and the effect of one step in the direction “more to the right”."
+  ],
+  [
+   "7.3",
+   "The two branches of the final model. The upper one finds the place, the lower one the class and the size."
+  ],
+  [
+   "7.4",
+   "The head on a generated picture (final model). Left: cells and their centres. Middle: learned scores, up to about +10 on the object and about −11 elsewhere. Right: the weights. Seven cells carry more than 2 % each; the largest has 32 %."
+  ],
+  [
+   "7.5",
+   "Six generated pictures, the final model's boxes and its weight maps."
+  ],
+  [
+   "7.6",
+   "A demonstration made for this guide: one circle is moved in steps of a quarter pixel. Argmax jumps by whole cells. Soft-argmax follows the motion."
+  ],
+  [
+   "7.7",
+   "The same small network with and without soft-argmax. Without it, the boxes (red) stay near the middle of the image."
+  ],
+  [
+   "8.1",
+   "The baseline and the final model side by side. The trunk is identical. Average pooling to 2 × 2 shrinks the input of the dense layer from 4,096 to 256 values, and the centre comes from the heat map branch."
+  ],
+  [
+   "8.2",
+   "One of the 64 feature channels of the final model for a generated triangle, pooled to four grid sizes. A coarser grid needs a much smaller dense layer, but it keeps less of the layout."
+  ],
+  [
+   "8.3",
+   "A standard and a depthwise-separable convolution from 32 to 64 channels."
+  ],
+  [
+   "8.4",
+   "Validation results of the ladder (small dots: seeds, large: mean). Localisation degrades gently with size. Classification breaks for every model with a 1 × 1 grid."
+  ],
+  [
+   "8.5",
+   "Training cross-entropy of three students. With a 2 × 2 grid all seeds leave the guessing level ln 3 after about 5 epochs. With a 1 × 1 grid, some seeds stay there for most or all of the training."
+  ],
+  [
+   "8.6",
+   "Confusion matrices on the validation images. The same 26k architecture: one seed guesses, one mixes circles and squares, one works. Triangles are recognised first."
+  ],
+  [
+   "8.7",
+   "Compression removed weights, not arithmetic."
+  ],
+  [
+   "8.8",
+   "Measured latency (ONNX Runtime, one thread, Ryzen 5 7600X) against parameters and against MACs."
+  ],
+  [
+   "9.1",
+   "The teacher's scores for one of its least certain training images (a circle), at four temperatures. The project used T = 4."
+  ],
+  [
+   "9.2",
+   "Distillation in this project. The teacher is frozen; only the student learns."
+  ],
+  [
+   "9.3",
+   "Each arrow starts at the directly trained student and ends at the same student with distillation (orange) or class weight 5 (violet). Both remedies move accuracy to the right and mean IoU to the left."
+  ],
+  [
+   "9.4",
+   "The size of every loss term during training (44k student, mean of three seeds). In the distilled student the soft-label term is the largest term from the first to the last epoch."
+  ],
+  [
+   "10.1",
+   "Four weights quantised with the symmetric scheme used for weights (zero point 0)."
+  ],
+  [
+   "10.2",
+   "The 18,432 weights of the third convolution in the shipped files: real values, INT8 codes and the rounding error, which is spread evenly between −½ and +½ step."
+  ],
+  [
+   "10.3",
+   "Left: loss of validation mean IoU through INT8 (three seeds each). Middle: file sizes. Right: latency on one CPU thread."
+  ],
+  [
+   "11.1",
+   "The flow of data through the project. Training images go two ways: split for development, or all together for the final models. The test images go only to the single evaluation at the end."
+  ],
+  [
+   "11.2",
+   "Images shown during one full-data training. Dark: the first pass over the 6,000 images; light: repeated passes."
+  ],
+  [
+   "11.3",
+   "The day of the experiments, from the file times and the run records. The test set was opened by the project code once, at 20:48."
+  ],
+  [
+   "12.1",
+   "Billed cost and own estimate per workspace."
+  ],
+  [
+   "13.1",
+   "Left: test mean IoU with the spread of three trainings. Right: the share of test boxes above a threshold. At 0.75 all new models are at 100 %; only strict thresholds above 0.9 separate them."
+  ],
+  [
+   "13.2",
+   "Exploratory robustness check (mean of three trainings). Green band: the range used in training. The third panel shows class accuracy, the others mean IoU."
+  ],
+  [
+   "14.1",
+   "The overview page. Every number comes from the recorded results; the picture on the right is a live prediction."
+  ],
+  [
+   "14.2",
+   "The path of an uploaded picture through the code."
+  ],
+  [
+   "14.3",
+   "The real preprocessing code on a drawn example: a dark square on uneven bright paper. The picture is padded, shrunk, inverted (the median is brighter than 0.5) and rescaled; then the final model predicts."
+  ],
+  [
+   "14.4",
+   "An uploaded photograph in the inference lab. The expander lists every preprocessing step and warns that a real picture is outside the training data."
+  ],
+  [
+   "14.5",
+   "The inference lab with a generated scene: class probabilities, IoU against the known true box, coordinates in pixels and the time measured on this computer."
+  ],
+  [
+   "14.6",
+   "The soft-argmax step by step in the CNN architecture page: heat map of the deployed model, column and row weights, and the comparison with a plain argmax."
+  ]
+ ],
+ "tables": [
+  [
+   "1.1",
+   "One training example (image 5 of the training set)"
+  ],
+  [
+   "1.2",
+   "Tensors of this project"
+  ],
+  [
+   "1.3",
+   "Updates in this project. The last batch of an epoch is smaller when the division leaves a remainder."
+  ],
+  [
+   "2.1",
+   "The training set in numbers (`outputs/dataset/`, written by `analysis.py`)"
+  ],
+  [
+   "3.1",
+   "Lines 15 to 22 explained"
+  ],
+  [
+   "3.2",
+   "One batch of 64 images on its way through the network. Verified by `inspect_model.py`."
+  ],
+  [
+   "3.3",
+   "Consequences of changes. “Tested” refers to an experiment of this project."
+  ],
+  [
+   "4.1",
+   "Lines 37 to 49 explained"
+  ],
+  [
+   "4.2",
+   "Which baseline is which?"
+  ],
+  [
+   "5.1",
+   "Phase 2 on the validation images (mean ± SD over seeds). References: `p2_baseline`, for early stopping and AdamW `p2_epochs30`."
+  ],
+  [
+   "5.2",
+   "A technique helps only if its problem exists"
+  ],
+  [
+   "6.1",
+   "The four stages of Phase 3"
+  ],
+  [
+   "6.2",
+   "Stage A, validation. The reference is R; for BatchNorm it is R with cosine decay."
+  ],
+  [
+   "6.3",
+   "The ten variants. Only the first three were judged; the others are screening results with two seeds."
+  ],
+  [
+   "6.4",
+   "From C to D (validation)"
+  ],
+  [
+   "6.5",
+   "Error analysis on validation images. “Centre only” combines the predicted centre with the true size, “size only” the reverse."
+  ],
+  [
+   "6.6",
+   "Test results (three trainings on all 6,000 images, evaluated once after the freeze)"
+  ],
+  [
+   "7.1",
+   "Soft-argmax in three situations (validation mean IoU)"
+  ],
+  [
+   "8.1",
+   "The students and their parameters. Every count was checked with `count_parameters`."
+  ],
+  [
+   "8.2",
+   "The ladder on the validation images (3 seeds each). No single reference: the decision was made by the selection rule."
+  ],
+  [
+   "8.3",
+   "The cost of the main models (`outputs/phase4/phase4_benchmark.csv`; 1 KiB = 1,024 bytes)"
+  ],
+  [
+   "9.1",
+   "Direct training, distillation and class weight 5 (validation, three seeds each)"
+  ],
+  [
+   "11.1",
+   "Every training record of the project"
+  ],
+  [
+   "11.2",
+   "What the numbers in the project documents mean"
+  ],
+  [
+   "11.3",
+   "Counted runs by phase. Training hours depend strongly on the hardware (cloud CPU, cloud GPU, or six runs sharing the local PC)."
+  ],
+  [
+   "11.4",
+   "The training history of the milestone models (development / full-data runs). Train time depends on the hardware and is comparable only within one row. All runs start from random weights. The complete list for all 60 configurations is in @app-history."
+  ],
+  [
+   "11.5",
+   "The seeds of the project"
+  ],
+  [
+   "11.6",
+   "Safeguards against leakage"
+  ],
+  [
+   "12.1",
+   "Modal concepts used by the project"
+  ],
+  [
+   "12.2",
+   "The functions of `modal_train.py`"
+  ],
+  [
+   "12.3",
+   "Counted runs by hardware (from `metrics.json`)"
+  ],
+  [
+   "12.4",
+   "Every cloud batch (from `outputs/modal/usage_ledger.jsonl`; account names removed). The estimate is the project's own, not the bill."
+  ],
+  [
+   "12.5",
+   "Reconciliation of the costs"
+  ],
+  [
+   "13.1",
+   "Test results (mean ± SD of three trainings; the last two rows are single files). Training: seed 0 on a cloud T4 GPU; latency: ONNX Runtime, one CPU thread."
+  ],
+  [
+   "13.2",
+   "Targets for the compact model and the measured result"
+  ],
+  [
+   "13.3",
+   "All ideas of Phases 2 to 4, by verdict (details in @app-attempts)"
+  ],
+  [
+   "13.4",
+   "Which model for which purpose?"
+  ],
+  [
+   "14.1",
+   "The nine pages"
+  ],
+  [
+   "15.1",
+   "Training times per run (measured on the hardware named; the CPU time of the final model is an estimate)"
+  ],
+  [
+   "15.2",
+   "What to check at the end"
+  ],
+  [
+   "15.3",
+   "Problems and their causes"
+  ],
+  [
+   "A.1",
+   "Attempts of Phases 1 and 2"
+  ],
+  [
+   "A.2",
+   "Attempts of Phase 3"
+  ],
+  [
+   "A.3",
+   "Attempts of Phase 4"
+  ],
+  [
+   "B.1",
+   "Recipes of Phase 2 (SL1 = smooth-L1 with β 0.05, SA = soft-argmax)"
+  ],
+  [
+   "B.2",
+   "Recipes of Phase 3"
+  ],
+  [
+   "B.3",
+   "Recipes of Phase 4"
+  ],
+  [
+   "C.1",
+   "Differences between documents and records"
+  ],
+  [
+   "D.1",
+   "The most important files of the project"
+  ],
+  [
+   "E.1",
+   "Terms used in this guide"
+  ]
+ ],
+ "excerpts": [
+  {
+   "file": "shapes.py",
+   "first": 5,
+   "last": 27
+  },
+  {
+   "file": "baseline.py",
+   "first": 15,
+   "last": 22
+  },
+  {
+   "file": "baseline.py",
+   "first": 24,
+   "last": 35
+  },
+  {
+   "file": "baseline.py",
+   "first": 44,
+   "last": 45
+  },
+  {
+   "file": "baseline.py",
+   "first": 37,
+   "last": 49
+  },
+  {
+   "file": "baseline.py",
+   "first": 51,
+   "last": 57
+  },
+  {
+   "file": "shapes.py",
+   "first": 29,
+   "last": 35
+  },
+  {
+   "file": "shapevision/data.py",
+   "first": 55,
+   "last": 69
+  },
+  {
+   "file": "shapevision/experiments.py",
+   "first": 66,
+   "last": 70
+  },
+  {
+   "file": "shapevision/train.py",
+   "first": 63,
+   "last": 72
+  },
+  {
+   "file": "shapevision/losses.py",
+   "first": 34,
+   "last": 60
+  },
+  {
+   "file": "shapevision/models.py",
+   "first": 39,
+   "last": 51
+  },
+  {
+   "file": "shapevision/report.py",
+   "first": 65,
+   "last": 82
+  },
+  {
+   "file": "shapevision/experiments.py",
+   "first": 147,
+   "last": 150
+  },
+  {
+   "file": "shapevision/experiments.py",
+   "first": 191,
+   "last": 194
+  },
+  {
+   "file": "shapevision/models.py",
+   "first": 82,
+   "last": 87
+  },
+  {
+   "file": "shapevision/models.py",
+   "first": 107,
+   "last": 110
+  },
+  {
+   "file": "shapevision/models.py",
+   "first": 70,
+   "last": 77
+  },
+  {
+   "file": "shapevision/models.py",
+   "first": 39,
+   "last": 46
+  },
+  {
+   "file": "phase4_report.py",
+   "first": 73,
+   "last": 99
+  },
+  {
+   "file": "shapevision/losses.py",
+   "first": 81,
+   "last": 89
+  },
+  {
+   "file": "shapevision/train.py",
+   "first": 143,
+   "last": 147
+  },
+  {
+   "file": "shapevision/train.py",
+   "first": 182,
+   "last": 190
+  },
+  {
+   "file": "shapevision/experiments.py",
+   "first": 233,
+   "last": 240
+  },
+  {
+   "file": "shapevision/deploy.py",
+   "first": 35,
+   "last": 52
+  },
+  {
+   "file": "shapevision/deploy.py",
+   "first": 55,
+   "last": 74
+  },
+  {
+   "file": "shapevision/deploy.py",
+   "first": 102,
+   "last": 116
+  },
+  {
+   "file": "shapevision_ai/engine.py",
+   "first": 198,
+   "last": 226
+  },
+  {
+   "file": "shapevision/data.py",
+   "first": 84,
+   "last": 92
+  },
+  {
+   "file": "final_evaluation.py",
+   "first": 124,
+   "last": 136
+  },
+  {
+   "file": "modal_train.py",
+   "first": 60,
+   "last": 66
+  },
+  {
+   "file": "modal_train.py",
+   "first": 69,
+   "last": 97
+  },
+  {
+   "file": "modal_train.py",
+   "first": 263,
+   "last": 289
+  },
+  {
+   "file": "modal_train.py",
+   "first": 290,
+   "last": 311
+  },
+  {
+   "file": "dashboard/app.py",
+   "first": 21,
+   "last": 32
+  },
+  {
+   "file": "shapevision_ai/engine.py",
+   "first": 270,
+   "last": 290
+  },
+  {
+   "file": "dashboard/common.py",
+   "first": 95,
+   "last": 126
+  },
+  {
+   "file": "shapevision_ai/preprocess.py",
+   "first": 121,
+   "last": 156
+  },
+  {
+   "file": "dashboard/common.py",
+   "first": 148,
+   "last": 175
+  },
+  {
+   "file": "shapevision_ai/synthetic.py",
+   "first": 77,
+   "last": 101
+  },
+  {
+   "file": "Learning_Guide/source/reproduce/my_shapevision.py",
+   "first": 118,
+   "last": 124
+  },
+  {
+   "file": "Learning_Guide/source/reproduce/my_shapevision.py",
+   "first": 23,
+   "last": 33
+  },
+  {
+   "file": "Learning_Guide/source/reproduce/my_shapevision.py",
+   "first": 37,
+   "last": 66
+  },
+  {
+   "file": "Learning_Guide/source/reproduce/my_shapevision.py",
+   "first": 70,
+   "last": 115
+  },
+  {
+   "file": "shapevision/losses.py",
+   "first": 81,
+   "last": 89
+  }
+ ],
+ "figures_used": [
+  "Learning_Guide/figures/ch1_tasks.png",
+  "Learning_Guide/figures/ch1_neuron.png",
+  "Learning_Guide/figures/ch1_descent.png",
+  "Learning_Guide/figures/ch1_fitting.png",
+  "Learning_Guide/figures/ch1_seeds.png",
+  "Learning_Guide/figures/ch2_construct.png",
+  "Learning_Guide/figures/ch2_coords.png",
+  "Learning_Guide/figures/ch2_stats.png",
+  "Learning_Guide/figures/ch2_samples.png",
+  "Learning_Guide/figures/ch2_hard.png",
+  "Learning_Guide/figures/ch3_arch.png",
+  "Learning_Guide/figures/ch3_conv.png",
+  "Learning_Guide/figures/ch3_receptive.png",
+  "Learning_Guide/figures/ch3_shares.png",
+  "Learning_Guide/figures/ch3_graph.png",
+  "Learning_Guide/figures/ch3_maps.png",
+  "Learning_Guide/figures/ch4_loop.png",
+  "Learning_Guide/figures/ch4_phase1.png",
+  "Learning_Guide/figures/ch4_confusion.png",
+  "Learning_Guide/figures/ch4_iou.png",
+  "Learning_Guide/figures/ch4_distribution.png",
+  "Learning_Guide/figures/ch4_nms.png",
+  "Learning_Guide/figures/ch4_baselines.png",
+  "Learning_Guide/figures/ch5_failure.png",
+  "Learning_Guide/figures/ch5_effects.png",
+  "Learning_Guide/figures/ch5_curves.png",
+  "Learning_Guide/figures/ch5_schedule.png",
+  "Learning_Guide/figures/ch5_smoothl1.png",
+  "Learning_Guide/figures/ch5_giou.png",
+  "Learning_Guide/figures/ch5_broken.png",
+  "Learning_Guide/figures/ch5_flips.png",
+  "Learning_Guide/figures/ch6_tree.png",
+  "Learning_Guide/figures/ch6_rule.png",
+  "Learning_Guide/figures/ch6_additivity.png",
+  "Learning_Guide/figures/ch6_screen.png",
+  "Learning_Guide/figures/ch6_curves.png",
+  "Learning_Guide/figures/ch7_softmax3.png",
+  "Learning_Guide/figures/ch7_gradient.png",
+  "Learning_Guide/figures/ch7_head.png",
+  "Learning_Guide/figures/ch7_grid.png",
+  "Learning_Guide/figures/ch7_examples.png",
+  "Learning_Guide/figures/ch7_subpixel.png",
+  "Learning_Guide/figures/ch7_ablation.png",
+  "Learning_Guide/figures/ch8_archs.png",
+  "Learning_Guide/figures/ch8_pool.png",
+  "Learning_Guide/figures/ch8_separable.png",
+  "Learning_Guide/figures/ch8_ladder.png",
+  "Learning_Guide/figures/ch8_plateau.png",
+  "Learning_Guide/figures/ch8_confusion.png",
+  "Learning_Guide/figures/ch8_shares.png",
+  "Learning_Guide/figures/ch8_speed.png",
+  "Learning_Guide/figures/ch9_temperature.png",
+  "Learning_Guide/figures/ch9_scheme.png",
+  "Learning_Guide/figures/ch9_results.png",
+  "Learning_Guide/figures/ch9_terms.png",
+  "Learning_Guide/figures/ch10_line.png",
+  "Learning_Guide/figures/ch10_weights.png",
+  "Learning_Guide/figures/ch10_result.png",
+  "Learning_Guide/figures/ch11_flow.png",
+  "Learning_Guide/figures/ch11_exposure.png",
+  "Learning_Guide/figures/ch11_timeline.png",
+  "Learning_Guide/figures/ch12_cost.png",
+  "Learning_Guide/figures/ch13_final.png",
+  "Learning_Guide/figures/ch13_robust.png",
+  "docs/screenshots/01_overview.png",
+  "Learning_Guide/figures/ch14_path.png",
+  "Learning_Guide/figures/ch14_preprocess.png",
+  "docs/screenshots/04_upload_a_picture.png",
+  "docs/screenshots/02_inference_lab.png",
+  "docs/screenshots/15_soft_argmax.png"
+ ],
+ "questions": 70,
+ "references": [
+  "goodfellow2016",
+  "paszke2019",
+  "rumelhart1986",
+  "torchrandom",
+  "harris2020",
+  "he2015",
+  "lecun1998",
+  "girshick2015",
+  "kingma2015",
+  "everingham2010",
+  "lin2014",
+  "loshchilov2017",
+  "loshchilov2019",
+  "rezatofighi2019",
+  "zheng2020",
+  "carion2020",
+  "ioffe2015",
+  "liu2018",
+  "levine2016",
+  "masters2018",
+  "nibali2018",
+  "lin2013",
+  "howard2017",
+  "hinton2015",
+  "jacob2018",
+  "ortquant",
+  "modaldocs"
+ ]
+}

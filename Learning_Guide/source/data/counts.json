@@ -1,0 +1,31 @@
+{
+ "attempts": 61,
+ "configurations": 60,
+ "trained_dev_configurations": 58,
+ "development_runs": 193,
+ "full_data_runs": 129,
+ "counted_runs": 322,
+ "timing_runs": 5,
+ "runs_with_timing": 327,
+ "superseded_runs": 3,
+ "smoke_records": 11,
+ "phase1_runs": 13,
+ "all_records": 354,
+ "full_data_trained_configurations": 43,
+ "tested_configurations": 44,
+ "tested_models": 132,
+ "by_hardware": {
+  "('dev', 'Modal CPU container, 4 cores / 8 threads')": 98,
+  "('dev', 'Modal T4 GPU + 2 CPU cores')": 60,
+  "('dev', 'local PC (Ryzen 5 7600X), 2 threads')": 35,
+  "('full', 'Modal CPU container, 4 cores / 8 threads')": 51,
+  "('full', 'Modal T4 GPU + 2 CPU cores')": 68,
+  "('full', 'local PC (Ryzen 5 7600X), 2 threads')": 10
+ },
+ "modal_jobs_requested": 300,
+ "modal_jobs_completed": 288,
+ "modal_jobs_in_reservations": 188,
+ "total_updates_counted_runs": 749052,
+ "image_presentations_counted_runs": 42816000,
+ "training_hours_counted_runs": 9.702
+}
