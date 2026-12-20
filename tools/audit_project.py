@@ -797,6 +797,79 @@ def check_val_vs_test(per_run):
            'more training images than the development runs', rows=rows)
 
 
+# ------------------------------------------------------------------------------------------------
+# K. Classification metrics (added after the freeze, calculated from the saved predictions)
+# ------------------------------------------------------------------------------------------------
+def check_classification(frozen, z):
+    """Every value of outputs/classification/ once more: from the original prediction files, with scikit-learn only."""
+    from sklearn import metrics as sk
+    folder = os.path.join(ROOT, 'outputs', 'classification')
+    table = pd.read_csv(os.path.join(folder, 'runs.csv')).set_index(['split', 'config', 'run'])
+    per = pd.read_csv(os.path.join(folder, 'per_class.csv')).set_index(['split', 'config', 'run', 'class'])
+    items = [('test', c, f'seed {s}', z['y'], z[f'{c}|{s}|logits']) for c, e in frozen['configurations'].items() for s in e['seeds']]
+    items += [('test', k[len('deployed:'):-len('|logits')], 'file', z['y'], z[k]) for k in z.files if k.startswith('deployed:') and k.endswith('.onnx|logits')]
+    y = data.training_pool()[1]
+    for c in experiments.REGISTRY:
+        for s in runs.finished_seeds(c, 'dev'):
+            idx, logits, _ = runs.load_predictions(c, 'dev', s)
+            items.append(('validation', c, f'seed {s}', y[idx], logits))
+    names, worst, problems = ['circle', 'square', 'triangle'], 0.0, []
+    for split, c, r, t, logits in items:
+        p, row = logits.argmax(1), table.loc[(split, c, r)]
+        M = sk.confusion_matrix(t, p, labels=[0, 1, 2])
+        if [int(row[f'{a}>{b}']) for a in names for b in names] != M.ravel().tolist():
+            problems.append(f'{split} {c} {r}: confusion matrix')
+        gaps = [abs(row['accuracy'] - sk.accuracy_score(t, p))]
+        for a in ('macro', 'weighted'):
+            v = sk.precision_recall_fscore_support(t, p, average=a, zero_division=0)
+            gaps += [abs(row[f'{a}_{k}'] - x) for k, x in zip(('precision', 'recall', 'f1'), v)]
+        v = np.array(sk.precision_recall_fscore_support(t, p, average=None, labels=[0, 1, 2], zero_division=0)).T
+        gaps.append(float(np.abs(per.loc[[(split, c, r, k) for k in names], ['precision', 'recall', 'f1', 'support']].to_numpy() - v).max()))
+        worst = max(worst, *map(float, gaps))
+    if len(items) != len(table) or worst > 1e-7:                         # the CSV files keep eight digits
+        problems.append(f'{len(items)} runs in the files, {len(table)} in the table; largest difference {worst:.1e}')
+    record('K1', 'Classification metrics re-derived from the prediction files with scikit-learn', 'FAIL' if problems else 'PASS',
+           f"{len(items)} runs ({sum(i[0] == 'test' for i in items)} test, {sum(i[0] == 'validation' for i in items)} validation): confusion matrices identical; "
+           f'accuracy, precision, recall, F1, support and averages differ by at most {worst:.0e} (rounding in the CSV files)', problems=problems)
+
+
+def check_classification_text():
+    """The tables of docs/CLASSIFICATION_METRICS.md and Table 6 of the report (if the Word file is there) against the data."""
+    import html
+    import zipfile
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import classification_metrics as t
+    folder = os.path.join(ROOT, 'outputs', 'classification')
+    s, per = pd.read_csv(os.path.join(folder, 'summary.csv')), pd.read_csv(os.path.join(folder, 'per_class.csv'))
+    show, problems = [*t.MAIN, *t.FAILED], []
+    with open(os.path.join(ROOT, 'docs', 'CLASSIFICATION_METRICS.md'), encoding='utf-8') as f:
+        doc = f.read()
+    for split in ('test', 'validation'):
+        for lines in (t.averages(s, split, show), t.classes(s, per, split, show)):
+            problems += [f'document, {split}: {line}' for line in lines if line not in doc]
+    report_file, note = os.path.join(ROOT, 'submission', 'ShapeVision_Report.docx'), 'report not in this copy of the project'
+    if os.path.isfile(report_file):
+        with zipfile.ZipFile(report_file) as f:
+            xml = f.read('word/document.xml').decode('utf-8')
+
+        def cells(row):
+            return [html.unescape(''.join(re.findall(r'<w:t(?: [^>]*)?>(.*?)</w:t>', c, flags=re.S))).strip() for c in re.findall(r'<w:tc>.*?</w:tc>', row, flags=re.S)]
+        tables = [[cells(r) for r in re.findall(r'<w:tr[ >].*?</w:tr>', x, flags=re.S)] for x in re.findall(r'<w:tbl>.*?</w:tbl>', xml, flags=re.S)]
+        found = [x for x in tables if x[0][:2] == ['Model', 'Valid. F1']]
+        q, f1 = s.set_index(['split', 'config']), per.groupby(['split', 'config', 'class']).f1.mean()
+        want = []
+        for c in ('p2_baseline', 'p3_comb', 'p3_d', 'p4_s50_long', 'p4_s25', 'p4_d25'):
+            r = q.loc[('test', c)]
+            values = [q.loc[('validation', c)].macro_f1_mean, r.macro_precision_mean, r.macro_recall_mean, r.macro_f1_mean, r.weighted_f1_mean,
+                      *(f1['test', c, k] for k in ('circle', 'square', 'triangle'))]
+            want.append([f'{v:.4f}' for v in values] + [f'{int(r.wrong):,} / {int(r.images):,}'])
+        if len(found) != 1 or [x[1:] for x in found[0][1:]] != want:
+            problems.append('report: Table 6 is missing or differs from the data')
+        note = 'all 54 numbers of Table 6 in the report are right'
+    record('K2', 'Classification tables in the document and in the report equal the data', 'FAIL' if problems else 'PASS',
+           f'docs/CLASSIFICATION_METRICS.md: 4 tables (averages and classes, test and validation) with {len(show)} models each; {note}' if not problems else '; '.join(problems[:3]), problems=problems)
+
+
 OUT_FINAL = os.path.join(ROOT, 'outputs', 'final')
 
 
@@ -840,6 +913,8 @@ def main():
     check_docs(ratios, seedinfo)
     check_privacy()
     check_val_vs_test(per_run)
+    check_classification(frozen, z)
+    check_classification_text()
     write_report()
     n = {s: sum(r['status'] == s for r in RESULTS) for s in ('PASS', 'WARN', 'FAIL', 'INFO')}
     print(f'\n{n} in {time.time() - t0:.0f} s -> {rel(OUT)}/audit_report.md')

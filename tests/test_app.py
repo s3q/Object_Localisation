@@ -34,7 +34,7 @@ from shapevision_ai import synthetic                                    # noqa: 
 
 APP = os.path.join(ROOT, 'dashboard', 'app.py')
 DATA = os.path.join(ROOT, 'dashboard', 'data')
-PAGES = ['overview', 'inference_lab', 'dataset_explorer', 'experiment_explorer', 'model_comparison', 'architecture',
+PAGES = ['overview', 'inference_lab', 'dataset_explorer', 'experiment_explorer', 'model_comparison', 'classification', 'architecture',
          'robustness_lab', 'research']
 
 
@@ -276,6 +276,109 @@ class TestModelComparison(Base):
         self.assertIn('0.0051', self.text(at))                           # the INT8 drop
 
 
+class TestClassification(Base):
+    """The page of confusion matrices and F1: what it shows is the saved data, and validation and test stay apart."""
+
+    @classmethod
+    def setUpClass(cls):
+        src = os.path.join(ROOT, 'outputs', 'classification')
+        cls.runs, cls.summary = pd.read_csv(os.path.join(src, 'runs.csv')), pd.read_csv(os.path.join(src, 'summary.csv'))
+        cls.per = pd.read_csv(os.path.join(src, 'per_class.csv'))
+
+    def cards(self, at):
+        """(accuracy, macro F1, wrong) of each model card, and its report table."""
+        m = [x.value for x in at.metric]
+        return [tuple(m[i:i + 3]) for i in range(0, len(m), 3)], [t.value for t in at.table if 'Support' in t.value.columns]
+
+    def expect(self, config, split, run=None):
+        r = self.runs[(self.runs.config == config) & (self.runs.split == split)]
+        p = self.per[(self.per.config == config) & (self.per.split == split)]
+        if run:
+            r, p = r[r.run == run], p[p.run == run]
+        q = p.groupby('class')[['precision', 'recall', 'f1', 'support']].mean().loc[['circle', 'square', 'triangle']]
+        return (f'{r.accuracy.mean():.4f}', f'{r.macro_f1.mean():.4f}', f'{r.wrong.sum():,}'), q
+
+    def check(self, at, side, config, split, run=None):
+        card, table = (x[side] for x in self.cards(at))
+        numbers, q = self.expect(config, split, run)
+        self.assertEqual(card, numbers, (config, split, run))
+        np.testing.assert_allclose(table.iloc[:3].to_numpy(float), q.to_numpy(float), atol=1e-7)
+        np.testing.assert_allclose(table.loc['macro average', ['Precision', 'Recall', 'F1']].to_numpy(float), q[['precision', 'recall', 'f1']].mean(), atol=1e-7)
+
+    def test_first_view(self):
+        at = self.open('classification')
+        self.check(at, 0, 'p4_s50_long', 'test')
+        self.check(at, 1, 'p4_s25', 'test')
+        text = self.text(at)
+        self.assertIn('Test set, mean of 3 retrains', text)
+        self.assertNotIn('used for decisions', text)
+        self.assertIn('no decision used it', text)
+        self.assertIn('**Mistakes:** circle called square (1).', text)
+        self.assertIn('rejected for class accuracy and box precision', text)
+        compared = next(d.value for d in at.dataframe if 'Weighted F1' in d.value.columns)
+        self.assertEqual(compared.Model.tolist()[:4], ['Recommended (44k)', 'Teacher D (597k)', 'C (548k)', 'Baseline (549k)'])
+        self.assertEqual(compared.Wrong.tolist()[:4], ['1 of 3,000', '0 of 3,000', '3 of 3,000', '2 of 3,000'])
+        self.assertEqual(len(compared), 8)
+
+    def test_every_model_on_both_kinds_of_evidence(self):
+        at = self.open('classification')
+        seen = {}
+        for split in ('test', 'validation'):
+            at.segmented_control(key='cls_split').set_value(split).run()
+            self.clean(at)
+            self.assertIn('Test set, mean of 3 retrains' if split == 'test' else 'used for decisions', self.text(at))
+            configs = self.summary[(self.summary.split == split) & ~self.summary.group.isin(['experiment'])].config
+            seen[split] = [c for c in configs if c not in ('models/recommended.onnx', 'models/teacher.onnx', 'models/teacher_int8.onnx')]
+            self.assertEqual(len(at.selectbox(key='cls_a').options), len(seen[split]))
+            for i in range(0, len(seen[split]), 2):                       # two models per run of the page
+                a, b = seen[split][i], seen[split][min(i + 1, len(seen[split]) - 1)]
+                at.selectbox(key='cls_a').select(a)
+                at.selectbox(key='cls_b').select(b).run()
+                self.clean(at)
+                self.check(at, 0, a, split)
+                self.check(at, 1, b, split)
+        self.assertEqual(set(seen['test']) - set(seen['validation']), {'models/recommended_int8.onnx'})
+        self.assertEqual(set(seen['validation']) - set(seen['test']), {'p4_s25_regress', 'p4_s25_regress_cc'})
+
+    def test_single_runs_and_cell_contents(self):
+        at = self.open('classification')
+        for run in ('seed 1', 'seed 2', 'seed 0'):
+            at.selectbox(key='cls_run_b').select(run).run()
+            self.clean(at)
+            self.check(at, 1, 'p4_s25', 'test', run)
+        for by in ('predicted', 'counts', 'true'):
+            at.segmented_control(key='cls_by').set_value(by).run()
+            self.clean(at)
+        at.selectbox(key='cls_b').select('(none)').run()
+        self.assertEqual(len(self.cards(at)[0]), 1)
+        self.assertTrue(any('weighted avg' in c.value for c in at.code))       # scikit-learn's own text
+
+    def test_a_model_without_validation_predictions(self):
+        """The INT8 file has no saved validation predictions: the page must not show test numbers under "validation"."""
+        at = self.open('classification')
+        at.selectbox(key='cls_a').select('models/recommended_int8.onnx').run()
+        self.check(at, 0, 'models/recommended_int8.onnx', 'test')
+        at.segmented_control(key='cls_split').set_value('validation').run()
+        self.clean(at)
+        self.assertFalse(any('INT8' in o for o in at.selectbox(key='cls_a').options))
+        self.check(at, 0, at.selectbox(key='cls_a').value, 'validation')
+        self.assertIn('validation matrices of the INT8 file', self.text(at))
+
+    def test_comparison_controls(self):
+        at = self.open('classification')
+        for metric, average in itertools.product(['precision', 'recall', 'f1'], ['weighted', 'macro']):
+            at.segmented_control(key='cls_metric').set_value(metric)
+            at.segmented_control(key='cls_avg').set_value(average).run()
+            self.clean(at)
+        at.toggle(key='cls_more').set_value(True).run()
+        self.assertEqual(len(at.multiselect(key='cls_models').options), 45)     # 44 tested configurations and the INT8 file
+        at.multiselect(key='cls_models').set_value(['p2_bn', 'p2_giou', 'p3_hp_deep']).run()
+        self.clean(at)
+        at.multiselect(key='cls_models').set_value([]).run()
+        self.clean(at)
+        self.assertIn('Choose at least one model', self.text(at))
+
+
 class TestArchitecture(Base):
     def test_models_blocks_and_scenes(self):
         at = self.open('architecture')
@@ -457,7 +560,8 @@ class TestDeployment(Base):
                     self.assertNotIn(home.lower(), raw.lower(), f)
                     self.assertNotIn(home.replace('\\', '/').lower(), raw.lower(), f)
         for src, dst in [('results_template.csv', 'results_template.csv'), ('outputs/final/final_comparison.csv', 'final/final_comparison.csv'),
-                         ('outputs/final/test_summary.csv', 'final/test_summary.csv'), ('docs/references.json', 'references.json')]:
+                         ('outputs/final/test_summary.csv', 'final/test_summary.csv'), ('docs/references.json', 'references.json'),
+                         *((f'outputs/classification/{n}', f'classification/{n}') for n in ('runs.csv', 'per_class.csv', 'summary.csv', 'reports.json'))]:
             same = filecmp.cmp(os.path.join(ROOT, *src.split('/')), os.path.join(DATA, *dst.split('/')), shallow=False)
             self.assertTrue(same, f'{dst} is out of date: run tools/build_app_data.py')
 

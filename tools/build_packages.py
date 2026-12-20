@@ -82,7 +82,7 @@ SUBMISSION_README = """# ShapeVision: submission for ECCE4216, Case Study 6 (Obj
 | 4. Presentation, 8 minutes | `submission/ShapeVision_Slides.pptx` and `.pdf`; script and demo plan: `submission/Presentation_Script.md` |
 
 **Extras:** an offline dashboard (`launch_dashboard.bat`), the trained models (`models/`), one document per phase (`docs/`), and the
-recorded results (`outputs/`).
+recorded results (`outputs/`). Confusion matrices, precision, recall and F1 of every model: `docs/CLASSIFICATION_METRICS.md`.
 
 ## Reproduce
 

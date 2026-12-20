@@ -1,0 +1,86 @@
+Accuracy :: share of images whose class is predicted correctly
+Activation function :: the bend after a weighted sum; here ReLU = max(0, z)
+Adam :: optimiser that scales each parameter's step by running averages of its gradient and squared gradient
+AdamW :: Adam with weight decay applied directly to the weights; tested in Phase 2 and rejected
+Adaptive average pooling :: averages a map down to a chosen grid size (8 × 8 → 2 × 2 in the final model)
+Argmax :: the position of the largest value; not differentiable
+Augmentation :: changing training images on the fly (here: flips) to show more variety
+Backpropagation :: computing all gradients of the loss by the chain rule, from the output backwards
+Batch :: the images used for one update (64 or 32 here)
+BatchNorm :: normalisation of each channel with the statistics of the batch; tested twice, rejected
+Bias (parameter) :: the constant added in a neuron after the weighted sum
+Bias (error) :: the part of the error that remains because a model is too simple or too little trained
+C :: the combination R + cosine decay + soft-argmax + smooth-L1 and GIoU (p3_comb)
+Calibration :: running a model on example inputs to measure activation ranges for quantisation
+Checkpoint :: a saved state of a training run (weights, optimiser, random numbers)
+Confusion matrix :: table of true against predicted classes; correct answers on the diagonal
+Convolution :: a small kernel of shared weights slid over an image
+CoordConv :: extra input channels that contain the x and y position; tested, rejected
+Cosine decay :: a learning rate that falls from its start value to zero along half a cosine
+Cross-entropy :: −ln of the probability given to the true class
+D (teacher) :: C + two convolutions per block + 60 epochs + batch 32 (p3_d); the most precise model
+Data fingerprint :: SHA-256 of the generated training arrays; proves that two machines used identical data
+Decision rule :: keep a change if Δ > 2 SE and accuracy falls by at most 0.5 points; fixed before the experiments
+Dense (fully connected) layer :: every output is a weighted sum of all inputs
+Depthwise-separable convolution :: a per-channel 3 × 3 filter followed by a 1 × 1 convolution
+Development run :: training on 5,000 images and evaluating on the 1,000 validation images
+DIoU :: IoU loss with a centre-distance penalty; tested, rejected (accuracy guard)
+Distillation :: training a student also on the softened outputs of a teacher
+Epoch :: one pass over all training images
+F1 :: harmonic mean of precision and recall
+Feature :: a number that says how strongly a pattern is present
+Feature map :: the output of one convolution filter over the whole image
+FP32 :: 32-bit floating-point numbers, 4 bytes each
+Freeze :: the moment when all decisions and model checksums were recorded, before the test
+Full-data run :: retraining a fixed recipe on all 6,000 training images for the final test
+GIoU :: generalised IoU loss: 1 − IoU + the empty share of the enclosing box
+Global average pooling :: averaging each channel to one value
+Gradient :: the slopes of the loss with respect to all parameters
+Ground truth :: the correct answer of an example (here from the generator)
+Heat map :: a 16 × 16 map of scores that says where the object is
+Hyper-parameter :: a setting chosen before training (epochs, batch size, learning rate, loss weights)
+INT8 :: 8-bit integers; used for quantised weights and activations
+IoU :: intersection over union of two boxes
+Kernel :: the small weight table of a convolution (3 × 3 here)
+KL divergence :: Σ p ln(p/q); measures how much a distribution q differs from p
+Latency :: time to process one image (median of 500 calls here)
+Leakage :: information from the test set that influences a decision
+Learning rate :: size of the optimiser's step (0.001 here)
+Logits :: raw class scores before the softmax
+Loss :: one number that measures how wrong the network is on a batch
+MAC :: one multiplication and one addition; FLOPs ≈ 2 × MACs
+Max-pooling :: keeps the largest value of each 2 × 2 block
+Mean IoU :: average IoU over all images; the main measure of the project
+Modal :: a cloud service that runs Python functions in containers, used for training
+NMS :: non-maximum suppression: removes duplicate boxes of one object
+ONNX :: a file format for trained networks: graph and weights
+ONNX Runtime :: an engine that runs ONNX files, here on the CPU
+Over-fitting :: learning details of the training images that do not hold for new images
+Padding :: zeros added around a map so that a convolution keeps its size
+Parameter :: a weight or bias that is changed by training
+Precision :: of all images called class c, the share that really are c
+Quantisation :: storing numbers as integers with a scale and a zero point
+R :: the baseline recipe with 30 epochs (p2_epochs30); the reference of Phase 3
+Recall :: of all images of class c, the share that were found
+Receptive field :: the part of the input image that one value of a feature map depends on
+ReLU :: max(0, z)
+Scale (quantisation) :: the real value of one integer step
+Seed :: start value of a random-number generator; makes a run repeatable
+Sigmoid :: 1 / (1 + e^(−z)); maps any number into 0 … 1
+Smooth-L1 :: loss that is quadratic for small errors and linear for large ones (β = 0.05 here)
+Soft-argmax :: the softmax-weighted average of positions; a differentiable, sub-pixel argmax
+Softmax :: turns scores into positive probabilities that add up to 1
+Standard error (SE) :: the uncertainty of a mean or of a difference of means
+Stratified split :: a split that keeps the share of each class
+Stride :: step width of a convolution or pooling window
+Student :: a small model; here every compact model of Phase 4
+Temperature :: divisor of the logits that softens a softmax (T = 4 in the project)
+Tensor :: a table of numbers with any number of dimensions
+Test set :: the 1,000 images of make_shapes(1000, seed=1), opened once
+Translation equivariance :: a shifted input gives a shifted output; property of convolutions
+Under-fitting :: being wrong even on the training images
+Update (iteration) :: one optimiser step on one batch
+Validation set :: 1,000 training images held out for decisions
+Variance (error) :: the part of the error that changes when training is repeated with other random numbers
+Weight decay :: shrinking weights a little at every step
+Zero point :: the integer that represents the real value 0 in quantisation

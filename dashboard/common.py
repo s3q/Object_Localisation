@@ -204,6 +204,7 @@ EVIDENCE = {
     'live': ('Live output of the ONNX model', 'violet', ':material/bolt:'),
     'demo': ('Generated demo scenes, not the test set', 'gray', ':material/casino:'),
     'diagram': ('Schematic diagram, drawn from the model configuration', 'gray', ':material/schema:'),
+    'derived': ('From saved predictions; no decision used it', 'gray', ':material/calculate:'),
     'exploratory': ('Exploratory: no decision was based on this', 'yellow', ':material/explore:'),
 }
 

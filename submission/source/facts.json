@@ -1354,6 +1354,11 @@
   "text": "25,606",
   "source": "outputs/phase4/phase4_comparison.csv"
  },
+ "p4_d25.params": {
+  "value": 25910,
+  "text": "25,910",
+  "source": "outputs/phase4/phase4_comparison.csv"
+ },
  "int8.val_drop": {
   "value": 0.005090666666666577,
   "text": "0.0051",
@@ -1953,6 +1958,296 @@
   "value": 0.839455,
   "text": "0.84",
   "source": "outputs/robustness/robustness_summary.csv"
+ },
+ "cls.base.val_f1": {
+  "value": 0.99840249,
+  "text": "0.9984",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.base.p": {
+  "value": 0.99935401,
+  "text": "0.9994",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.base.r": {
+  "value": 0.99934448,
+  "text": "0.9993",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.base.f1": {
+  "value": 0.99934829,
+  "text": "0.9993",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.base.wf1": {
+  "value": 0.99933333,
+  "text": "0.9993",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.base.circle": {
+  "value": 0.9990152666666666,
+  "text": "0.9990",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.base.square": {
+  "value": 0.9990296000000001,
+  "text": "0.9990",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.base.triangle": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.base.wrong": {
+  "value": 2,
+  "text": "2",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.c.val_f1": {
+  "value": 0.99740683,
+  "text": "0.9974",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.c.p": {
+  "value": 0.99902908,
+  "text": "0.9990",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.c.r": {
+  "value": 0.99902054,
+  "text": "0.9990",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.c.f1": {
+  "value": 0.99902243,
+  "text": "0.9990",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.c.wf1": {
+  "value": 0.99899998,
+  "text": "0.9990",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.c.circle": {
+  "value": 0.9985228899999999,
+  "text": "0.9985",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.c.square": {
+  "value": 0.9985443900000001,
+  "text": "0.9985",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.c.triangle": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.c.wrong": {
+  "value": 3,
+  "text": "3",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.teach.val_f1": {
+  "value": 0.99966531,
+  "text": "0.9997",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.teach.p": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.teach.r": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.teach.f1": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.teach.wf1": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.teach.circle": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.teach.square": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.teach.triangle": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.teach.wrong": {
+  "value": 0,
+  "text": "0",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.rec.val_f1": {
+  "value": 0.99899596,
+  "text": "0.9990",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.rec.p": {
+  "value": 0.999677,
+  "text": "0.9997",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.rec.r": {
+  "value": 0.99967224,
+  "text": "0.9997",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.rec.f1": {
+  "value": 0.99967414,
+  "text": "0.9997",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.rec.wf1": {
+  "value": 0.99966666,
+  "text": "0.9997",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.rec.circle": {
+  "value": 0.9995076333333334,
+  "text": "0.9995",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.rec.square": {
+  "value": 0.9995148,
+  "text": "0.9995",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.rec.triangle": {
+  "value": 1.0,
+  "text": "1.0000",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.rec.wrong": {
+  "value": 1,
+  "text": "1",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.s25.val_f1": {
+  "value": 0.71307644,
+  "text": "0.7131",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.s25.p": {
+  "value": 0.95535715,
+  "text": "0.9554",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.s25.r": {
+  "value": 0.95570348,
+  "text": "0.9557",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.s25.f1": {
+  "value": 0.95548992,
+  "text": "0.9555",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.s25.wf1": {
+  "value": 0.95455591,
+  "text": "0.9546",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.s25.circle": {
+  "value": 0.9336060833333333,
+  "text": "0.9336",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.s25.square": {
+  "value": 0.9365119433333332,
+  "text": "0.9365",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.s25.triangle": {
+  "value": 0.9963517199999999,
+  "text": "0.9964",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.s25.wrong": {
+  "value": 136,
+  "text": "136",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.d25.val_f1": {
+  "value": 0.70788618,
+  "text": "0.7079",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.d25.p": {
+  "value": 0.78549458,
+  "text": "0.7855",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.d25.r": {
+  "value": 0.79723834,
+  "text": "0.7972",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.d25.f1": {
+  "value": 0.77390067,
+  "text": "0.7739",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.d25.wf1": {
+  "value": 0.77260005,
+  "text": "0.7726",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.d25.circle": {
+  "value": 0.687126768,
+  "text": "0.6871",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.d25.square": {
+  "value": 0.7947660966666666,
+  "text": "0.7948",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.d25.triangle": {
+  "value": 0.8398091333333334,
+  "text": "0.8398",
+  "source": "outputs/classification/per_class.csv"
+ },
+ "cls.d25.wrong": {
+  "value": 617,
+  "text": "617",
+  "source": "outputs/classification/summary.csv"
+ },
+ "cls.main_wrong": {
+  "value": 6,
+  "text": "six",
+  "source": "outputs/classification/runs.csv"
+ },
+ "cls.main_total": {
+  "value": 12000,
+  "text": "12,000",
+  "source": "outputs/classification/runs.csv"
+ },
+ "cls.s25.val_low": {
+  "value": 0.40539708,
+  "text": "0.41",
+  "source": "outputs/classification/runs.csv"
+ },
+ "cls.s25.val_high": {
+  "value": 0.98105573,
+  "text": "0.98",
+  "source": "outputs/classification/runs.csv"
  },
  "demo.mean_rec": {
   "value": 0.9545192122459412,

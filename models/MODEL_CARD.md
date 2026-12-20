@@ -50,6 +50,18 @@ The project's four metrics are class accuracy, mean IoU, the share of images wit
 
 **Test set:** `make_shapes(1000, seed=1)`, evaluated once in a logged run after the freeze.
 
+**Classification per class**, test set, mean of the 3 retrains (all models and averages: `docs/CLASSIFICATION_METRICS.md`):
+
+| Class | Precision | Recall | F1 | Images per run |
+|---|---|---|---|---|
+| circle | 1.0000 | 0.9990 | 0.9995 | 339 |
+| square | 0.9990 | 1.0000 | 0.9995 | 343 |
+| triangle | 1.0000 | 1.0000 | 1.0000 | 318 |
+| macro average | 0.9997 | 0.9997 | 0.9997 | 1000 |
+
+- One mistake in 3,000 predictions: a circle of 12 px was called a square. This file (seed 0) makes none.
+- On the validation images (3 seeds), macro F1 is 0.9990. Every seed misreads the same circle of 11 px as a triangle.
+
 **Speed and memory.** Measured on an AMD Ryzen 5 7600X CPU with ONNX Runtime, batch 1, 1 thread:
 - 0.148 ms median and 0.180 ms 95th percentile;
 - about 6,600 images/s in batches;

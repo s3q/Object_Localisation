@@ -1,4 +1,4 @@
-"""Page 8: findings with their evidence, the project documents, the verification audit, references and AI use."""
+"""Page 9: findings with their evidence, the project documents, the verification audit, references and AI use."""
 import os
 import re
 
@@ -60,11 +60,12 @@ with tab_find:
                            'Verdict': v.verdict.replace({'reject': 'rejected', 'reject (accuracy)': 'rejected: accuracy fell'}), 'Why': v.why}).set_index('Idea'))
     st.caption('INT8 quantisation was judged by its own rule (at most 0.005 below FP32) and rejected; see Model comparison. '
                'All 61 attempts are in the Experiment explorer.')
+    f1 = common.csv('classification/summary.csv').set_index(['split', 'config']).macro_f1_mean['test', 'p2_baseline']
     a, b = st.columns(2, gap='large')
     with a:
         st.subheader('What the study shows')
-        st.markdown(f"""- **The weakness was precision, not detection.** The baseline finds almost every object (IoU ≥ 0.5 in 99 % of test images) but places
-  its boxes a little off. The main gains came from better optimisation, an overlap-based loss and a better centre estimate.
+        st.markdown(f"""- **The weakness was precision, not detection.** The baseline finds almost every object (IoU ≥ 0.5 in 99 % of test images) and names it
+  correctly (macro F1 {f1:.4f}), but places its boxes a little off. The main gains came from better optimisation, an overlap-based loss and a better centre estimate.
 - **Soft-argmax made compression possible.** It moves localisation out of the dense layer, where 95.6 % of the baseline's parameters were.
 - **The compact model is close to the best one**: test mean IoU {s['recommended_three_seeds']['mean_IoU']:.3f} against
   {s['teacher_three_seeds']['mean_IoU']:.3f} for the teacher, with {s['parameters']['teacher'] / s['parameters']['recommended']:.1f} times fewer parameters.
@@ -83,7 +84,7 @@ DOCS = {'Answers to the five report questions': 'REPORT_QUESTIONS.md', 'Task 1: 
         'Task 2: code and model explained': 'MODEL_UNDERSTANDING.md', 'Task 3: baseline reproduction': 'BASELINE_RESULTS.md',
         'Phase 2: single enhancements': 'PHASE_2_RESULTS.md', 'Phase 3: combination and tuning': 'PHASE_3_RESULTS.md',
         'Phase 4: compression and deployment': 'PHASE_4_RESULTS.md', 'Phase 5: verification': 'PHASE_5_VERIFICATION.md',
-        'Robustness check (exploratory)': 'ROBUSTNESS.md',
+        'Classification metrics': 'CLASSIFICATION_METRICS.md', 'Robustness check (exploratory)': 'ROBUSTNESS.md',
         'Viva preparation: questions and answers': 'VIVA_PREPARATION.md', 'Model card': 'MODEL_CARD.md', 'Installation and deployment': 'DEPLOYMENT.md'}
 
 

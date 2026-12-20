@@ -6,6 +6,7 @@ The dashboard never imports PyTorch or the research package; it reads only these
 models. Everything here is copied or summarised from saved records:
 - run records (outputs/experiments/runs/*/metrics.json) and phase tables (outputs/phase*/);
 - the final tables and the saved test predictions (outputs/final/);
+- the classification metrics (outputs/classification/, written by tools/classification_metrics.py);
 - the Phase 1 data-set analysis (outputs/dataset/) and the documents (docs/).
 Nothing is trained, and the test images are not loaded. Per-image test IoU is computed from the saved
 test predictions and labels.
@@ -29,7 +30,7 @@ OUT = os.path.join(ROOT, 'dashboard', 'data')
 APP_MODELS = {'baseline': 'p2_baseline', 'combined_c': 'p3_comb', 'teacher': 'p3_d', 'recommended': 'p4_s50_long'}
 DOCS = ['REPORT_QUESTIONS.md', 'DATASET_ANALYSIS.md', 'MODEL_UNDERSTANDING.md', 'BASELINE_RESULTS.md',
         'PHASE_2_RESULTS.md', 'PHASE_3_RESULTS.md', 'PHASE_4_RESULTS.md', 'PHASE_5_VERIFICATION.md', 'DEPLOYMENT.md',
-        'ROBUSTNESS.md', 'VIVA_PREPARATION.md']
+        'ROBUSTNESS.md', 'CLASSIFICATION_METRICS.md', 'VIVA_PREPARATION.md']
 DOWNLOADS = ['submission/ShapeVision_Report.pdf', 'submission/ShapeVision_Slides.pdf']       # offered on the research page if built
 MAX_FIG_WIDTH = 1800
 
@@ -211,6 +212,8 @@ def main():
     for p in ['iou_tolerance.png', 'smooth_l1_vs_mse.png']:
         copy_figure(path('outputs', 'model', p), out('model', p))
     copy_csv('outputs/robustness/robustness_summary.csv', 'robustness_summary.csv')
+    for t in ['runs.csv', 'per_class.csv', 'summary.csv', 'reports.json', 'verification.json']:
+        shutil.copyfile(path('outputs', 'classification', t), out('classification', t))
     report.build_log(write=False).to_csv(out('experiment_log.csv'), index=False, float_format='%.6g')
     shutil.copyfile(path('outputs', 'audit', 'audit_report.md'), out('audit_report.md'))
     n_curves, n_cfg = curves(), configs()

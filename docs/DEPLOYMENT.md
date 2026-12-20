@@ -2,7 +2,7 @@
 
 ShapeVision AI runs the trained models on a normal CPU, with no GPU and no internet connection. Two front ends share one inference engine (`shapevision_ai/`):
 
-- the **dashboard** (Streamlit + Plotly), 8 pages;
+- the **dashboard** (Streamlit + Plotly), 9 pages;
 - the **command line** (`python -m shapevision_ai`, `infer.py`, `predict.bat`).
 
 **Runtime.** numpy, ONNX Runtime and Pillow, plus Streamlit, Plotly and pandas for the dashboard.
@@ -72,7 +72,7 @@ pip install --no-index --find-links wheels -r requirements-app.txt
 | `requirements-inference.txt`, `requirements-app.txt` | runtime packages (no PyTorch); `requirements-app-lock.txt` lists the exact tested versions |
 | `.streamlit/config.toml` | offline, private settings |
 | `shapevision_ai/` | engine, generator replica, preprocessing, rendering, command line |
-| `dashboard/` | the 8-page app and its data: recorded results, figures, documents |
+| `dashboard/` | the 9-page app and its data: recorded results, classification metrics, figures, documents |
 | `models/recommended.onnx` | **default model** (180 KiB) |
 | `models/recommended_int8.onnx`, `models/teacher.onnx` | optional INT8 variant; most accurate model |
 | `models/extra/baseline.onnx`, `combined_c.onnx`, `recommended_explain.onnx` | comparison models and the heat-map/activation model |
