@@ -162,6 +162,7 @@ with t2:
     st.markdown(f"**Two correct numbers for the recommended model.** The recipe scores **{mean:.4f} ± {ts.loc[REC, 'mean_IoU_sd']:.4f}** "
                 f"(three retrains). The packaged file is seed 0 and scores **{dep:.4f}**. Use the first to compare methods and the "
                 'second to describe the file. Seed 0 was fixed for deployment before the test, not picked afterwards.')
+    st.page_link('views/classification.py', label='Precision, recall, F1 and confusion matrices of these models', icon=':material/fact_check:')
     a, b = st.columns(2)
     app_rows = [('baseline', 'Baseline'), ('combined_c', 'C'), ('recommended', 'Recommended'), ('teacher', 'Teacher D')]
     grid = np.round(np.arange(0.5, 1.0001, 0.01), 2)

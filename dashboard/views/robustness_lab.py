@@ -1,4 +1,4 @@
-"""Page 7: exploratory stress tests. New scenes are generated with one property changed; the packaged models run live.
+"""Page 8: exploratory stress tests. New scenes are generated with one property changed; the packaged models run live.
 
 Nothing here uses the test set, and nothing here influenced a decision. Levels outside the generator's own range show
 how the models behave on data they were never trained for.

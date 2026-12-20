@@ -1,0 +1,13 @@
+{
+ "runs": 339,
+ "values_compared_with_sklearn": 15594,
+ "largest_difference": 2.220446049250313e-16,
+ "sklearn": "1.10.0",
+ "accuracies_compared_with_official_tables": 339,
+ "largest_accuracy_difference": 0.0,
+ "note": "The official tables keep six digits. Values per run: counts, precision, recall, F1, support, accuracy, macro and weighted averages, and both normalised matrices.",
+ "sources": {
+  "test": "outputs/final/test_predictions.npz",
+  "validation": "outputs/experiments/runs/<config>/dev_s<seed>/val_predictions.npz"
+ }
+}

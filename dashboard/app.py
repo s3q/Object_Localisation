@@ -24,6 +24,7 @@ PAGES = [
     st.Page('views/dataset_explorer.py', title='Dataset explorer', icon=':material/grid_view:'),
     st.Page('views/experiment_explorer.py', title='Experiment explorer', icon=':material/science:'),
     st.Page('views/model_comparison.py', title='Model comparison', icon=':material/leaderboard:'),
+    st.Page('views/classification.py', title='Classification metrics', icon=':material/fact_check:'),
     st.Page('views/architecture.py', title='CNN architecture', icon=':material/account_tree:'),
     st.Page('views/robustness_lab.py', title='Robustness lab', icon=':material/tune:'),
     st.Page('views/research.py', title='Research & references', icon=':material/menu_book:'),

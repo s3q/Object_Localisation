@@ -132,6 +132,7 @@ with b:
     links = [('views/dataset_explorer.py', 'The images and hardest cases', ':material/grid_view:'),
              ('views/experiment_explorer.py', 'All 61 attempts', ':material/science:'),
              ('views/model_comparison.py', 'Accuracy, size and speed', ':material/leaderboard:'),
+             ('views/classification.py', 'Confusion matrices and F1', ':material/fact_check:'),
              ('views/architecture.py', 'Layers and heat maps', ':material/account_tree:'),
              ('views/robustness_lab.py', 'Stress tests', ':material/tune:'),
              ('views/research.py', 'Findings and documents', ':material/menu_book:')]

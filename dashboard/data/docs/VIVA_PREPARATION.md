@@ -1,4 +1,4 @@
-# Viva preparation — 48 questions with answers
+# Viva preparation — 53 questions with answers
 
 **How to use this file.** Read an answer, close the file and say it in your own words. Each answer is short on purpose; "→" names the place in the code or documents that proves it. The brief says that every member must be able to explain any line of the code, so divide the practice, not the knowledge.
 
@@ -18,6 +18,7 @@
 | Teacher D, three retrains | 0.960 |
 | Parameters | 548,615 → 44,326 (−91.9 %) |
 | File; CPU time per image | 2,147 → 180 KiB; 0.20 → 0.15 ms |
+| Classification of the final model on the test set | macro F1 0.9997; 1 mistake in 3,000 predictions |
 | Soft-argmax in a small model | 0.908 with, 0.306 without (validation) |
 | Keep rule | gain > 2 standard errors, accuracy falls by at most 0.005 |
 | Attempts; training runs; test evaluations | 61; 327; 1 |
@@ -189,9 +190,26 @@ Answer this one honestly and specifically; nobody can prepare it for you.
 - Prepare concrete examples: what you decided, what you checked, what you changed, and one thing you found wrong or did not accept.
 - Be ready to open any file and explain it. Start with the list below.
 
+## I. Classification metrics
+
+**49. What do precision, recall and F1 mean? Give an example.**
+Take the 25,000-parameter model, seed 1, on the test set. It calls 344 images a circle, and 280 of them are circles: precision 280 / 344 = 0.81. The test set has 339 circles, so recall is 280 / 339 = 0.83. F1 is the harmonic mean of both, 0.82. It is high only if precision and recall are both high. → `shapevision/classification.py`
+
+**50. What is the difference between macro and weighted averages, and why are yours equal?**
+Macro counts every class the same. Weighted counts a class by its number of images. Our classes are nearly balanced (339, 343 and 318 test images), so both agree. On unbalanced data a model could ignore a rare class and still have a good weighted average; the macro average would show it.
+
+**51. Your accuracy is 99.97 %. Why do you need a confusion matrix?**
+It shows which shapes are confused. The four main models make six mistakes in 12,000 test predictions, and all six confuse a circle and a square. In the failed small models, circles are lost first and triangles last. So few mistakes cannot rank the four main models; their boxes do.
+
+**52. The 25,000-parameter model has a macro F1 of 0.71 on validation and 0.96 on the test set. Is the test set easier?**
+No. The numbers come from different trained models: validation models saw 5,000 images, test models 6,000. This model is unstable. Its validation runs score 0.41, 0.75 and 0.98, its test runs 0.99, 0.88 and 1.00. Three runs are too few to say more than "unreliable".
+
+**53. Did you choose a model with these metrics? How did you check them?**
+No. We calculated them after the freeze from the saved predictions, without loading the test images again. A limit of 0.99 on macro F1 instead of accuracy would have led to the same decisions. Every value of all 339 runs was compared with scikit-learn; the largest difference is rounding. → `docs/CLASSIFICATION_METRICS.md`
+
 ---
 
-## I. Open the file and explain: ten places to practise
+## J. Open the file and explain: eleven places to practise
 
 | Place | Be able to explain |
 |---|---|
@@ -204,9 +222,10 @@ Answer this one honestly and specifically; nobody can prepare it for you.
 | `shapevision/train.py`, `lr_at` | cosine decay: lr = ½ · lr₀ · (1 + cos(π t)) with t from 0 to 1 |
 | `shapevision/data.py`, `stratified_split`, `load_test` | how the split keeps the class shares; how the lock works |
 | `shapevision/report.py`, `compare` | how the keep rule is computed |
+| `shapevision/classification.py`, `scores` | precision, recall and F1 from the confusion matrix; why a class that is never predicted gets 0 |
 | `enhanced.py` | the steps from training to the test evaluation |
 
-## J. Five sentences that are easy to get wrong
+## K. Six sentences that are easy to get wrong
 
 | Do not say | Say |
 |---|---|
@@ -214,4 +233,5 @@ Answer this one honestly and specifically; nobody can prepare it for you.
 | "We tested 61 models." | "We made 61 attempts; 44 configurations were tested once, after the freeze." |
 | "The model is 12 times faster." | "It is 12 times smaller and 1.4 times faster." |
 | "Distillation does not work." | "It did not help in the one setting we tested." |
+| "The teacher is the best classifier." | "The four main models make 0 to 3 mistakes in 3,000 predictions. That is too few to rank them." |
 | "The model is robust." | "It is accurate on images like the training data; stronger noise breaks it." |

@@ -8,7 +8,7 @@
 - The test numbers come from `outputs/final/test_predictions.npz`, written by the single logged evaluation.
 
 **Verdict.**
-- 22 automated checks: **21 pass, 1 warning, 0 failures.**
+- 24 automated checks: **23 pass, 1 warning, 0 failures.** (22 checks belong to Phase 5. K1 and K2 were added on 19 December 2026 with the classification metrics.)
 - The warning: raw console logs contain the local home-folder path and the Modal account names (Section 4.9). No credentials were found.
 - Nothing in the frozen models, the test results or the selections had to change.
 - One drawing error was found and corrected: five example figures showed both boxes half a pixel up and to the left (Section 4.10).
@@ -80,6 +80,8 @@ The < 50 KB INT8 *file* target is therefore missed.
 | H1 | Documents | Headline numbers present in README, HANDOFF and the Phase 4 document; no contradicting values |
 | I1 | Privacy | **Warning**: no credentials; home path and account names in raw logs (Section 4.9) |
 | J1 | Validation vs test | Test − validation from −0.0011 to +0.0298 (Section 4.8) |
+| K1 | Classification metrics | All 339 runs re-derived from the saved predictions with scikit-learn: identical confusion matrices; precision, recall, F1, support and averages equal up to rounding |
+| K2 | Classification tables | The tables in `docs/CLASSIFICATION_METRICS.md` and Table 6 of the report equal the data |
 
 ---
 

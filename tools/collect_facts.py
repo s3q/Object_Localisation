@@ -145,7 +145,8 @@ def experiments():
         add(f'val.{c}', float(r.mean_IoU_mean), f'{r.mean_IoU_mean:.3f}', 'outputs/phase4/phase4_comparison.csv')
         add(f'val4.{c}', float(r.mean_IoU_mean), f'{r.mean_IoU_mean:.4f}', 'outputs/phase4/phase4_comparison.csv')
         add(f'valacc.{c}', float(r.class_accuracy_mean), f'{r.class_accuracy_mean:.3f}', 'outputs/phase4/phase4_comparison.csv')
-    add('p4_s25.params', int(p4.loc['p4_s25'].parameters), f"{int(p4.loc['p4_s25'].parameters):,}", 'outputs/phase4/phase4_comparison.csv')
+    for c in ('p4_s25', 'p4_d25'):
+        add(f'{c}.params', int(p4.loc[c].parameters), f'{int(p4.loc[c].parameters):,}', 'outputs/phase4/phase4_comparison.csv')
     q = csv('outputs/phase4/phase4_int8_validation.csv')
     q = q[q.config == 'p4_s50_long']
     fp, i8 = q.onnx_fp32_mean_IoU.mean(), q.onnx_int8_mean_IoU.mean()
@@ -229,6 +230,30 @@ def robustness():
         add(f'clutter.iou_{k}', float(d.loc[('clutter', 3.0, c)].mean_IoU_mean), f"{d.loc[('clutter', 3.0, c)].mean_IoU_mean:.2f}", src)
 
 
+def classification():
+    """Table 6 of the report: classification metrics from the saved predictions (tools/classification_metrics.py)."""
+    src, by_class, by_run = (f'outputs/classification/{n}.csv' for n in ('summary', 'per_class', 'runs'))
+    d, runs = csv(src).set_index(['split', 'config']), csv(by_run)
+    f1 = csv(by_class).groupby(['split', 'config', 'class']).f1.mean()
+    main = ['p2_baseline', 'p3_comb', 'p3_d', 'p4_s50_long']
+    for c, k in [*zip(main, ['base', 'c', 'teach', 'rec']), ('p4_s25', 's25'), ('p4_d25', 'd25')]:
+        add(f'cls.{k}.val_f1', float(d.loc[('validation', c)].macro_f1_mean), f"{d.loc[('validation', c)].macro_f1_mean:.4f}", src)
+        r = d.loc[('test', c)]
+        for name, col in [('p', 'macro_precision'), ('r', 'macro_recall'), ('f1', 'macro_f1'), ('wf1', 'weighted_f1')]:
+            add(f'cls.{k}.{name}', float(r[f'{col}_mean']), f"{r[f'{col}_mean']:.4f}", src)
+        for s in ('circle', 'square', 'triangle'):
+            add(f'cls.{k}.{s}', float(f1['test', c, s]), f"{f1['test', c, s]:.4f}", by_class)
+        add(f'cls.{k}.wrong', int(r.wrong), f'{int(r.wrong):,}', src)
+    t = runs[(runs.split == 'test') & runs.config.isin(main)]
+    words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+    assert t[['circle>triangle', 'square>triangle', 'triangle>circle', 'triangle>square']].to_numpy().sum() == 0     # only circle and square
+    add('cls.main_wrong', int(t.wrong.sum()), words[int(t.wrong.sum())], by_run)
+    add('cls.main_total', int(t.images.sum()), f'{int(t.images.sum()):,}', by_run)
+    v = runs[(runs.split == 'validation') & (runs.config == 'p4_s25')].macro_f1
+    add('cls.s25.val_low', float(v.min()), f'{v.min():.2f}', by_run)
+    add('cls.s25.val_high', float(v.max()), f'{v.max():.2f}', by_run)
+
+
 def demo():
     """What the live demo shows: two documented scenes and the averages over 3,000 generated scenes."""
     from shapevision_ai import Registry, synthetic
@@ -251,7 +276,7 @@ def demo():
 
 
 def main():
-    for part in (data_set, model, baseline, experiments, breakdown, final, robustness, demo):
+    for part in (data_set, model, baseline, experiments, breakdown, final, robustness, classification, demo):
         part()
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'facts.json'), 'w', encoding='utf-8') as f:

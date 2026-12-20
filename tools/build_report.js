@@ -205,6 +205,15 @@ c.push(P(`The final model gains ${f('gain.iou')} in mean IoU over the baseline. 
 c.push(figure('fig3_results.png', 17, 'Three panels: a heat map over a triangle with the predicted centre; validation mean IoU against parameters; share of test images above each IoU threshold.'));
 c.push(caption('**Figure 3.** (a) Heat map of the final model on a new image: the cross is the weighted mean. (b) Validation mean IoU against size; the blue zone is within 0.010 of the best model; hollow points fail the accuracy condition. (c) Share of test images above each IoU threshold, mean of three retrains; the dotted line marks 0.75.'));
 
+c.push(P(`**Classification in detail.** Table 6 was calculated from the saved predictions after the freeze; no decision used it. The four main models name the shapes almost perfectly: their ${f('cls.main_wrong')} mistakes in ${f('cls.main_total')} test predictions all confuse a circle and a square. What separates them is the box. The two small models, both rejected, fail in some training runs (validation F1 of the first: ${f('cls.s25.val_low')} to ${f('cls.s25.val_high')}). Circles suffer most, triangles least.`));
+c.push(caption('**Table 6.** Classification on the test set, mean of three retrains (macro averages). “Valid. F1”: macro F1 on validation images.', { before: 40, after: 50, keepNext: true }));
+const K = (name, k, b = (x) => x) => [name, ...['val_f1', 'p', 'r'].map((x) => f(`cls.${k}.${x}`)), b(f(`cls.${k}.f1`)), ...['wf1', 'circle', 'square', 'triangle'].map((x) => f(`cls.${k}.${x}`)), b(`${f(`cls.${k}.wrong`)} / 3,000`)];
+c.push(table([23.4, 8.4, 8.6, 7, 7, 10.8, 8.2, 8.6, 9.6, 10], ['Model', 'Valid. F1', 'Precision', 'Recall', 'F1', 'Weighted F1', 'F1 circle', 'F1 square', 'F1 triangle', 'Wrong'], [
+  K('Baseline', 'base'), K('C: combined changes', 'c'), K('Teacher D', 'teach'), K('**Final model**', 'rec', (x) => `**${x}**`),
+  K(`Small: ${f('p4_s25.params')} parameters`, 's25'), K(`Small: ${f('p4_d25.params')} parameters`, 'd25'),
+], { centre: [1, 2, 3, 4, 5, 6, 7, 8, 9], size: 17, strong: [3] }));
+c.push(gap(40));
+
 // 7 ---------------------------------------------------------------------------------------------
 c.push(H('7  Discussion'));
 c.push(P('**What worked, and why**', { spacing: { after: 40 }, keepNext: true }));

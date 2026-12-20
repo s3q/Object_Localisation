@@ -216,7 +216,7 @@
   "id": "C3",
   "title": "Test set used only through the logged loader; no overlap with training labels",
   "status": "PASS",
-  "summary": "23 code references to the test seed, 0 unexpected. Expected: the unchanged baseline and three Phase 1 scripts (descriptive, no model selection), the locked loader and its two callers, a unit test, and the application generator, which refuses the seed; 0 of 1000 test labels equal a training label",
+  "summary": "24 code references to the test seed, 0 unexpected. Expected: the unchanged baseline and three Phase 1 scripts (descriptive, no model selection), the locked loader and its two callers, a unit test, and the application generator, which refuses the seed; 0 of 1000 test labels equal a training label",
   "details": {
    "references": [
     "analysis.py:13: training images = make_shapes(6000, seed=0), test images = make_shapes(1000, seed=1).",
@@ -241,6 +241,7 @@
     "shapevision/data.py:92: return make_shapes(N_TEST, seed=TEST_SEED)",
     "shapevision_ai/synthetic.py:12: - seed 1 is the test stream (make_shapes(1000, seed=1)).",
     "shapevision_ai/synthetic.py:22: RESERVED_SEEDS = {0: 'training images (make_shapes(6000, seed=0))', 1: 'test images (make_shapes(1000, seed=1)",
+    "tests/test_classification.py:201: self.assertNotEqual(seed, data.TEST_SEED, 'the test images must not be generated')",
     "tests/test_core.py:54: data.load_test('unit test')"
    ],
    "unexpected": [],
@@ -1337,13 +1338,13 @@
   "id": "F3",
   "title": "Latency of the deployed file re-measured (ONNX Runtime, batch 1, 1 thread)",
   "status": "PASS",
-  "summary": "now 0.181 ms median (0.215 ms p95, 5374 img/s batch 256) vs recorded 0.148 ms",
+  "summary": "now 0.163 ms median (0.174 ms p95, 6594 img/s batch 256) vs recorded 0.148 ms",
   "details": {
    "now": {
-    "median_ms": 0.1812,
-    "p95_ms": 0.21473499999999998,
-    "mean_ms": 0.1758534,
-    "throughput_img_s": 5373.816081144623
+    "median_ms": 0.1631,
+    "p95_ms": 0.17416999999999994,
+    "mean_ms": 0.16446159999999999,
+    "throughput_img_s": 6593.502824131189
    },
    "recorded_ms": 0.1482
   }
@@ -1427,28 +1428,10 @@
   "id": "I1",
   "title": "Privacy and secrets scan (all project files except environments and built packages)",
   "status": "WARN",
-  "summary": "1884 files (628 MB) scanned; no credentials; 31 files contain the home folder path or user name of this computer; 21 files contain cloud account names (raw logs and records; the submission package holds redacted copies)",
+  "summary": "1915 files (631 MB) scanned; no credentials; 31 files contain the home folder path or user name of this computer; 19 files contain cloud account names (raw logs and records; the submission package holds redacted copies)",
   "details": {
    "hits": {
-    "private pattern 2": {
-     "DEVELOPMENT_PLAN.md": 2,
-     "HANDOFF.md": 3,
-     "outputs/modal/bench_cpu.log": 3,
-     "outputs/modal/bench_t4.log": 3,
-     "outputs/modal/p3d_dev_console.log": 3,
-     "outputs/modal/p3d_full_console.log": 3,
-     "outputs/modal/p3_full_console.log": 3,
-     "outputs/modal/p4_dev_console.log": 3,
-     "outputs/modal/p4_full_console.log": 3,
-     "outputs/modal/p4_kd_dev_console.log": 3,
-     "outputs/modal/p4_long_dev_console.log": 3,
-     "outputs/modal/p4_long_full_console.log": 3,
-     "outputs/modal/smoke_new_workspace_t4.log": 3,
-     "outputs/modal/timing_console.log": 3,
-     "outputs/modal/usage_ledger.jsonl": 28
-    },
     "private pattern 1": {
-     "HANDOFF.md": 1,
      "outputs/modal_smoke_console.log": 1,
      "outputs/modal/phase2_dev_console.log": 2,
      "outputs/modal/phase2_full_console.log": 2,
@@ -1520,6 +1503,21 @@
      "outputs/modal/phase3b_console.log": 20,
      "outputs/modal/smoke_new_workspace_t4.log": 2,
      "outputs/modal/timing_console.log": 2
+    },
+    "private pattern 2": {
+     "outputs/modal/bench_cpu.log": 3,
+     "outputs/modal/bench_t4.log": 3,
+     "outputs/modal/p3d_dev_console.log": 3,
+     "outputs/modal/p3d_full_console.log": 3,
+     "outputs/modal/p3_full_console.log": 3,
+     "outputs/modal/p4_dev_console.log": 3,
+     "outputs/modal/p4_full_console.log": 3,
+     "outputs/modal/p4_kd_dev_console.log": 3,
+     "outputs/modal/p4_long_dev_console.log": 3,
+     "outputs/modal/p4_long_full_console.log": 3,
+     "outputs/modal/smoke_new_workspace_t4.log": 3,
+     "outputs/modal/timing_console.log": 3,
+     "outputs/modal/usage_ledger.jsonl": 28
     }
    }
   }
@@ -1612,6 +1610,24 @@
      "test_minus_val": 0.0017
     }
    ]
+  }
+ },
+ {
+  "id": "K1",
+  "title": "Classification metrics re-derived from the prediction files with scikit-learn",
+  "status": "PASS",
+  "summary": "339 runs (136 test, 203 validation): confusion matrices identical; accuracy, precision, recall, F1, support and averages differ by at most 5e-09 (rounding in the CSV files)",
+  "details": {
+   "problems": []
+  }
+ },
+ {
+  "id": "K2",
+  "title": "Classification tables in the document and in the report equal the data",
+  "status": "PASS",
+  "summary": "docs/CLASSIFICATION_METRICS.md: 4 tables (averages and classes, test and validation) with 8 models each; all 54 numbers of Table 6 in the report are right",
+  "details": {
+   "problems": []
   }
  }
 ]

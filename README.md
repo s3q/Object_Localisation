@@ -50,13 +50,14 @@ The recommended model's mean over 3 seeds is 0.9523 ± 0.0024 (accuracy 0.9997).
   - BatchNorm;
   - flips;
   - INT8 (no speed gain at this size; the 62 kB file loses 0.005 validation IoU, so it is optional).
+- **Classification:** the four main models name the shape almost perfectly. Their macro F1 on the test set is 0.9990 to 1.0000, and all six mistakes in 12,000 predictions confuse a circle and a square. The compact models with 26k parameters or fewer fail in some training runs ([docs/CLASSIFICATION_METRICS.md](docs/CLASSIFICATION_METRICS.md), calculated after the freeze from the saved predictions).
 - **Known limit:** the models are specialists. With 1.5 times the training noise, the recommended model's class accuracy falls to 0.80 ± 0.18; the teacher stays at 1.00 ([docs/ROBUSTNESS.md](docs/ROBUSTNESS.md), exploratory, after the freeze).
 
 Details: [docs/PHASE_2_RESULTS.md](docs/PHASE_2_RESULTS.md), [docs/PHASE_3_RESULTS.md](docs/PHASE_3_RESULTS.md), [docs/PHASE_4_RESULTS.md](docs/PHASE_4_RESULTS.md).
 
 **Dashboard and offline inference** (no PyTorch, no internet):
 ```
-launch_dashboard.bat                             # Windows: 8-page dashboard at http://localhost:8501
+launch_dashboard.bat                             # Windows: 9-page dashboard at http://localhost:8501
 streamlit run dashboard/app.py                   # any system, after pip install -r requirements-app.txt
 python -m shapevision_ai predict --image x.png   # command line
 python infer.py                                  # models/recommended.onnx on 8 new demo images
@@ -68,7 +69,7 @@ python infer.py                                  # models/recommended.onnx on 8 
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt     # exact versions: requirements-lock.txt
 .venv\Scripts\python.exe -m pip install -r requirements-app.txt # dashboard
-.venv\Scripts\python.exe -m unittest discover -s tests          # 71 tests, about 80 s
+.venv\Scripts\python.exe -m unittest discover -s tests          # 91 tests, about 90 s
 ```
 
 - `baseline.py` and `shapes.py` are the unchanged course files.
@@ -90,6 +91,7 @@ python -m venv .venv
 | Enhanced pipeline end to end (train, export, evaluate) | `python enhanced.py --only recommended` (or all: `python enhanced.py`) |
 | Offline inference on new images | `python infer.py --save outputs/inference_demo.png` (default model: `models/recommended.onnx`) |
 | Configuration files in sync with the registry | `python -m shapevision.experiments --check` |
+| Confusion matrices, precision, recall and F1 from the saved predictions (no new test access) | `python tools/classification_metrics.py` |
 | Verify every reported number (read-only) | `python tools/audit_project.py` |
 | Rebuild the dashboard data after a change in `docs/` or `outputs/` | `python tools/build_app_data.py` |
 | Exploratory robustness check | `python tools/robustness_check.py` |
@@ -106,7 +108,7 @@ python -m venv .venv
 
 | Path | Content |
 |---|---|
-| `shapevision/` | Reusable modules: `data` (split, augmentation, test lock), `models` (one configurable CNN family), `losses` (IoU/GIoU/DIoU, distillation), `train`, `metrics`, `experiments` (registry), `runs`, `report` (decision rule), `deploy` (ONNX, INT8, benchmarks), `plots` |
+| `shapevision/` | Reusable modules: `data` (split, augmentation, test lock), `models` (one configurable CNN family), `losses` (IoU/GIoU/DIoU, distillation), `train`, `metrics`, `classification` (confusion matrix, precision, recall, F1), `experiments` (registry), `runs`, `report` (decision rule), `deploy` (ONNX, INT8, benchmarks), `plots` |
 | `configs/` | One JSON file per experiment configuration |
 | `run_experiments.py`, `modal_train.py` | Local and Modal runners |
 | `phase2_report.py`, `phase3_report.py`, `phase4_report.py` | Phase reports: tables, figures and selection |
@@ -114,13 +116,13 @@ python -m venv .venv
 | `enhanced.py`, `infer.py` | End-to-end enhanced pipeline; offline inference |
 | `models/` | Deployed models: teacher and recommended model as PyTorch, ONNX FP32 and ONNX INT8; comparison and heat-map models in `extra/`; `model_config.json` (registry), `MODEL_CARD.md` |
 | `shapevision_ai/` | Offline inference engine shared by the dashboard and the command line (numpy + ONNX Runtime) |
-| `dashboard/` | The 8-page application and its compiled data |
+| `dashboard/` | The 9-page application and its compiled data |
 | `submission/` | Report, slides, presentation script, figures, and the list of every number with its source |
 | `tools/` | Audit, data and figure builders, report and slide builders, packages |
-| `outputs/` | Every result: `experiments/` (runs and logs), `phase2/`–`phase4/` (tables and figures), `final/` (test results), `audit/` (verification), `robustness/`, `modal/` (cost ledger) |
-| `docs/` | Phase 1 documents, phase results 2–5, robustness check, deployment guide, viva preparation, screenshots |
+| `outputs/` | Every result: `experiments/` (runs and logs), `phase2/`–`phase4/` (tables and figures), `final/` (test results), `audit/` (verification), `classification/` (confusion matrices, precision, recall, F1), `robustness/`, `modal/` (cost ledger) |
+| `docs/` | Phase 1 documents, phase results 2–5, classification metrics, robustness check, deployment guide, viva preparation, screenshots |
 | `DEVELOPMENT_PLAN.md`, `HANDOFF.md` | Protocol and decision rule, written before the experiments; current status and resume instructions |
-| `tests/` | `test_core.py`, `test_training.py` (bit-identical to `baseline.py`, exact resume), `test_export.py` (ONNX, INT8, inference), `test_engine.py` (application engine), `test_app.py` (dashboard), `test_enhanced.py` (end-to-end script without training) |
+| `tests/` | `test_core.py`, `test_training.py` (bit-identical to `baseline.py`, exact resume), `test_export.py` (ONNX, INT8, inference), `test_engine.py` (application engine), `test_app.py` (dashboard), `test_enhanced.py` (end-to-end script without training), `test_classification.py` (metrics against scikit-learn, tables in the document) |
 
 **Left out of the public Git repository:**
 - the report, which carries the names and student IDs of the team;

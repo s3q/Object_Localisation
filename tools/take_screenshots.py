@@ -173,6 +173,20 @@ def main():
         w.shot('11_test_accuracy', full=True)
         w.tab('What compression saved')
         w.shot('12_compression', full=True)
+        w.open('classification')
+        check(pg.get_by_test_id('stMetricValue').all_inner_texts()[:3] == ['0.9997', '0.9997', '1'], 'classification: the recommended model makes 1 mistake in the test predictions')
+        w.shot('12b_classification', full=True)
+        with pg.expect_download() as d:
+            pg.get_by_role('button', name='Download report (.txt)').first.click()
+        report = os.path.join(tmp, 'report.txt')
+        d.value.save_as(report)
+        with open(report, encoding='utf-8') as f:
+            check(f.read().count('weighted avg') == 3, 'classification report downloads, with one part per retrain')
+        w.tab('Compare models')
+        w.shot('12c_classification_models', full=True)
+        w.click('button', has_text='Validation')
+        check(pg.get_by_text('used for decisions').count() == 1 and pg.get_by_text('822 of 3,000').count() + pg.get_by_text('These models were trained on 5000 images').count() >= 1,
+              'classification: the validation view is labelled as validation')
         w.open('architecture')
         w.shot('13_architecture')
         w.tab('Inside the model')

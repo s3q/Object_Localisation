@@ -1,4 +1,4 @@
-"""Page 6: the network of each packaged model, what its layers compute on a real input, and soft-argmax step by step.
+"""Page 7: the network of each packaged model, what its layers compute on a real input, and soft-argmax step by step.
 
 Diagram, layer table and counts are read from models/model_config.json (recorded from the PyTorch models). Feature maps
 and heat maps are live outputs of models/extra/recommended_explain.onnx: the deployed weights with extra outputs.

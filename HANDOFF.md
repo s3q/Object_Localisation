@@ -10,30 +10,32 @@ Rules for this stage:
 
 | Phase | Deliverables | Status |
 |---|---|---|
-| 5 Verification | `tools/audit_project.py` (recomputes every table number from saved predictions and run records; checks hashes, splits, parameters, sizes, rules, documents, cost, privacy) → `outputs/audit/`; `docs/PHASE_5_VERIFICATION.md` | **done**: 21 pass, 1 warning (raw logs hold the home path and Modal account names; packaged copies get redacted), 0 failures |
-| 6 Deployment | `shapevision_ai/` engine (numpy + onnxruntime + pillow; no PyTorch), exact `shapes.py` replica with controls, CLI, `models/model_config.json`, `models/MODEL_CARD.md`, comparison and "explain" ONNX exports in `models/extra/`, `requirements-inference.txt`, `requirements-app.txt`, `launch_dashboard.bat`, `predict.bat`, `docs/DEPLOYMENT.md`, 21 engine tests | **done**; package `dist/ShapeVisionAI.zip` (19 MB), tested with the launcher, installed from a wheel folder without a package index, internet blocked |
-| 7 Dashboard | Streamlit 1.68 + Plotly 7.2, 8 pages in `dashboard/`; app data compiled by `tools/build_app_data.py` into `dashboard/data/`; 26 app tests (`tests/test_app.py`); browser run and screenshots (`tools/take_screenshots.py` → `docs/screenshots/`); exploratory robustness check (`tools/robustness_check.py`, `docs/ROBUSTNESS.md`) | **done**. Launched and inspected in light and dark mode at 430, 900 and 1440 px; no external requests; 170–470 MB of memory. After any change in `docs/`: rebuild the app data |
-| 8 Submission | `submission/ShapeVision_Report.docx` + `.pdf` (6 pages), `ShapeVision_Slides.pptx` + `.pdf` (11 slides + 4 backup, speaker notes), `Presentation_Script.md` (timed script, demo plan, fallback), `figures/`, `source/facts.md` (every number with its source); `docs/VIVA_PREPARATION.md` (48 questions); `dist/ShapeVision_Submission.zip` (46 MB) with manifest | **done**; the team must fill in names and contributions |
+| 5 Verification | `tools/audit_project.py` (recomputes every table number from saved predictions and run records; checks hashes, splits, parameters, sizes, rules, documents, cost, privacy) → `outputs/audit/`; `docs/PHASE_5_VERIFICATION.md` | **done**: 23 pass (two checks added in Phase 9), 1 warning (raw logs hold the home path and Modal account names; packaged copies get redacted), 0 failures |
+| 6 Deployment | `shapevision_ai/` engine (numpy + onnxruntime + pillow; no PyTorch), exact `shapes.py` replica with controls, CLI, `models/model_config.json`, `models/MODEL_CARD.md`, comparison and "explain" ONNX exports in `models/extra/`, `requirements-inference.txt`, `requirements-app.txt`, `launch_dashboard.bat`, `predict.bat`, `docs/DEPLOYMENT.md`, 21 engine tests | **done**; package `dist/ShapeVisionAI.zip` (18 MB), tested with the launcher, installed from a wheel folder without a package index, internet blocked |
+| 7 Dashboard | Streamlit 1.68 + Plotly 7.2, 9 pages in `dashboard/`; app data compiled by `tools/build_app_data.py` into `dashboard/data/`; 31 app tests (`tests/test_app.py`); browser run and screenshots (`tools/take_screenshots.py` → `docs/screenshots/`); exploratory robustness check (`tools/robustness_check.py`, `docs/ROBUSTNESS.md`) | **done**. Launched and inspected in light and dark mode at 430, 900 and 1440 px; no external requests; 170–470 MB of memory. After any change in `docs/`: rebuild the app data |
+| 8 Submission | `submission/ShapeVision_Report.docx` + `.pdf` (6 pages), `ShapeVision_Slides.pptx` + `.pdf` (11 slides + 4 backup, speaker notes), `Presentation_Script.md` (timed script, demo plan, fallback), `figures/`, `source/facts.md` (every number with its source); `docs/VIVA_PREPARATION.md` (53 questions); `dist/ShapeVision_Submission.zip` (49 MB) with manifest | **done**; the team must fill in names and contributions |
+| 9 Classification metrics (19 Dec 2026) | `shapevision/classification.py`, `tools/classification_metrics.py` → `outputs/classification/`; `docs/CLASSIFICATION_METRICS.md`; dashboard page "Classification metrics" (`dashboard/views/classification.py`); Table 6 in the report; viva questions 49–53; `tests/test_classification.py` and 5 new app tests; audit checks K1 and K2 | **done**. Calculated from the saved predictions: no training, no new evaluation, no changed decision |
 
-**Status (15 Dec 2026, 23:55): Phases 1–8 are complete.**
+**Status (19 Dec 2026): Phases 1–9 are complete.**
 - The decisions are frozen, and the single test evaluation has run: one logged access, `outputs/final/test_access_log.jsonl`.
-- Last checks: 71 tests pass (1 skipped by design); audit 21 pass, 1 known warning, 0 failures; frozen files unchanged.
-- Committed and pushed at the team's request on the branch `complete-project`; `main` still holds the starting state (see "Open points for the user").
+- Last checks: 91 tests pass (1 skipped by design); audit 23 pass, 1 known warning, 0 failures; frozen files unchanged.
+- Phases 1–8 are on GitHub (`main`, merged from `complete-project`). **Phase 9 is not committed yet** (see "Open points for the user").
 
 ### What the team still has to do
 
-1. **Report** (`submission/ShapeVision_Report.docx`). The team edits this file by hand, so **it is the master copy: never rebuild it**. `finish_submission.bat` lists what is still open.
+1. **Report** (`submission/ShapeVision_Report.docx`). The team edits this file by hand, so **it is the master copy: never rebuild it**. `finish_submission.bat` lists what is still open. On 19 Dec a paragraph and Table 6 (classification) were inserted before Section 7; nothing else was touched. The version before that is `dist/backup/ShapeVision_Report_before_classification_2026-12-19.docx`. A contributions section with the AI statement still fits on page 6.
 2. **Slides**: replace `[Member 1]` and `[Member 2]` on slide 1 and `[names]` in its notes. The notes are written for two speakers: slides 1 to 6 (4:20) and 7 to 11 (3:40).
 3. **After every edit** of the report or the slides: close Word and PowerPoint and double-click `finish_submission.bat`. It makes the PDFs, updates `dist/ShapeVision_Submission.zip` and lists what is still missing.
 4. **Read and check.** The brief requires that every member can explain every line. Start with `docs/VIVA_PREPARATION.md`; question 48 (your own work and the use of AI) needs your own answer.
 5. **Confirm `baseline.py`** is the file that was distributed (see "Issues requiring attention" below).
-6. **Git:** merge the branch into `main`, and decide whether the report goes into the public repository. See "Open points for the user".
+6. **Git:** commit Phase 9, and decide whether the report goes into the public repository. See "Open points for the user".
 
 ### How the submission files are built
 
 | Step | Command | Result |
 |---|---|---|
 | 1 | `python tools/build_figures.py` | `submission/figures/` (needs playwright + Edge for the diagrams) |
+| 1b | `python tools/classification_metrics.py` | `outputs/classification/` (from the saved predictions; about 15 s) |
 | 2 | `python tools/collect_facts.py` | `submission/source/facts.json`, `facts.md` |
 | 3 | `node tools/build_report.js`, `node tools/build_slides.js` | `.docx`, `.pptx`, `Presentation_Script.md`. They refuse to overwrite a file that was edited by hand (`tools/keep_edits.js`): `--out <file>` builds a fresh copy elsewhere, `--force` replaces the edited file. They need the npm packages `docx`, `pptxgenjs`, `jszip`; the slides also need `PPTX_THEME_SCRIPT` (a script that writes the theme colours) |
 | 4 | `powershell -ExecutionPolicy Bypass -File tools\to_pdf.ps1` | both PDFs (Microsoft Office) |
@@ -42,7 +44,10 @@ Rules for this stage:
 
 After edits by hand, `finish_submission.bat` replaces steps 4 to 6 (it runs step 4 and `tools/build_packages.py --refresh`).
 
-### Findings of Phases 7 and 8 worth knowing
+### Findings of Phases 7 to 9 worth knowing
+
+- **Classification.** The four main models make 0 to 3 mistakes in 3,000 test predictions, all between circle and square, so these metrics cannot rank them. The four smallest compact models are unstable: their macro F1 depends on the seed (25k student on validation: 0.41, 0.75, 0.98). Circles suffer most. An F1 limit of 0.99 instead of the accuracy limit would not have changed a decision. `docs/CLASSIFICATION_METRICS.md`.
+- **Not available:** validation predictions of the INT8 files were never saved, only their accuracy and IoU. Nothing depends on them, so nothing was run again.
 
 - **Robustness (exploratory, after the freeze).** With 1.5 times the training noise the recommended model's class accuracy falls to 0.80 ± 0.18 (3 retrains), C's to 0.86 ± 0.12; the teacher stays at 1.00. Compression is not the main cause; the shallow trunk is the likely one. The model selection is unchanged. `docs/ROBUSTNESS.md`.
 - **Correction in the registry.** `models/model_config.json` listed the FP32 validation result for the INT8 file. It now shows the INT8 file's own result (0.9455). No frozen file changed (`tools/export_app_models.py --metrics`).
@@ -93,7 +98,7 @@ Latency: ONNX Runtime FP32, batch 1, 1 thread, Ryzen 5 7600X. Full table: `outpu
 
 1. **Check the code.**
    ```
-   .venv\Scripts\python.exe -m unittest discover -s tests       # 71 tests, about 80 s; the test-lock test skips after the freeze (by design)
+   .venv\Scripts\python.exe -m unittest discover -s tests       # 91 tests, about 90 s; the test-lock test skips after the freeze (by design)
    .venv\Scripts\python.exe -m shapevision.experiments --check   # configs/ in sync with the registry (60 configurations)
    ```
 2. **Do not re-run `final_evaluation.py --evaluate`.** The test set has been used once. `--tables` rebuilds every table from the saved predictions (`outputs/final/test_predictions.npz`) without touching it.
@@ -110,8 +115,9 @@ Latency: ONNX Runtime FP32, batch 1, 1 thread, Ryzen 5 7600X. Full table: `outpu
 
 ## Open points for the user
 
-- **Git.** The repository on GitHub is **public**. The work was committed on the branch `complete-project` and pushed on 15 Dec 2026, at the team's request.
-  - To bring it to `main`: `git switch main`, `git merge complete-project`, `git push`; or open a pull request on GitHub.
+- **Git.** The repository on GitHub is **public**. Phases 1–8 were committed on `complete-project` and merged into `main` on GitHub (pull request 1). The local branch `main` is older: update it with `git switch main` and `git pull`.
+  - **Phase 9 is not committed.** New: `outputs/classification/`, `dashboard/data/classification/`, `dashboard/views/classification.py`, `shapevision/classification.py`, `tools/classification_metrics.py`, `tests/test_classification.py`, `docs/CLASSIFICATION_METRICS.md`, two screenshots. Changed: the documents, tests, tools and app files named above, and all screenshots (the menu has a new entry).
+  - Never use a plain `git add -A`: it would add the report.
   - **Left out on purpose:** the report (`submission/ShapeVision_Report.docx` and `.pdf`), because it carries names and student IDs. To publish it anyway: `git add submission/ShapeVision_Report.docx submission/ShapeVision_Report.pdf`, then commit and push.
   - Left out through `.gitignore`: environments, `dist/`, the 341 experiment checkpoints (0.5 GB; keep them in an archive), development ONNX files, the raw cloud logs and the cost ledger (they name the cloud accounts), and the dashboard's copies of the two PDFs.
   - The compiled `__pycache__` files of the first commit are no longer tracked; they stay on the disk.

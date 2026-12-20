@@ -56,8 +56,8 @@
   "budget": 5.0
  },
  "audit": {
-  "checks": 23,
-  "PASS": 21,
+  "checks": 25,
+  "PASS": 23,
   "WARN": 1,
   "FAIL": 0,
   "INFO": 1,
@@ -120,7 +120,7 @@
     "id": "C3",
     "title": "Test set used only through the logged loader; no overlap with training labels",
     "status": "PASS",
-    "summary": "23 code references to the test seed, 0 unexpected. Expected: the unchanged baseline and three Phase 1 scripts (descriptive, no model selection), the locked loader and its two callers, a unit test, and the application generator, which refuses the seed; 0 of 1000 test labels equal a training label"
+    "summary": "24 code references to the test seed, 0 unexpected. Expected: the unchanged baseline and three Phase 1 scripts (descriptive, no model selection), the locked loader and its two callers, a unit test, and the application generator, which refuses the seed; 0 of 1000 test labels equal a training label"
    },
    {
     "id": "D1",
@@ -174,7 +174,7 @@
     "id": "F3",
     "title": "Latency of the deployed file re-measured (ONNX Runtime, batch 1, 1 thread)",
     "status": "PASS",
-    "summary": "now 0.181 ms median (0.215 ms p95, 5374 img/s batch 256) vs recorded 0.148 ms"
+    "summary": "now 0.163 ms median (0.174 ms p95, 6594 img/s batch 256) vs recorded 0.148 ms"
    },
    {
     "id": "G1",
@@ -192,13 +192,25 @@
     "id": "I1",
     "title": "Privacy and secrets scan (all project files except environments and built packages)",
     "status": "WARN",
-    "summary": "1884 files (628 MB) scanned; no credentials; 31 files contain the home folder path or user name of this computer; 21 files contain cloud account names (raw logs and records; the submission package holds redacted copies)"
+    "summary": "1915 files (631 MB) scanned; no credentials; 31 files contain the home folder path or user name of this computer; 19 files contain cloud account names (raw logs and records; the submission package holds redacted copies)"
    },
    {
     "id": "J1",
     "title": "Validation vs test (generalisation check; the test numbers were never used for selection)",
     "status": "INFO",
     "summary": "test - validation mean IoU ranges from -0.0011 to +0.0298; full-data retrains have 20 % more training images than the development runs"
+   },
+   {
+    "id": "K1",
+    "title": "Classification metrics re-derived from the prediction files with scikit-learn",
+    "status": "PASS",
+    "summary": "339 runs (136 test, 203 validation): confusion matrices identical; accuracy, precision, recall, F1, support and averages differ by at most 5e-09 (rounding in the CSV files)"
+   },
+   {
+    "id": "K2",
+    "title": "Classification tables in the document and in the report equal the data",
+    "status": "PASS",
+    "summary": "docs/CLASSIFICATION_METRICS.md: 4 tables (averages and classes, test and validation) with 8 models each; all 54 numbers of Table 6 in the report are right"
    }
   ]
  },

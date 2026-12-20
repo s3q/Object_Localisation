@@ -103,7 +103,7 @@ C's training time is not comparable here: it was trained on a CPU container.
 - Pooling the 8 × 8 map to a 4 × 4 or 2 × 2 grid costs nothing. With 72–92 % fewer parameters, `p4_s150`, `p4_s75` and `p4_s50` all **match or beat C** (0.930–0.936 against 0.931), because they keep the soft-argmax centre.
 - Even 5,606 parameters (`p4_sep`, 99 % fewer than the baseline) give a mean IoU of 0.88, well above the 6-epoch baseline (0.81).
 
-**Classification is what breaks.** Every global-average-pooled student (s25, d25, n7, sep) has at least one seed whose accuracy is far below 0.99 (Section 7).
+**Classification is what breaks.** Every global-average-pooled student (s25, d25, n7, sep) has at least one seed whose accuracy is far below 0.99 (Section 7). Confusion matrices, precision, recall and F1 of all students: CLASSIFICATION_METRICS.md (added on 19 December 2026).
 
 ### 5.1 Why every student keeps soft-argmax (ablations on `p4_s25`)
 
